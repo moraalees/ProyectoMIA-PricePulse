@@ -1,0 +1,526 @@
+{
+  "run_id": "4d5cc28469ec",
+  "app": "PricePulse AI",
+  "started_at": "2026-12-13T17:47:40+00:00",
+  "mode": "demo",
+  "language": "en",
+  "models_configured": [],
+  "events": [
+    {
+      "at": "2026-12-13T17:47:40+00:00",
+      "step": "input",
+      "business": {
+        "service_name": "FitFlow",
+        "value_proposition": "Booking and payments software for boutique gyms and yoga studios. Cuts no-shows by 30% with automatic reminders and collects fees with no manual work.",
+        "change_type": "increase",
+        "currency": "EUR",
+        "current_price": 29.0,
+        "new_price": 35.0,
+        "active_customers": 420,
+        "gross_margin_pct": 78.0,
+        "change_notes": "No price change in 2 years, and we added a mobile app for members.",
+        "segments": [
+          {
+            "name": "Price-sensitive",
+            "share_pct": 40.0,
+            "description": "Small 1-2 room studios with low revenue, comparing us with free tools."
+          },
+          {
+            "name": "ROI-focused",
+            "share_pct": 45.0,
+            "description": "Mid-size gyms that track no-shows and payments; they value time saved."
+          },
+          {
+            "name": "Power users",
+            "share_pct": 15.0,
+            "description": "Multi-site chains using integrations and the app every day."
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:40+00:00",
+      "step": "database",
+      "source": "fitflow",
+      "synthetic": true,
+      "metrics": {
+        "source": "fitflow",
+        "synthetic": true,
+        "as_of": "2026-11-29",
+        "months_of_history": 65,
+        "active_customers": 420,
+        "current_price": 29.0,
+        "mrr": 12180.0,
+        "monthly_churn_pct": 2.31,
+        "signups_per_month": 12.3,
+        "segments": [
+          {
+            "name": "Price-sensitive",
+            "active": 168,
+            "share_pct": 40.0,
+            "monthly_churn_pct": 4.35,
+            "avg_tenure_months": 21.5,
+            "avg_usage": 6.0,
+            "avg_tickets": 2.3,
+            "avg_nps": 5.5,
+            "annual_plan_pct": 7.7,
+            "failed_payment_pct": 6.7,
+            "signups_per_month": 6.8,
+            "price_reactions": [
+              {
+                "change_date": "2024-10-01",
+                "price_change_pct": 16.0,
+                "customers_before": 172,
+                "churn_pct": 16.9,
+                "baseline_churn_pct": 8.5,
+                "signups_change_pct": -38.9
+              }
+            ]
+          },
+          {
+            "name": "ROI-focused",
+            "active": 189,
+            "share_pct": 45.0,
+            "monthly_churn_pct": 0.83,
+            "avg_tenure_months": 28.7,
+            "avg_usage": 14.7,
+            "avg_tickets": 1.0,
+            "avg_nps": 7.7,
+            "annual_plan_pct": 28.6,
+            "failed_payment_pct": 2.6,
+            "signups_per_month": 4.5,
+            "price_reactions": [
+              {
+                "change_date": "2024-10-01",
+                "price_change_pct": 16.0,
+                "customers_before": 131,
+                "churn_pct": 7.6,
+                "baseline_churn_pct": 1.7,
+                "signups_change_pct": 0.0
+              }
+            ]
+          },
+          {
+            "name": "Power users",
+            "active": 63,
+            "share_pct": 15.0,
+            "monthly_churn_pct": 0.57,
+            "avg_tenure_months": 32.0,
+            "avg_usage": 39.3,
+            "avg_tickets": 0.8,
+            "avg_nps": 8.3,
+            "annual_plan_pct": 60.3,
+            "failed_payment_pct": 0.3,
+            "signups_per_month": 1.1,
+            "price_reactions": [
+              {
+                "change_date": "2024-10-01",
+                "price_change_pct": 16.0,
+                "customers_before": 41,
+                "churn_pct": 0.0,
+                "baseline_churn_pct": 1.1,
+                "signups_change_pct": -66.7
+              }
+            ]
+          }
+        ],
+        "price_changes": [
+          {
+            "change_date": "2024-10-01",
+            "old_price": 25.0,
+            "new_price": 29.0,
+            "price_change_pct": 16.0,
+            "note": "Subida tras añadir cobros automáticos / Increase after adding automatic billing",
+            "signups_change_pct": -33.3
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:40+00:00",
+      "step": "analyst",
+      "engine": "rule-based demo (no AI)",
+      "output": {
+        "segments": [
+          {
+            "segment": "Price-sensitive",
+            "likely_reaction": "Likely pushback: they will look for cheaper options or ask for a discount.",
+            "objections": [
+              "\"It is too expensive for what I earn.\"",
+              "\"There are free options that work for me.\""
+            ],
+            "reasoning": "With a +20.7% change, your data shows this segment at 4.3% monthly churn, 22 months of average tenure and 8% annual contracts. After the 2024-10-01 change (+16.0%) 16.9% left within 60 days (normally 8.5%).",
+            "evidence_from_input": [
+              "Monthly churn: 4.3%",
+              "Average tenure: 22 months",
+              "Annual contracts: 8%",
+              "Average NPS: 5.5/10",
+              "2024-10-01 change (+16.0%): 16.9% left within 60 days"
+            ],
+            "retention_low": 75.0,
+            "retention_high": 84.0,
+            "confidence": "high"
+          },
+          {
+            "segment": "ROI-focused",
+            "likely_reaction": "Acceptance depends on seeing clear value for the extra price.",
+            "objections": [
+              "\"What do I get for paying more?\"",
+              "\"I need to justify the cost.\""
+            ],
+            "reasoning": "With a +20.7% change, your data shows this segment at 0.8% monthly churn, 29 months of average tenure and 29% annual contracts. After the 2024-10-01 change (+16.0%) 7.6% left within 60 days (normally 1.7%).",
+            "evidence_from_input": [
+              "Monthly churn: 0.8%",
+              "Average tenure: 29 months",
+              "Annual contracts: 29%",
+              "Average NPS: 7.7/10",
+              "2024-10-01 change (+16.0%): 7.6% left within 60 days"
+            ],
+            "retention_low": 88.0,
+            "retention_high": 92.0,
+            "confidence": "high"
+          },
+          {
+            "segment": "Power users",
+            "likely_reaction": "Mostly accepted: the service is part of their daily work.",
+            "objections": [
+              "\"Give me notice so I can adjust my budget.\""
+            ],
+            "reasoning": "With a +20.7% change, your data shows this segment at 0.6% monthly churn, 32 months of average tenure and 60% annual contracts. After the 2024-10-01 change (+16.0%) 0.0% left within 60 days (normally 1.1%).",
+            "evidence_from_input": [
+              "Monthly churn: 0.6%",
+              "Average tenure: 32 months",
+              "Annual contracts: 60%",
+              "Average NPS: 8.3/10",
+              "2024-10-01 change (+16.0%): 0.0% left within 60 days"
+            ],
+            "retention_low": 96.0,
+            "retention_high": 100.0,
+            "confidence": "medium"
+          }
+        ],
+        "assumptions_to_verify": [
+          "The reaction to the previous increase will repeat in a similar way at the new price.",
+          "Annual contracts delay cancellations until renewal: the real effect may take months.",
+          "Competitors will not change their prices during the rollout."
+        ],
+        "overall_risk": "Rule-based simulation using your database (demo mode, no AI)."
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:40+00:00",
+      "step": "proposal",
+      "engine": "python (deterministic)",
+      "proposal": {
+        "has_data": true,
+        "retention": {
+          "Price-sensitive": {
+            "low": 74.8,
+            "expected": 80.6,
+            "high": 84.1,
+            "confidence": "high",
+            "baseline_churn_pct": 8.5,
+            "price_churn_pct": 10.9,
+            "sensitivity": 0.52,
+            "based_on_change": "2024-10-01"
+          },
+          "ROI-focused": {
+            "low": 87.9,
+            "expected": 90.7,
+            "high": 92.4,
+            "confidence": "high",
+            "baseline_churn_pct": 1.7,
+            "price_churn_pct": 7.6,
+            "sensitivity": 0.37,
+            "based_on_change": "2024-10-01"
+          },
+          "Power users": {
+            "low": 96.1,
+            "expected": 98.9,
+            "high": 100.0,
+            "confidence": "medium",
+            "baseline_churn_pct": 1.1,
+            "price_churn_pct": 0.0,
+            "sensitivity": 0.0,
+            "based_on_change": "2024-10-01"
+          }
+        },
+        "acquisition_pct": {
+          "pessimistic": 0.0,
+          "expected": 0.0,
+          "optimistic": 0.0
+        },
+        "acquisition_basis": "increase",
+        "signups_per_month": 12.3,
+        "signup_elasticity": -2.08,
+        "objective": "maximize_margin",
+        "objective_reason": "pays_off",
+        "blended_retention": 87.9,
+        "breakeven_target": 79.0
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:40+00:00",
+      "step": "human_checkpoint",
+      "decision": {
+        "segments": [
+          {
+            "segment": "Price-sensitive",
+            "share_pct": 40.0,
+            "pessimistic": 75.0,
+            "expected": 77.0,
+            "optimistic": 84.0,
+            "kept_objections": [
+              "\"It is too expensive for what I earn.\""
+            ]
+          },
+          {
+            "segment": "ROI-focused",
+            "share_pct": 45.0,
+            "pessimistic": 88.0,
+            "expected": 90.0,
+            "optimistic": 92.0,
+            "kept_objections": [
+              "\"What do I get for paying more?\"",
+              "\"I need to justify the cost.\""
+            ]
+          },
+          {
+            "segment": "Power users",
+            "share_pct": 15.0,
+            "pessimistic": 96.0,
+            "expected": 98.0,
+            "optimistic": 100.0,
+            "kept_objections": [
+              "\"Give me notice so I can adjust my budget.\""
+            ]
+          }
+        ],
+        "objective": "maximize_margin",
+        "acquisition_pct": {
+          "pessimistic": 0.0,
+          "expected": 0.0,
+          "optimistic": 0.0
+        },
+        "founder_notes": "Scripted checkpoint for the example trace.",
+        "edited_vs_ai": true
+      },
+      "scripted_human": true
+    },
+    {
+      "at": "2026-12-13T17:47:40+00:00",
+      "step": "finance",
+      "engine": "python (deterministic)",
+      "scenarios": {
+        "pessimistic": {
+          "scenario": "pessimistic",
+          "customers_before": 420,
+          "customers_retained": 352.8,
+          "customers_lost": 67.20000000000002,
+          "customers_acquired": 0.0,
+          "customers_after": 352.8,
+          "blended_retention_pct": 84.00000000000001,
+          "mrr_before": 12180.0,
+          "mrr_after": 12348.0,
+          "mrr_delta": 168.0,
+          "mrr_delta_pct": 1.3793103448275863,
+          "gross_profit_before": 9500.4,
+          "gross_profit_after": 10097.136,
+          "gross_profit_delta": 596.7360000000008,
+          "gross_profit_delta_pct": 6.2811671087533245,
+          "segments": [
+            {
+              "segment": "Price-sensitive",
+              "customers_before": 168.0,
+              "customers_retained": 126.0,
+              "customers_lost": 42.0,
+              "retention_pct": 75.0,
+              "mrr_before": 4872.0,
+              "mrr_after": 4410.0
+            },
+            {
+              "segment": "ROI-focused",
+              "customers_before": 189.0,
+              "customers_retained": 166.32,
+              "customers_lost": 22.680000000000007,
+              "retention_pct": 88.0,
+              "mrr_before": 5481.0,
+              "mrr_after": 5821.2
+            },
+            {
+              "segment": "Power users",
+              "customers_before": 63.0,
+              "customers_retained": 60.48,
+              "customers_lost": 2.520000000000003,
+              "retention_pct": 96.0,
+              "mrr_before": 1827.0,
+              "mrr_after": 2116.7999999999997
+            }
+          ]
+        },
+        "expected": {
+          "scenario": "expected",
+          "customers_before": 420,
+          "customers_retained": 361.2,
+          "customers_lost": 58.79999999999999,
+          "customers_acquired": 0.0,
+          "customers_after": 361.2,
+          "blended_retention_pct": 86.0,
+          "mrr_before": 12180.0,
+          "mrr_after": 12642.0,
+          "mrr_delta": 462.0,
+          "mrr_delta_pct": 3.793103448275862,
+          "gross_profit_before": 9500.4,
+          "gross_profit_after": 10337.544,
+          "gross_profit_delta": 837.1440000000002,
+          "gross_profit_delta_pct": 8.81167108753316,
+          "segments": [
+            {
+              "segment": "Price-sensitive",
+              "customers_before": 168.0,
+              "customers_retained": 129.36,
+              "customers_lost": 38.639999999999986,
+              "retention_pct": 77.0,
+              "mrr_before": 4872.0,
+              "mrr_after": 4527.6
+            },
+            {
+              "segment": "ROI-focused",
+              "customers_before": 189.0,
+              "customers_retained": 170.1,
+              "customers_lost": 18.900000000000006,
+              "retention_pct": 90.0,
+              "mrr_before": 5481.0,
+              "mrr_after": 5953.5
+            },
+            {
+              "segment": "Power users",
+              "customers_before": 63.0,
+              "customers_retained": 61.74,
+              "customers_lost": 1.259999999999998,
+              "retention_pct": 98.0,
+              "mrr_before": 1827.0,
+              "mrr_after": 2160.9
+            }
+          ]
+        },
+        "optimistic": {
+          "scenario": "optimistic",
+          "customers_before": 420,
+          "customers_retained": 378.0,
+          "customers_lost": 42.0,
+          "customers_acquired": 0.0,
+          "customers_after": 378.0,
+          "blended_retention_pct": 90.0,
+          "mrr_before": 12180.0,
+          "mrr_after": 13230.0,
+          "mrr_delta": 1050.0,
+          "mrr_delta_pct": 8.620689655172415,
+          "gross_profit_before": 9500.4,
+          "gross_profit_after": 10818.36,
+          "gross_profit_delta": 1317.960000000001,
+          "gross_profit_delta_pct": 13.872679045092848,
+          "segments": [
+            {
+              "segment": "Price-sensitive",
+              "customers_before": 168.0,
+              "customers_retained": 141.12,
+              "customers_lost": 26.879999999999995,
+              "retention_pct": 84.0,
+              "mrr_before": 4872.0,
+              "mrr_after": 4939.2
+            },
+            {
+              "segment": "ROI-focused",
+              "customers_before": 189.0,
+              "customers_retained": 173.88,
+              "customers_lost": 15.120000000000005,
+              "retention_pct": 92.0,
+              "mrr_before": 5481.0,
+              "mrr_after": 6085.8
+            },
+            {
+              "segment": "Power users",
+              "customers_before": 63.0,
+              "customers_retained": 63.0,
+              "customers_lost": 0.0,
+              "retention_pct": 100.0,
+              "mrr_before": 1827.0,
+              "mrr_after": 2205.0
+            }
+          ]
+        }
+      },
+      "verdict": {
+        "metric": "gross_profit",
+        "objective": "maximize_margin",
+        "scenarios_with_gain": [
+          "pessimistic",
+          "expected",
+          "optimistic"
+        ],
+        "expected_delta": 837.1440000000002,
+        "expected_customers_lost": 58.79999999999999,
+        "expected_churn_pct": 13.999999999999998,
+        "breakeven_retention_revenue_pct": 82.85714285714286,
+        "breakeven_retention_profit_pct": 79.03563941299791,
+        "margin_objective_without_margin_data": false
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:40+00:00",
+      "step": "strategist",
+      "engine": "rule-based demo (no AI)",
+      "output": {
+        "segment_messaging": [
+          {
+            "segment": "Price-sensitive",
+            "key_message": "FitFlow keeps solving the same problem: Booking and payments software for boutique gyms and yoga studios. Cuts no-shows by 30% with automatic reminder…",
+            "objection_responses": [
+              {
+                "objection": "\"It is too expensive for what I earn.\"",
+                "response": "We explain what the new price includes and give you 30 days' notice."
+              }
+            ]
+          },
+          {
+            "segment": "ROI-focused",
+            "key_message": "FitFlow keeps solving the same problem: Booking and payments software for boutique gyms and yoga studios. Cuts no-shows by 30% with automatic reminder…",
+            "objection_responses": [
+              {
+                "objection": "\"What do I get for paying more?\"",
+                "response": "We explain what the new price includes and give you 30 days' notice."
+              },
+              {
+                "objection": "\"I need to justify the cost.\"",
+                "response": "We explain what the new price includes and give you 30 days' notice."
+              }
+            ]
+          },
+          {
+            "segment": "Power users",
+            "key_message": "FitFlow keeps solving the same problem: Booking and payments software for boutique gyms and yoga studios. Cuts no-shows by 30% with automatic reminder…",
+            "objection_responses": [
+              {
+                "objection": "\"Give me notice so I can adjust my budget.\"",
+                "response": "We explain what the new price includes and give you 30 days' notice."
+              }
+            ]
+          }
+        ],
+        "email_subject": "A change to FitFlow pricing",
+        "email_body": "Hi [NAME],\n\nFrom [EFFECTIVE DATE], the price of FitFlow goes up from 29 to 35 EUR per month.\n\nWhy: Booking and payments software for boutique gyms and yoga studios. Cuts no-shows by 30% with automatic reminders and collects fees with no manual work.\n\nIf you have questions or want to review your plan, reply to this email and we will look at it together.\n\nThank you for trusting us,\n[YOUR NAME]",
+        "rollout_tips": [
+          "Give at least 30 days' notice.",
+          "Talk first to customers in the most price-sensitive segment.",
+          "Track cancellations weekly for the next two months."
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "llm_calls": 0,
+    "total_tokens": null,
+    "human_checkpoint_passed": true
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "run_id": "1673db1e3294",
+  "app": "PricePulse AI",
+  "started_at": "2026-12-13T17:47:39+00:00",
+  "mode": "demo",
+  "language": "es",
+  "models_configured": [],
+  "events": [
+    {
+      "at": "2026-12-13T17:47:39+00:00",
+      "step": "input",
+      "business": {
+        "service_name": "LinguaBox",
+        "value_proposition": "Suscripción mensual a clases de conversación en inglés en grupos de 4 personas, con profesores nativos y horarios flexibles.",
+        "change_type": "decrease",
+        "currency": "EUR",
+        "current_price": 49.0,
+        "new_price": 39.0,
+        "active_customers": 260,
+        "gross_margin_pct": 55.0,
+        "change_notes": "Un competidor ha lanzado un plan a 35 €. Queremos frenar bajas y captar estudiantes.",
+        "segments": [
+          {
+            "name": "Estudiantes",
+            "share_pct": 50.0,
+            "description": "Universitarios con presupuesto ajustado; se dan de baja en épocas de exámenes."
+          },
+          {
+            "name": "Profesionales",
+            "share_pct": 35.0,
+            "description": "Necesitan inglés para el trabajo; a veces lo paga la empresa."
+          },
+          {
+            "name": "Fieles",
+            "share_pct": 15.0,
+            "description": "Más de un año con nosotros; valoran a su profesor y su grupo."
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:39+00:00",
+      "step": "database",
+      "source": "linguabox",
+      "synthetic": true,
+      "metrics": {
+        "source": "linguabox",
+        "synthetic": true,
+        "as_of": "2026-11-29",
+        "months_of_history": 65,
+        "active_customers": 260,
+        "current_price": 49.0,
+        "mrr": 12740.0,
+        "monthly_churn_pct": 4.03,
+        "signups_per_month": 13.2,
+        "segments": [
+          {
+            "name": "Estudiantes",
+            "active": 130,
+            "share_pct": 50.0,
+            "monthly_churn_pct": 6.06,
+            "avg_tenure_months": 13.8,
+            "avg_usage": 4.9,
+            "avg_tickets": 1.6,
+            "avg_nps": 7.0,
+            "annual_plan_pct": 3.1,
+            "failed_payment_pct": 8.8,
+            "signups_per_month": 9.2,
+            "price_reactions": [
+              {
+                "change_date": "2025-09-01",
+                "price_change_pct": 8.9,
+                "customers_before": 126,
+                "churn_pct": 27.0,
+                "baseline_churn_pct": 11.8,
+                "signups_change_pct": -5.3
+              }
+            ]
+          },
+          {
+            "name": "Profesionales",
+            "active": 91,
+            "share_pct": 35.0,
+            "monthly_churn_pct": 2.8,
+            "avg_tenure_months": 22.9,
+            "avg_usage": 7.0,
+            "avg_tickets": 0.9,
+            "avg_nps": 7.5,
+            "annual_plan_pct": 24.2,
+            "failed_payment_pct": 2.5,
+            "signups_per_month": 3.6,
+            "price_reactions": [
+              {
+                "change_date": "2025-09-01",
+                "price_change_pct": 8.9,
+                "customers_before": 78,
+                "churn_pct": 7.7,
+                "baseline_churn_pct": 5.5,
+                "signups_change_pct": 0.0
+              }
+            ]
+          },
+          {
+            "name": "Fieles",
+            "active": 39,
+            "share_pct": 15.0,
+            "monthly_churn_pct": 0.44,
+            "avg_tenure_months": 35.0,
+            "avg_usage": 8.2,
+            "avg_tickets": 0.6,
+            "avg_nps": 8.7,
+            "annual_plan_pct": 46.2,
+            "failed_payment_pct": 1.3,
+            "signups_per_month": 0.4,
+            "price_reactions": [
+              {
+                "change_date": "2025-09-01",
+                "price_change_pct": 8.9,
+                "customers_before": 33,
+                "churn_pct": 0.0,
+                "baseline_churn_pct": 0.9,
+                "signups_change_pct": null
+              }
+            ]
+          }
+        ],
+        "price_changes": [
+          {
+            "change_date": "2025-09-01",
+            "old_price": 45.0,
+            "new_price": 49.0,
+            "price_change_pct": 8.9,
+            "note": "Subida por nuevos profesores nativos / Increase for new native teachers",
+            "signups_change_pct": -4.3
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:39+00:00",
+      "step": "analyst",
+      "engine": "rule-based demo (no AI)",
+      "output": {
+        "segments": [
+          {
+            "segment": "Estudiantes",
+            "likely_reaction": "Reacción positiva: el nuevo precio reduce su motivo principal de baja.",
+            "objections": [
+              "«¿Bajar el precio significa peor servicio?»",
+              "«¿Por qué he pagado más hasta ahora?»"
+            ],
+            "reasoning": "Con un cambio del -20,4 %, tus datos muestran en este segmento una baja mensual del 6,1 %, una antigüedad media de 14 meses y un 3 % de contratos anuales. Tras el cambio del 2025-09-01 (+8,9 %) se fue el 27,0 % en 60 días (lo normal habría sido 11,8 %).",
+            "evidence_from_input": [
+              "Baja mensual: 6,1 %",
+              "Antigüedad media: 14 meses",
+              "Contratos anuales: 3 %",
+              "NPS medio: 7,0/10",
+              "Cambio del 2025-09-01 (+8,9 %): se fue el 27,0 % en 60 días"
+            ],
+            "retention_low": 91.0,
+            "retention_high": 94.0,
+            "confidence": "high"
+          },
+          {
+            "segment": "Profesionales",
+            "likely_reaction": "Reacción neutra o positiva; pueden dudar de si baja la calidad.",
+            "objections": [
+              "«¿Bajar el precio significa peor servicio?»",
+              "«¿Por qué he pagado más hasta ahora?»"
+            ],
+            "reasoning": "Con un cambio del -20,4 %, tus datos muestran en este segmento una baja mensual del 2,8 %, una antigüedad media de 23 meses y un 24 % de contratos anuales. Tras el cambio del 2025-09-01 (+8,9 %) se fue el 7,7 % en 60 días (lo normal habría sido 5,5 %).",
+            "evidence_from_input": [
+              "Baja mensual: 2,8 %",
+              "Antigüedad media: 23 meses",
+              "Contratos anuales: 24 %",
+              "NPS medio: 7,5/10",
+              "Cambio del 2025-09-01 (+8,9 %): se fue el 7,7 % en 60 días"
+            ],
+            "retention_low": 95.0,
+            "retention_high": 98.0,
+            "confidence": "high"
+          },
+          {
+            "segment": "Fieles",
+            "likely_reaction": "Apenas cambia su comportamiento; ya estaban dispuestos a pagar más.",
+            "objections": [
+              "«¿Bajar el precio significa peor servicio?»",
+              "«¿Por qué he pagado más hasta ahora?»"
+            ],
+            "reasoning": "Con un cambio del -20,4 %, tus datos muestran en este segmento una baja mensual del 0,4 %, una antigüedad media de 35 meses y un 46 % de contratos anuales. Tras el cambio del 2025-09-01 (+8,9 %) se fue el 0,0 % en 60 días (lo normal habría sido 0,9 %).",
+            "evidence_from_input": [
+              "Baja mensual: 0,4 %",
+              "Antigüedad media: 35 meses",
+              "Contratos anuales: 46 %",
+              "NPS medio: 8,7/10",
+              "Cambio del 2025-09-01 (+8,9 %): se fue el 0,0 % en 60 días"
+            ],
+            "retention_low": 97.0,
+            "retention_high": 100.0,
+            "confidence": "medium"
+          }
+        ],
+        "assumptions_to_verify": [
+          "La reacción a la subida anterior se repetirá de forma parecida con el nuevo precio.",
+          "Los contratos anuales retrasan la baja hasta la renovación: el efecto real puede tardar meses.",
+          "La competencia no cambiará sus precios durante el lanzamiento."
+        ],
+        "overall_risk": "Simulación basada en reglas y en tu base de datos (modo demo, sin IA)."
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:39+00:00",
+      "step": "proposal",
+      "engine": "python (deterministic)",
+      "proposal": {
+        "has_data": true,
+        "retention": {
+          "Estudiantes": {
+            "low": 90.8,
+            "expected": 92.9,
+            "high": 94.2,
+            "confidence": "high",
+            "baseline_churn_pct": 11.8,
+            "price_churn_pct": 0.0,
+            "sensitivity": 1.71,
+            "based_on_change": "2025-09-01"
+          },
+          "Profesionales": {
+            "low": 94.7,
+            "expected": 96.7,
+            "high": 97.9,
+            "confidence": "high",
+            "baseline_churn_pct": 5.5,
+            "price_churn_pct": 0.0,
+            "sensitivity": 0.25,
+            "based_on_change": "2025-09-01"
+          },
+          "Fieles": {
+            "low": 96.7,
+            "expected": 99.5,
+            "high": 100.0,
+            "confidence": "medium",
+            "baseline_churn_pct": 0.9,
+            "price_churn_pct": 0.0,
+            "sensitivity": 0.0,
+            "based_on_change": "2025-09-01"
+          }
+        },
+        "acquisition_pct": {
+          "pessimistic": 0.5,
+          "expected": 1.0,
+          "optimistic": 1.5
+        },
+        "acquisition_basis": "decrease_history",
+        "signups_per_month": 13.2,
+        "signup_elasticity": -0.48,
+        "objective": "minimize_churn",
+        "objective_reason": "decrease",
+        "blended_retention": 95.2,
+        "breakeven_target": 159.0
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:39+00:00",
+      "step": "human_checkpoint",
+      "decision": {
+        "segments": [
+          {
+            "segment": "Estudiantes",
+            "share_pct": 50.0,
+            "pessimistic": 91.0,
+            "expected": 91.0,
+            "optimistic": 94.0,
+            "kept_objections": [
+              "«¿Bajar el precio significa peor servicio?»"
+            ]
+          },
+          {
+            "segment": "Profesionales",
+            "share_pct": 35.0,
+            "pessimistic": 95.0,
+            "expected": 96.0,
+            "optimistic": 98.0,
+            "kept_objections": [
+              "«¿Bajar el precio significa peor servicio?»",
+              "«¿Por qué he pagado más hasta ahora?»"
+            ]
+          },
+          {
+            "segment": "Fieles",
+            "share_pct": 15.0,
+            "pessimistic": 97.0,
+            "expected": 98.0,
+            "optimistic": 100.0,
+            "kept_objections": [
+              "«¿Bajar el precio significa peor servicio?»",
+              "«¿Por qué he pagado más hasta ahora?»"
+            ]
+          }
+        ],
+        "objective": "minimize_churn",
+        "acquisition_pct": {
+          "pessimistic": 0.5,
+          "expected": 1.0,
+          "optimistic": 1.5
+        },
+        "founder_notes": "Scripted checkpoint for the example trace.",
+        "edited_vs_ai": true
+      },
+      "scripted_human": true
+    },
+    {
+      "at": "2026-12-13T17:47:39+00:00",
+      "step": "finance",
+      "engine": "python (deterministic)",
+      "scenarios": {
+        "pessimistic": {
+          "scenario": "pessimistic",
+          "customers_before": 260,
+          "customers_retained": 242.57999999999998,
+          "customers_lost": 17.42,
+          "customers_acquired": 1.3,
+          "customers_after": 243.88,
+          "blended_retention_pct": 93.3,
+          "mrr_before": 12740.0,
+          "mrr_after": 9511.32,
+          "mrr_delta": -3228.6800000000003,
+          "mrr_delta_pct": -25.342857142857145,
+          "gross_profit_before": 7007.000000000001,
+          "gross_profit_after": 4133.7660000000005,
+          "gross_profit_delta": -2873.2340000000004,
+          "gross_profit_delta_pct": -41.005194805194805,
+          "segments": [
+            {
+              "segment": "Estudiantes",
+              "customers_before": 130.0,
+              "customers_retained": 118.3,
+              "customers_lost": 11.700000000000003,
+              "retention_pct": 91.0,
+              "mrr_before": 6370.0,
+              "mrr_after": 4613.7
+            },
+            {
+              "segment": "Profesionales",
+              "customers_before": 91.0,
+              "customers_retained": 86.45,
+              "customers_lost": 4.549999999999997,
+              "retention_pct": 95.0,
+              "mrr_before": 4459.0,
+              "mrr_after": 3371.55
+            },
+            {
+              "segment": "Fieles",
+              "customers_before": 39.0,
+              "customers_retained": 37.83,
+              "customers_lost": 1.1700000000000017,
+              "retention_pct": 97.0,
+              "mrr_before": 1911.0,
+              "mrr_after": 1475.37
+            }
+          ]
+        },
+        "expected": {
+          "scenario": "expected",
+          "customers_before": 260,
+          "customers_retained": 243.88,
+          "customers_lost": 16.120000000000005,
+          "customers_acquired": 2.6,
+          "customers_after": 246.48,
+          "blended_retention_pct": 93.8,
+          "mrr_before": 12740.0,
+          "mrr_after": 9612.72,
+          "mrr_delta": -3127.2800000000007,
+          "mrr_delta_pct": -24.54693877551021,
+          "gross_profit_before": 7007.000000000001,
+          "gross_profit_after": 4177.836,
+          "gross_profit_delta": -2829.1640000000007,
+          "gross_profit_delta_pct": -40.37625231910947,
+          "segments": [
+            {
+              "segment": "Estudiantes",
+              "customers_before": 130.0,
+              "customers_retained": 118.3,
+              "customers_lost": 11.700000000000003,
+              "retention_pct": 91.0,
+              "mrr_before": 6370.0,
+              "mrr_after": 4613.7
+            },
+            {
+              "segment": "Profesionales",
+              "customers_before": 91.0,
+              "customers_retained": 87.36,
+              "customers_lost": 3.6400000000000006,
+              "retention_pct": 96.0,
+              "mrr_before": 4459.0,
+              "mrr_after": 3407.04
+            },
+            {
+              "segment": "Fieles",
+              "customers_before": 39.0,
+              "customers_retained": 38.22,
+              "customers_lost": 0.7800000000000011,
+              "retention_pct": 98.0,
+              "mrr_before": 1911.0,
+              "mrr_after": 1490.58
+            }
+          ]
+        },
+        "optimistic": {
+          "scenario": "optimistic",
+          "customers_before": 260,
+          "customers_retained": 250.38,
+          "customers_lost": 9.620000000000019,
+          "customers_acquired": 3.9,
+          "customers_after": 254.28,
+          "blended_retention_pct": 96.3,
+          "mrr_before": 12740.0,
+          "mrr_after": 9916.92,
+          "mrr_delta": -2823.08,
+          "mrr_delta_pct": -22.15918367346939,
+          "gross_profit_before": 7007.000000000001,
+          "gross_profit_after": 4310.046000000001,
+          "gross_profit_delta": -2696.9539999999997,
+          "gross_profit_delta_pct": -38.48942486085342,
+          "segments": [
+            {
+              "segment": "Estudiantes",
+              "customers_before": 130.0,
+              "customers_retained": 122.19999999999999,
+              "customers_lost": 7.800000000000011,
+              "retention_pct": 94.0,
+              "mrr_before": 6370.0,
+              "mrr_after": 4765.799999999999
+            },
+            {
+              "segment": "Profesionales",
+              "customers_before": 91.0,
+              "customers_retained": 89.17999999999999,
+              "customers_lost": 1.8200000000000074,
+              "retention_pct": 98.0,
+              "mrr_before": 4459.0,
+              "mrr_after": 3478.0199999999995
+            },
+            {
+              "segment": "Fieles",
+              "customers_before": 39.0,
+              "customers_retained": 39.0,
+              "customers_lost": 0.0,
+              "retention_pct": 100.0,
+              "mrr_before": 1911.0,
+              "mrr_after": 1521.0
+            }
+          ]
+        }
+      },
+      "verdict": {
+        "metric": "mrr",
+        "objective": "minimize_churn",
+        "scenarios_with_gain": [],
+        "expected_delta": -3127.2800000000007,
+        "expected_customers_lost": 16.120000000000005,
+        "expected_churn_pct": 6.200000000000002,
+        "breakeven_retention_revenue_pct": 125.64102564102564,
+        "breakeven_retention_profit_pct": 158.99705014749262,
+        "margin_objective_without_margin_data": false
+      }
+    },
+    {
+      "at": "2026-12-13T17:47:39+00:00",
+      "step": "strategist",
+      "engine": "rule-based demo (no AI)",
+      "output": {
+        "segment_messaging": [
+          {
+            "segment": "Estudiantes",
+            "key_message": "LinguaBox sigue resolviendo lo mismo: Suscripción mensual a clases de conversación en inglés en grupos de 4 personas, con profesores nativos y horar…",
+            "objection_responses": [
+              {
+                "objection": "«¿Bajar el precio significa peor servicio?»",
+                "response": "Te explicamos qué incluye el nuevo precio y te avisamos con 30 días de antelación."
+              }
+            ]
+          },
+          {
+            "segment": "Profesionales",
+            "key_message": "LinguaBox sigue resolviendo lo mismo: Suscripción mensual a clases de conversación en inglés en grupos de 4 personas, con profesores nativos y horar…",
+            "objection_responses": [
+              {
+                "objection": "«¿Bajar el precio significa peor servicio?»",
+                "response": "Te explicamos qué incluye el nuevo precio y te avisamos con 30 días de antelación."
+              },
+              {
+                "objection": "«¿Por qué he pagado más hasta ahora?»",
+                "response": "Te explicamos qué incluye el nuevo precio y te avisamos con 30 días de antelación."
+              }
+            ]
+          },
+          {
+            "segment": "Fieles",
+            "key_message": "LinguaBox sigue resolviendo lo mismo: Suscripción mensual a clases de conversación en inglés en grupos de 4 personas, con profesores nativos y horar…",
+            "objection_responses": [
+              {
+                "objection": "«¿Bajar el precio significa peor servicio?»",
+                "response": "Te explicamos qué incluye el nuevo precio y te avisamos con 30 días de antelación."
+              },
+              {
+                "objection": "«¿Por qué he pagado más hasta ahora?»",
+                "response": "Te explicamos qué incluye el nuevo precio y te avisamos con 30 días de antelación."
+              }
+            ]
+          }
+        ],
+        "email_subject": "Cambio en el precio de LinguaBox",
+        "email_body": "Hola [NOMBRE],\n\nA partir del [FECHA DE EFECTO], el precio de LinguaBox baja de 49 a 39 EUR al mes.\n\nPor qué: Suscripción mensual a clases de conversación en inglés en grupos de 4 personas, con profesores nativos y horarios flexibles.\n\nSi tienes dudas o quieres revisar tu plan, responde a este correo y lo vemos juntos.\n\nGracias por confiar en nosotros,\n[TU NOMBRE]",
+        "rollout_tips": [
+          "Avisa con al menos 30 días de antelación.",
+          "Habla primero con los clientes del segmento más sensible.",
+          "Mide las bajas semanalmente durante los dos meses siguientes."
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "llm_calls": 0,
+    "total_tokens": null,
+    "human_checkpoint_passed": true
+  }
+}

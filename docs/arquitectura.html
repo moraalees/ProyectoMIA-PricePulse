@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePulse AI · Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      padding: 2rem;
+      color: white;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      margin-bottom: 2rem;
+    }
+    
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      background: #22d3ee;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.875rem;
+      margin-left: 1.75rem;
+    }
+    
+    .diagram-container {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1rem;
+      border: 1px solid #1e293b;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+    
+    svg {
+      width: 100%;
+      min-width: 900px;
+      display: block;
+    }
+    
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .card {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 0.75rem;
+      border: 1px solid #1e293b;
+      padding: 1.25rem;
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .card-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    
+    .card-dot.cyan { background: #22d3ee; }
+    .card-dot.emerald { background: #34d399; }
+    .card-dot.violet { background: #a78bfa; }
+    .card-dot.amber { background: #fbbf24; }
+    .card-dot.rose { background: #fb7185; }
+    
+    .card h3 {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    
+    .card ul {
+      list-style: none;
+      color: #94a3b8;
+      font-size: 0.75rem;
+    }
+    
+    .card li {
+      margin-bottom: 0.375rem;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #475569;
+      font-size: 0.75rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.5rem;
+      margin-left: auto;
+      flex-shrink: 0;
+      align-items: center;
+    }
+    .toolbar-toggle {
+      background: transparent;
+      border: none;
+      color: #475569;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+      transition: color 0.2s, background 0.2s;
+    }
+    .toolbar-toggle:hover { color: #94a3b8; background: rgba(30, 41, 59, 0.5); }
+    .toolbar-actions {
+      display: none;
+      gap: 0.5rem;
+    }
+    .toolbar.expanded .toolbar-actions { display: flex; }
+    .toolbar-actions button {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.375rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .toolbar-actions button:hover {
+      background: rgba(51, 65, 85, 0.8);
+      color: white;
+      border-color: #475569;
+    }
+
+    @media print {
+      body { background: #020617; padding: 1rem; }
+      .toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="report-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-row">
+        <div class="pulse-dot"></div>
+        <h1>PricePulse AI · Architecture</h1>
+        <div class="toolbar">
+          <div class="toolbar-actions">
+            <button onclick="copyAsImage(this)">📋 Copy</button>
+            <button onclick="downloadPNG(this)">🖼️ PNG</button>
+            <button onclick="downloadPDF(this)">📄 PDF</button>
+          </div>
+          <button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')" title="Export options" aria-label="Export options">⋯</button>
+        </div>
+      </div>
+      <p class="subtitle">NLP agents + mandatory human checkpoint + deterministic Python finance</p>
+    </div>
+
+    <!-- Main Diagram -->
+    <div class="diagram-container">
+      <svg viewBox="0 0 1100 655" role="img" aria-label="PricePulse AI architecture">
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        <rect x="170" y="40" width="690" height="565" rx="12" fill="rgba(251, 191, 36, 0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="182" y="58" fill="#fbbf24" font-size="10" font-weight="600">Streamlit app · Streamlit Community Cloud (free) · uploads never stored</text>
+        <path d="M 140 125 L 198 125" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="169" y="118" fill="#94a3b8" font-size="8" text-anchor="middle">form</text>
+        <path d="M 140 225 L 198 160" fill="none" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="158" y="188" fill="#94a3b8" font-size="8" text-anchor="middle">upload</text>
+        <path d="M 380 125 L 418 125" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path d="M 600 112 L 918 112" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="760" y="105" fill="#94a3b8" font-size="8" text-anchor="middle">prompt 1 · JSON schema</text>
+        <path d="M 918 140 L 602 140" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="760" y="153" fill="#94a3b8" font-size="8" text-anchor="middle">validated JSON (retry / fallback)</text>
+        <path d="M 600 166 L 648 195" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowhead)"/>
+        <path d="M 510 170 L 510 248" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="510" y="212" fill="#94a3b8" font-size="8" text-anchor="middle">AI hypotheses: objections, reasoning, ranges</text>
+        <path d="M 510 372 L 510 438" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="510" y="408" fill="#94a3b8" font-size="8" text-anchor="middle">HumanDecision (only way forward)</text>
+        <path d="M 600 480 L 648 480" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path d="M 830 465 L 1000 465 L 1000 182" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="915" y="458" fill="#94a3b8" font-size="8" text-anchor="middle">prompt 2 (approved numbers)</text>
+        <path d="M 740 520 L 740 575 L 85 575 L 85 522" fill="none" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+<text x="420" y="590" fill="#94a3b8" font-size="8" text-anchor="middle">drafts only · the founder edits, decides and sends outside the app</text>
+        <path d="M 420 300 L 382 300" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+        <path d="M 420 480 L 382 480" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path d="M 1000 280 L 1000 184" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+        <rect x="30" y="95" width="110" height="60" rx="6" fill="#0f172a"/>
+<rect x="30" y="95" width="110" height="60" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="85.0" y="115" fill="white" font-size="11" font-weight="600" text-anchor="middle">Founder</text>
+<text x="85.0" y="131" fill="#94a3b8" font-size="8.5" text-anchor="middle">browser · ES / EN</text>
+        <rect x="30" y="200" width="110" height="90" rx="6" fill="#0f172a"/>
+<rect x="30" y="200" width="110" height="90" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="85.0" y="220" fill="white" font-size="11" font-weight="600" text-anchor="middle">Customer DB</text>
+<text x="85.0" y="236" fill="#94a3b8" font-size="8.5" text-anchor="middle">SQLite or CSV</text>
+<text x="85.0" y="249" fill="#94a3b8" font-size="8.5" text-anchor="middle">examples: synthetic</text>
+<text x="85.0" y="262" fill="#94a3b8" font-size="8.5" text-anchor="middle">data/*.db</text>
+<text x="85.0" y="282" fill="#a78bfa" font-size="7.5" text-anchor="middle">read in memory</text>
+        <rect x="30" y="450" width="110" height="70" rx="6" fill="#0f172a"/>
+<rect x="30" y="450" width="110" height="70" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="85.0" y="470" fill="white" font-size="11" font-weight="600" text-anchor="middle">Founder decision</text>
+<text x="85.0" y="486" fill="#94a3b8" font-size="8.5" text-anchor="middle">apply the price?</text>
+<text x="85.0" y="499" fill="#94a3b8" font-size="8.5" text-anchor="middle">send the email?</text>
+<text x="85.0" y="512" fill="#fb7185" font-size="7.5" text-anchor="middle">human only</text>
+        <rect x="200" y="80" width="180" height="90" rx="6" fill="#0f172a"/>
+<rect x="200" y="80" width="180" height="90" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="290.0" y="100" fill="white" font-size="11" font-weight="600" text-anchor="middle">1 · Inputs + data</text>
+<text x="290.0" y="116" fill="#94a3b8" font-size="8.5" text-anchor="middle">data.py: per-segment metrics</text>
+<text x="290.0" y="129" fill="#94a3b8" font-size="8.5" text-anchor="middle">0 · interpreter agent:</text>
+<text x="290.0" y="142" fill="#94a3b8" font-size="8.5" text-anchor="middle">editable form draft</text>
+<text x="290.0" y="162" fill="#22d3ee" font-size="7.5" text-anchor="middle">LLM call #0 · Pydantic</text>
+        <rect x="420" y="80" width="180" height="90" rx="6" fill="#0f172a"/>
+<rect x="420" y="80" width="180" height="90" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="510.0" y="100" fill="white" font-size="11" font-weight="600" text-anchor="middle">2 · Analyst agent</text>
+<text x="510.0" y="116" fill="#94a3b8" font-size="8.5" text-anchor="middle">grounded on DB metrics</text>
+<text x="510.0" y="129" fill="#94a3b8" font-size="8.5" text-anchor="middle">reactions, objections,</text>
+<text x="510.0" y="142" fill="#94a3b8" font-size="8.5" text-anchor="middle">ranges · estimates.py</text>
+<text x="510.0" y="162" fill="#34d399" font-size="7.5" text-anchor="middle">LLM call #1</text>
+        <rect x="650" y="182" width="180" height="52" rx="6" fill="#0f172a"/>
+<rect x="650" y="182" width="180" height="52" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="740.0" y="202" fill="white" font-size="11" font-weight="600" text-anchor="middle">Demo mode</text>
+<text x="740.0" y="218" fill="#94a3b8" font-size="8.5" text-anchor="middle">no key, failure or > 75 s</text>
+        <rect x="420" y="250" width="180" height="122" rx="6" fill="#0f172a"/>
+<rect x="420" y="250" width="180" height="122" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="510.0" y="270" fill="white" font-size="11.5" font-weight="600" text-anchor="middle">3 · HUMAN CHECKPOINT</text>
+<text x="510.0" y="286" fill="#94a3b8" font-size="8.5" text-anchor="middle">discard / add objections</text>
+<text x="510.0" y="299" fill="#94a3b8" font-size="8.5" text-anchor="middle">retention sliders</text>
+<text x="510.0" y="312" fill="#94a3b8" font-size="8.5" text-anchor="middle">proposed objective + new</text>
+<text x="510.0" y="325" fill="#94a3b8" font-size="8.5" text-anchor="middle">customers · review box</text>
+<text x="510.0" y="364" fill="#fb7185" font-size="7.5" text-anchor="middle">the agent stops here</text>
+        <rect x="200" y="250" width="180" height="90" rx="6" fill="#0f172a"/>
+<rect x="200" y="250" width="180" height="90" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="290.0" y="270" fill="white" font-size="11" font-weight="600" text-anchor="middle">trace.py (internal)</text>
+<text x="290.0" y="286" fill="#94a3b8" font-size="8.5" text-anchor="middle">DB metrics, prompts, models,</text>
+<text x="290.0" y="299" fill="#94a3b8" font-size="8.5" text-anchor="middle">tokens, retries, proposals</text>
+<text x="290.0" y="312" fill="#94a3b8" font-size="8.5" text-anchor="middle">vs human edits, results</text>
+        <rect x="420" y="440" width="180" height="80" rx="6" fill="#0f172a"/>
+<rect x="420" y="440" width="180" height="80" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="510.0" y="460" fill="white" font-size="11" font-weight="600" text-anchor="middle">4a · finance.py</text>
+<text x="510.0" y="476" fill="#94a3b8" font-size="8.5" text-anchor="middle">pure Python, no AI</text>
+<text x="510.0" y="489" fill="#94a3b8" font-size="8.5" text-anchor="middle">3 scenarios + break-even</text>
+<text x="510.0" y="512" fill="#34d399" font-size="7.5" text-anchor="middle">deterministic, unit-tested</text>
+        <rect x="650" y="440" width="180" height="80" rx="6" fill="#0f172a"/>
+<rect x="650" y="440" width="180" height="80" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="740.0" y="460" fill="white" font-size="11" font-weight="600" text-anchor="middle">4b · Strategist agent</text>
+<text x="740.0" y="476" fill="#94a3b8" font-size="8.5" text-anchor="middle">objection responses,</text>
+<text x="740.0" y="489" fill="#94a3b8" font-size="8.5" text-anchor="middle">email draft, rollout tips</text>
+<text x="740.0" y="512" fill="#34d399" font-size="7.5" text-anchor="middle">LLM call #2</text>
+        <rect x="200" y="440" width="180" height="80" rx="6" fill="#0f172a"/>
+<rect x="200" y="440" width="180" height="80" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="290.0" y="460" fill="white" font-size="11" font-weight="600" text-anchor="middle">Export</text>
+<text x="290.0" y="476" fill="#94a3b8" font-size="8.5" text-anchor="middle">PDF report</text>
+<text x="290.0" y="489" fill="#94a3b8" font-size="8.5" text-anchor="middle">(trace not shown in the UI)</text>
+        <rect x="920" y="80" width="160" height="102" rx="6" fill="#0f172a"/>
+<rect x="920" y="80" width="160" height="102" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="1000.0" y="100" fill="white" font-size="11" font-weight="600" text-anchor="middle">OpenRouter API</text>
+<text x="1000.0" y="116" fill="#94a3b8" font-size="8.5" text-anchor="middle">:free models only</text>
+<text x="1000.0" y="129" fill="#94a3b8" font-size="8.5" text-anchor="middle">gemma-4-31b-it:free</text>
+<text x="1000.0" y="142" fill="#94a3b8" font-size="8.5" text-anchor="middle">→ fallbacks :free</text>
+<text x="1000.0" y="174" fill="#fbbf24" font-size="7.5" text-anchor="middle">paid ids refused in code</text>
+        <rect x="920" y="282" width="160" height="62" rx="6" fill="#0f172a"/>
+<rect x="920" y="282" width="160" height="62" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1000.0" y="302" fill="white" font-size="11" font-weight="600" text-anchor="middle">API key</text>
+<text x="1000.0" y="318" fill="#94a3b8" font-size="8.5" text-anchor="middle">st.secrets / .env</text>
+<text x="1000.0" y="331" fill="#94a3b8" font-size="8.5" text-anchor="middle">server only, no UI field</text>
+<text x="1000.0" y="336" fill="#fb7185" font-size="7.5" text-anchor="middle">never logged</text>
+        <text x="170" y="635" fill="white" font-size="10" font-weight="600">Legend</text>
+        <rect x="230" y="626" width="16" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/><text x="252" y="634" fill="#94a3b8" font-size="8">Interface</text>
+        <rect x="355" y="626" width="16" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/><text x="377" y="634" fill="#94a3b8" font-size="8">Agent / engine</text>
+        <rect x="480" y="626" width="16" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/><text x="502" y="634" fill="#94a3b8" font-size="8">Human / security</text>
+        <rect x="605" y="626" width="16" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/><text x="627" y="634" fill="#94a3b8" font-size="8">Data / trace</text>
+        <rect x="730" y="626" width="16" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/><text x="752" y="634" fill="#94a3b8" font-size="8">Free model API</text>
+        <rect x="855" y="626" width="16" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/><text x="877" y="634" fill="#94a3b8" font-size="8">External / fallback</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>NLP does (2-3 free LLM calls)</h3></div>
+        <ul><li>• Drafts the form from an uploaded database (text + a Python price option)</li><li>• Reads the value proposition, segments and customer-database metrics</li><li>• Predicts reactions and objections per segment, citing the data</li><li>• Proposes retention ranges and flags its own weak assumptions</li><li>• Drafts objection responses and an announcement email</li></ul></div>
+      <div class="card"><div class="card-header"><div class="card-dot rose"></div><h3>The human decides (mandatory gate)</h3></div>
+        <ul><li>• Reviews and edits the drafted form</li><li>• Keeps, discards or adds objections</li><li>• Sets pessimistic / expected / optimistic retention</li><li>• Accepts or changes the objective and new customers proposed from the data</li><li>• Applies the price and sends emails outside the app</li></ul></div>
+      <div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>Reliability</h3></div>
+        <ul><li>• All money and data metrics in Python, unit-tested by hand</li><li>• JSON schema validation, retry with error feedback, model fallback</li><li>• Automatic demo mode: no key, all models failing or over 75 s</li><li>• Full JSON trace of every run; keys never stored</li></ul></div>
+    </div>
+
+    <!-- Footer -->
+    <p class="footer">
+      PricePulse AI • AI Agents for Founders Challenge · HETIC 2026 • David Benítez Marín · Jaime Verdugo Serrano · Cristian Morales Canosa
+    </p>
+  </div>
+
+  <script>
+    async function copyAsImage(btn) {
+      const orig = btn.textContent;
+      try {
+        const el = document.getElementById('report-container');
+        const r = el.getBoundingClientRect();
+        const pad = 32;
+        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
+        const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        btn.textContent = '✓ Copied!';
+      } catch (e) {
+        btn.textContent = '✗ Failed';
+      }
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+
+    async function downloadPNG(btn) {
+      const orig = btn.textContent;
+      btn.textContent = '⏳ ...';
+      try {
+        const el = document.getElementById('report-container');
+        const r = el.getBoundingClientRect();
+        const pad = 32;
+        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
+        const link = document.createElement('a');
+        link.download = 'diagram.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        btn.textContent = '✓ Done!';
+      } catch (e) {
+        btn.textContent = '✗ Failed';
+      }
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+
+    async function downloadPDF(btn) {
+      const orig = btn.textContent;
+      btn.textContent = '⏳ ...';
+      try {
+        const el = document.getElementById('report-container');
+        const r = el.getBoundingClientRect();
+        const pad = 32;
+        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const orientation = canvas.width > canvas.height ? 'landscape' : 'portrait';
+        const pdf = new jsPDF({ orientation, unit: 'px', format: [canvas.width, canvas.height], hotfixes: ['px_scaling'] });
+        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+        pdf.save('diagram.pdf');
+        btn.textContent = '✓ Done!';
+      } catch (e) {
+        btn.textContent = '✗ Failed';
+      }
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+  </script>
+</body>
+</html>

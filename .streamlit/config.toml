@@ -1,0 +1,60 @@
+# PricePulse AI theme: "risograph price tag".
+# Paper background, ink text, one riso-red accent and a teal for gains.
+# Bricolage Grotesque headings, Instrument Sans body, IBM Plex Mono for figures.
+
+[theme]
+base = "light"
+font = "'Instrument Sans':https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap"
+headingFont = "'Bricolage Grotesque':https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+baseFontSize = 15
+headingFontSizes = ["40px", "24px", "19px", "16px", "14px", "12px"]
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+metricValueFontSize = "1.7rem"
+metricValueFontWeight = 700
+baseRadius = "0.35rem"
+buttonRadius = "0.35rem"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = true
+paddingTop = "1.25rem"
+paddingBottom = "3rem"
+
+primaryColor = "#C93A22"
+backgroundColor = "#F4F1E8"
+secondaryBackgroundColor = "#EAE5D6"
+codeBackgroundColor = "#EAE5D6"
+textColor = "#1B1A17"
+linkColor = "#A52E1B"
+borderColor = "#D6CFBC"
+codeTextColor = "#3A3630"
+blueColor = "#3B4BA8"
+greenColor = "#1E7F78"
+yellowColor = "#9A6B00"
+orangeColor = "#C93A22"
+redColor = "#B3261E"
+violetColor = "#6B4FA0"
+grayColor = "#6E685C"
+chartCategoricalColors = ["#C93A22", "#1E7F78", "#D99A1E", "#3B4BA8", "#6B4FA0", "#5E7D2A"]
+dataframeBorderColor = "#D6CFBC"
+dataframeHeaderBackgroundColor = "#EAE5D6"
+dataframeHeaderTextColor = "#3A3630"
+
+[theme.sidebar]
+backgroundColor = "#1B1A17"
+secondaryBackgroundColor = "#2A2823"
+codeBackgroundColor = "#2A2823"
+textColor = "#F4F1E8"
+borderColor = "#3A3732"
+primaryColor = "#F0705A"
+linkColor = "#F0956A"
+paddingTop = "1.25rem"
+
+[server]
+runOnSave = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
