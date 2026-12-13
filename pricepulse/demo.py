@@ -425,7 +425,9 @@ def demo_strategy(data: BusinessInput, decision: HumanDecision, lang: str) -> St
 # --------------------------------------------------------------------------- #
 _INTERP_TXT = {
     "es": {
-        "size": "{n} clientes activos ({share} %).",
+        "size": "{n} clientes activos ({share} %), con {tenure} meses de antigüedad media.",
+        "dim": " {dim}{scope}: {vals}.",
+        "scope_churned": " entre las bajas",
         "usage_hi": " Uso alto ({v} al mes).",
         "usage_lo": " Uso bajo ({v} al mes).",
         "nps_hi": " Muy satisfechos (NPS {v}).",
@@ -449,7 +451,9 @@ _INTERP_TXT = {
         "w_no_nps": "No hay datos de NPS.",
     },
     "en": {
-        "size": "{n} active customers ({share}%).",
+        "size": "{n} active customers ({share}%), {tenure} months of average tenure.",
+        "dim": " {dim}{scope}: {vals}.",
+        "scope_churned": " among churned customers",
         "usage_hi": " High usage ({v} a month).",
         "usage_lo": " Low usage ({v} a month).",
         "nps_hi": " Very satisfied (NPS {v}).",
@@ -494,7 +498,8 @@ def data_warnings(summary: DataSummary, lang: str) -> list[str]:
 def describe_segment(stats, summary: DataSummary, lang: str) -> str:
     t = _INTERP_TXT[lang]
     f = _fmt(lang)
-    text = t["size"].format(n=stats.active, share=f(stats.share_pct, 0))
+    n = f"{stats.active:,}".replace(",", "." if lang == "es" else ",")
+    text = t["size"].format(n=n, share=f(stats.share_pct, 0), tenure=f(stats.avg_tenure_months, 0))
     usages = [s.avg_usage for s in summary.segments if s.avg_usage is not None]
     if stats.avg_usage is not None and len(usages) > 1:
         mean = sum(usages) / len(usages)
@@ -519,6 +524,9 @@ def describe_segment(stats, summary: DataSummary, lang: str) -> str:
         per_point = (r.churn_pct - r.baseline_churn_pct) / r.price_change_pct  # extra churn per +1 % price
         key = "react_hi" if per_point > 0.45 else "react_mid" if per_point > 0.1 else "react_lo"
         text += t[key].format(date=r.change_date, left=f(r.churn_pct), base=f(r.baseline_churn_pct))
+    for dim, b in list(stats.breakdowns.items())[:2]:
+        vals = ", ".join(f"{v} ({f(p, 0)} %)" if lang == "es" else f"{v} ({f(p, 0)}%)" for v, p in b.top[:2])
+        text += t["dim"].format(dim=dim, scope=t["scope_churned"] if b.scope == "churned" else "", vals=vals)
     return text[:400]
 
 
@@ -531,7 +539,7 @@ def demo_interpretation(summary: DataSummary, lang: str, margin_pct: float | Non
     f = _fmt(lang)
     fs = _fmt(lang, signed=True)
     biz = summary.business
-    notes = t["notes"].format(n=summary.active_customers, churn=f(summary.monthly_churn_pct), signups=f(summary.signups_per_month))
+    notes = t["notes"].format(n=f"{summary.active_customers:,}".replace(",", "." if lang == "es" else ","), churn=f(summary.monthly_churn_pct), signups=f(summary.signups_per_month))
     if summary.price_changes:
         c = summary.price_changes[-1]
         notes += t["notes_change"].format(date=c.change_date, old=_price(f, c.old_price), new=_price(f, c.new_price), pct=fs(c.price_change_pct))

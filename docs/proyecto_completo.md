@@ -72,14 +72,16 @@ Hay además un premio **Critical Thinking by Design** (150 €), para el que enc
 
 ### Fase 1 · Entrada de datos
 
-Primero se carga la **base de datos de clientes** desde la barra lateral: un archivo SQLite con el esquema de la plantilla o un CSV de clientes. Cada ejemplo trae la suya, sintética. Python calcula y muestra:
+Al abrir la app se ve una **portada de bienvenida** (qué hace, 3 pasos, nota de privacidad y botones de ejemplo); la barra lateral está siempre visible. Primero se carga la **base de datos de clientes** desde la barra lateral: **cualquier exportación** en CSV (con sus propias columnas y separador) o SQLite. Cada ejemplo trae la suya, sintética.
+
+**Agente lector de esquema (llamada LLM nº 0a, solo con una base fuera de la plantilla).** Python hace un perfil del archivo (columnas, tipos, % vacío, rangos y valores frecuentes de las categorías; las columnas personales, como nombre o e-mail, se marcan y sus valores no se envían). La IA decide qué columna es la cuota, el alta, la baja o el estado de baja, el segmento, el plan y qué columnas extra merece la pena analizar (motivo de baja, canal…). Python lo valida contra los datos y, si no encaja o no hay clave, usa reglas de sinónimos. Todo se ve y se corrige en el recuadro «Cómo hemos leído tus datos», con un filtro opcional para analizar solo unos planes. Python calcula y muestra:
 - clientes activos, ingresos mensuales, baja mensual y altas al mes;
 - los cambios de precio anteriores y la reacción a cada uno;
 - por segmento: baja mensual, antigüedad, uso, NPS, % con plan anual, pagos fallidos y baja en los 60 días tras el último cambio.
 
 Con eso se rellenan los clientes activos, el precio actual y el reparto de segmentos (editables).
 
-**Agente intérprete (llamada LLM nº 0, solo con una base propia).** Lee esas métricas agregadas y redacta el resto del formulario, como haría un ejemplo: nombre y propuesta de valor (si la base tiene la tabla opcional `business`, se copian de ahí), una descripción de cada segmento que cita sus métricas, un texto de contexto, avisos sobre los datos y un precio nuevo **elegido entre opciones calculadas en Python** (−10, +5, +10, +15 y +20 %, con retención esperada, equilibrio y cambio de ingresos), o ninguno si los datos no lo justifican. Aparece como «Borrador generado por IA a partir de tus datos», todo es editable, no sobrescribe lo que el fundador haya escrito y hay un botón «Volver a interpretar». Sin clave o si la IA falla, el borrador se hace con reglas.
+**Agente intérprete (llamada LLM nº 0b, solo con una base propia).** Lee esas métricas agregadas y redacta el resto del formulario, como haría un ejemplo: nombre y propuesta de valor (si la base tiene la tabla opcional `business`, se copian de ahí), una descripción de cada segmento que cita sus métricas, un texto de contexto, avisos sobre los datos y un precio nuevo **elegido entre opciones calculadas en Python** (−10, +5, +10, +15 y +20 %, con retención esperada, equilibrio y cambio de ingresos), o ninguno si los datos no lo justifican. Aparece como «Borrador generado por IA a partir de tus datos», todo es editable, no sobrescribe lo que el fundador haya escrito y hay un botón «Volver a interpretar». Sin clave o si la IA falla, el borrador se hace con reglas.
 
 Después se revisan o introducen:
 - nombre del servicio y propuesta de valor;
@@ -124,6 +126,8 @@ Para cada escenario calcula:
 - beneficio bruto;
 - retención de equilibrio;
 - una «lectura de los números» objetiva, sin recomendar.
+
+Cada segmento usa la **cuota media que paga hoy** (sale de la base de datos y se puede editar en su tarjeta) y el cambio se aplica como el mismo % a todas las cuotas. Así, una base real con cuotas muy distintas por plan parte de sus ingresos reales.
 
 ### Fase 4b · Agente estratega (llamada LLM nº 2)
 
@@ -183,7 +187,7 @@ Tiene prohibido usar urgencia falsa o tácticas manipuladoras.
 
 | Herramienta | Para qué |
 |---|---|
-| pytest 9.2.0 | 50 tests |
+| pytest 9.2.0 | 65 tests |
 | `streamlit.testing.v1.AppTest` | Tests del flujo de la interfaz sin navegador |
 | `httpx.MockTransport` | Simular OpenRouter en los tests (sin clave ni coste) |
 | uv | Crear el entorno virtual (`uv venv --python 3.13`) |
@@ -200,7 +204,7 @@ Tiene prohibido usar urgencia falsa o tácticas manipuladoras.
 - La lista se comprobó en la API pública de OpenRouter el 13/12/2026. Los modelos del planteamiento inicial (Llama 3.3 70B y Qwen 2.5 72B) ya no estaban en la lista gratuita.
 - Se puede cambiar con la variable `OPENROUTER_MODELS` (ya no desde la interfaz).
 - En las pruebas del 13/12, `gemma-4-31b-it:free` devolvió a veces 429 (límite de uso) y respondieron los alternativos. Las respuestas tardan entre 30 y 80 s.
-- **Consumo estimado:** 2 llamadas y ≈ 4.000–5.000 tokens por ejecución completa; al subir una base propia, 1 llamada más de ≈ 2.000 tokens (intérprete). Los prompts miden ≈ 1.600 tokens (analista, la mitad son métricas de la base de datos) y ≈ 1.000 (estratega), y las respuestas ≈ 600–900 cada una. Las cifras exactas aparecen en cada traza.
+- **Consumo estimado:** 2 llamadas y ≈ 4.000–5.000 tokens por ejecución completa; al subir una base propia fuera de la plantilla, 2 llamadas más: lector de esquema (≈ 5.400 tokens medidos con el CSV de 250.000 filas, contando el razonamiento del modelo) e intérprete (≈ 2.000). Los prompts miden ≈ 1.600 tokens (analista, la mitad son métricas de la base de datos) y ≈ 1.000 (estratega), y las respuestas ≈ 600–900 cada una. Las cifras exactas aparecen en cada traza.
 
 ### Despliegue (previsto)
 - **Streamlit Community Cloud** (gratuito), con la clave en *Secrets*.
@@ -241,6 +245,8 @@ ai-agents-founders/
 │   ├── test_finance.py         Motor financiero con valores calculados a mano
 │   ├── test_data.py            Base de datos, estimaciones y PDF
 │   ├── test_interpreter.py     Agente intérprete y subida de bases en la app
+│   ├── test_mapping.py         Lector de esquema, normalización, privacidad y portada
+│   └── fixtures/               CSV pequeño y ficticio con columnas de una exportación real
 │   ├── test_llm.py             Parser JSON y cliente OpenRouter con red simulada
 │   └── test_app_flow.py        Flujo completo con AppTest (incluye que no se llega a la fase 4 sin validar)
 ├── data/                       fitflow.db, linguabox.db, datanest.db (bases sintéticas)
@@ -305,10 +311,11 @@ Para cada segmento *s* y escenario *e*:
 | Aceptación ciega de la IA | Casilla obligatoria y confirmación extra si no se cambia nada |
 | Sin clave | Modo demo automático, completo y claramente etiquetado |
 
-## 9. Pruebas (50 tests, todos pasan)
+## 9. Pruebas (65 tests, todos pasan)
 
-- **Finanzas:** escenarios calculados a mano, captación de clientes, equilibrios, precio por debajo del coste, sin margen, lectura de resultados, validaciones de entrada.
+- **Finanzas:** escenarios calculados a mano (también con cuotas distintas por segmento), captación de clientes, equilibrios, precio por debajo del coste, sin margen, lectura de resultados, validaciones de entrada.
 - **Base de datos y estimaciones:** métricas sobre una base construida a mano, CSV con punto y coma y fechas europeas, archivos inválidos, coherencia de las 3 bases de ejemplo, retención estimada, objetivo y clientes nuevos propuestos, bloque de datos en el prompt, PDF en los dos idiomas.
+- **Lector de esquema (14):** sin valores personales en perfil, prompts ni traza; sinónimos sobre una exportación ficticia en español; baja por estado; tramos de precio; «Otros»; repartos y filtro; respuesta de la IA aceptada o rechazada si cita una columna que no existe; portada; edición del mapeo y paso a reglas.
 - **Agente intérprete (14):** no pisa lo escrito por el fundador, borrador por reglas, borrador con modelo simulado (la tabla `business` manda, el precio sale de una opción de Python, sin filas de clientes en el prompt), subida real en la app de SQLite con y sin `business` y de CSV, «Volver a interpretar», traza `database → interpreter → analyst` y paso a reglas si fallan los modelos.
 - **LLM:** extracción de JSON, rechazo de modelos de pago, reintento tras JSON inválido, salto inmediato ante un 429, tope de tiempo, clave inválida que corta sin filtrar la clave, fallo de todos los modelos.
 - **Flujo de la interfaz:**
@@ -330,7 +337,9 @@ Para cada segmento *s* y escenario *e*:
 - **Tema propio** de estilo «etiqueta de precio risográfica»: fondo papel `#F4F1E8`, tinta `#1B1A17`, rojo `#C93A22` y verde azulado `#1E7F78` para mejoras.
 - **Tipografías:** Bricolage Grotesque (títulos), Instrument Sans (texto) e IBM Plex Mono (cifras y etiquetas).
 - **Cabecera** con indicador de las 4 fases y **botón ES/EN arriba a la derecha**, que cambia toda la app sin perder el progreso.
-- **Barra lateral:** ejemplos, subida de la base de datos (.db, .sqlite o .csv), plantilla CSV, «Quitar base de datos» y «Empezar de nuevo». La clave, los modelos y el modo los decide el servidor.
+- **Portada:** visible hasta elegir un ejemplo o subir una base; vuelve al quitar la base.
+- **«Cómo hemos leído tus datos»:** un selector por papel, explicaciones, avisos, columnas personales ocultas, filtro y «Aplicar y recalcular».
+- **Barra lateral:** ejemplos, subida de la base de datos (.db, .sqlite o .csv, con cualquier columna), plantilla CSV opcional, «Quitar base de datos» y «Empezar de nuevo». La clave, los modelos y el modo los decide el servidor.
 - **Fase 1:** panel de la base de datos y segmentos como tarjetas en rejilla de 3 columnas (en móvil se apilan), en lugar de tablas.
 - **Fase 3:** el análisis de la IA a la izquierda y los controles del fundador a la derecha, segmento a segmento; debajo, las estimaciones propuestas.
 - **Fase 4:** tarjetas por escenario, gráfico de ingresos (gris = hoy, verde = mejora, rojo = empeora) y tarjetas por segmento. Solo se descarga el informe en PDF.
@@ -355,14 +364,15 @@ Para cada segmento *s* y escenario *e*:
 | Base de datos de clientes y 3 bases sintéticas | ✅ |
 | Cambios de `COSAS_A_CAMBIAR.md` | ✅ Los 6 |
 | Agente intérprete de bases propias | ✅ Probado con IA real el 13/12 |
-| Tests | ✅ 50/50 |
+| Cualquier base de datos (lector de esquema, recuadro de mapeo, cuota por segmento) y portada | ✅ Probado con IA real el 13/12 con un CSV de 250.000 filas |
+| Tests | ✅ 65/65 |
 | Documento técnico (castellano) | ✅ Escrito · ⏳ Faltan las contribuciones de cada miembro y los enlaces |
 | README / Devpost / AI Disclosure / Time-Saved / Human Judgment / Responsible AI | ✅ Escrito · ⏳ Faltan URLs, tiempos medidos y tokens reales |
 | Diagrama de arquitectura | ✅ `docs/arquitectura.html` · ⏳ Exportar a PNG para Devpost |
 | Trazas de 3 tareas | ✅ En modo demo, con .md y .pdf · ⏳ Generar con IA real (`--live`) |
-| Capturas | ✅ 5 en `docs/screenshots/` |
+| Capturas | ✅ 6 en `docs/screenshots/` (incluida la portada) |
 | Guion del vídeo | ✅ · ⏳ Grabar y subir (≤ 3 min) |
-| Repositorio público | ⏳ Sin crear (todavía no hay git) |
+| Repositorio público | ⏳ Hay git y remoto (`github.com/moraalees/PricePulse`); falta subir los cambios y comprobar que es público |
 | Despliegue en Streamlit Cloud | ⏳ Pendiente |
 | Envío a Devpost | ⏳ Pendiente (antes del 18/12, 17:00 hora de París) |
 

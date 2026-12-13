@@ -130,3 +130,25 @@ def test_input_validation():
         )
     with pytest.raises(ValueError):
         SegmentDecision(segment="A", share_pct=100, pessimistic=90, expected=80, optimistic=95)
+
+
+def test_per_segment_fees_by_hand(decision):
+    # Fees vary by segment (a real export): A pays 20 €, B pays 100 €. Main price 30 -> 36 (+20 % for all).
+    data = BusinessInput(
+        service_name="Test", value_proposition="A test service used in unit tests.", change_type="increase",
+        current_price=30, new_price=36, active_customers=400, gross_margin_pct=80,
+        segments=[{"name": "A", "share_pct": 50, "avg_price": 20}, {"name": "B", "share_pct": 50, "avg_price": 100}],
+    )
+    d = decision.model_copy(update={"acquisition_pct": {"expected": 5.0}})
+    r = finance.compute_scenario(data, d, "expected")
+    # Today: 200 * 20 + 200 * 100 = 24,000 (not 400 * 30)
+    assert r.mrr_before == pytest.approx(24_000)
+    a, b = r.segments
+    assert (a.price_before, a.price_after, b.price_after) == pytest.approx((20, 24, 120))
+    # A 160 * 24 = 3,840; B 190 * 120 = 22,800; 20 new customers * average fee 60 * 1.2 = 1,440
+    assert r.mrr_after == pytest.approx(28_080)
+    # Profit: 24,000 * 0.8 = 19,200 -> 28,080 - (160*20 + 190*100 + 20*60) * 0.2 = 23,400
+    assert r.gross_profit_before == pytest.approx(19_200)
+    assert r.gross_profit_after == pytest.approx(23_400)
+    # The break-even depends only on the % change: 30 / 36
+    assert finance.breakeven_retention_revenue(data) == pytest.approx(83.333, rel=1e-3)

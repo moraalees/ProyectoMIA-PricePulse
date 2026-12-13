@@ -7,7 +7,7 @@ analysis to the final numbers or drafts without a ``HumanDecision``.
 
 from __future__ import annotations
 
-from . import demo, estimates, finance, prompts
+from . import demo, estimates, finance, prompts, schema_map
 from .data import DataSummary
 from .llm import CallInfo, OpenRouterClient
 from .schemas import (
@@ -34,6 +34,40 @@ def _scenario_summary(results: dict[str, finance.ScenarioResult], currency: str)
         }
         for name, r in results.items()
     }
+
+
+def run_schema_reader(
+    tables: dict, profile, lang: str, client: OpenRouterClient | None
+) -> tuple[schema_map.ColumnMapping, dict]:
+    """Decide which column plays each role. Returns the mapping and a trace event.
+
+    The model sees the profile only (no personal values, no rows). Python
+    validates the answer against the data; if it does not hold, the synonym
+    rules are used and the reason is kept as a warning. Raises ``LLMError``
+    if every free model fails (the app then uses the rules too).
+    """
+    event: dict = {"profile_sent": profile.for_prompt()}
+    proposed = None
+    if client is not None:
+        messages = prompts.schema_messages(profile, lang)
+        proposed, info = client.complete_json(messages, schema_map.ColumnMapping)
+        event.update(engine="openrouter", prompt=messages, call=info.to_dict(), model_mapping=proposed)
+        problems = schema_map.validate_mapping(tables, proposed)
+        if not problems:
+            return proposed, event
+        event["model_mapping_rejected"] = problems
+    else:
+        event["engine"] = "synonym rules (no AI)"
+    guess = schema_map.guess_mapping(profile)
+    if guess is None or schema_map.validate_mapping(tables, guess):
+        raise ValueError(
+            "Could not find a monthly price and a sign-up date in this file."
+            if guess is None else "; ".join(schema_map.validate_mapping(tables, guess))
+        )
+    if proposed is not None:
+        guess.warnings = [*problems, *guess.warnings]
+    event["rules_mapping"] = guess
+    return guess, event
 
 
 def run_interpreter(
@@ -107,10 +141,13 @@ def run_analyst(
     client: OpenRouterClient | None,
     summary: DataSummary | None = None,
     interpreter_event: dict | None = None,
+    schema_event: dict | None = None,
 ) -> AnalysisResult:
     trace.log("input", business=data)
     if summary is not None:
         trace.log("database", source=summary.source, synthetic=summary.synthetic, metrics=summary)
+    if schema_event is not None:
+        trace.log("schema", **schema_event)
     if interpreter_event is not None:
         trace.log("interpreter", **interpreter_event)
     if client is None:
@@ -177,4 +214,4 @@ def run_strategist(
     return result
 
 
-__all__ = ["run_interpreter", "option_for", "run_analyst", "run_finance", "run_strategist", "CallInfo"]
+__all__ = ["run_schema_reader", "run_interpreter", "option_for", "run_analyst", "run_finance", "run_strategist", "CallInfo"]

@@ -50,6 +50,47 @@ NPS, no past price changes...).
 Write all text values in {language}, except names copied from the input."""
 
 
+SCHEMA_SYSTEM = """You read the structure of a founder's customer export (any tool, any language) so a \
+pricing tool can use it. You see a PROFILE only: column names, kinds, empty %, ranges and the most \
+frequent values of category columns. Columns marked "personal_data" have their values hidden on purpose: \
+never use them for any role.
+
+Choose, for the table that holds one row per customer, which column plays each role:
+- "price": the customer's current recurring fee per month (required).
+- "signup_date": when the customer started (required).
+- "churn_date": when the customer left (empty while active), if there is one.
+- "status" + "churn_values": a status column and the exact values (copied from top_values) that mean the \
+customer has left. Use it when there is no churn date, or as well as it. "status_date": a date column \
+for when the status last changed, only if there is no churn date.
+- "segment": the best column to group customers by type for pricing (customer type, tier, size...). \
+Prefer a column with 2-6 values; null if none fits.
+- "plan" + "annual_values": the plan / billing column and the values that mean annual billing (empty list \
+if none do).
+- "customer_id", "usage" (monthly usage count), "tickets" (support tickets), "nps" (0-10 score): if present.
+- "extra_dimensions": up to 3 category columns that help explain price reactions, best first \
+(e.g. churn reason, acquisition channel, payment method, industry). Never personal columns.
+- "price_changes": {{"table","date","old_price","new_price","note"}} only if a table records past price \
+changes; otherwise null.
+Use null for roles that do not exist. Copy column, table and value names EXACTLY as in the profile.
+In "explanations" give one short reason per role you filled (key = role name). In "warnings" list 0-3 \
+issues for the founder (e.g. "the fee varies a lot by plan", "no churn date, status used").
+Answer ONLY with one JSON object, no markdown fences:
+{{
+  "table": "<table>", "customer_id": <col|null>, "segment": <col|null>, "price": "<col>",
+  "signup_date": "<col>", "churn_date": <col|null>, "status": <col|null>, "churn_values": ["<value>"],
+  "status_date": <col|null>, "plan": <col|null>, "annual_values": ["<value>"], "usage": <col|null>,
+  "tickets": <col|null>, "nps": <col|null>, "extra_dimensions": ["<col>"], "price_changes": null,
+  "explanations": {{"<role>": "<reason>"}}, "warnings": ["<text>"]
+}}
+Write explanations and warnings in {language}."""
+
+
+def schema_messages(profile, lang: str) -> list[dict]:
+    system = SCHEMA_SYSTEM.replace("{{", "{").replace("}}", "}").replace("{language}", LANG_NAME.get(lang, "English"))
+    user = "Map this customer export.\n" + json.dumps(profile.for_prompt(), ensure_ascii=False, indent=1)
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
 def interpreter_messages(
     summary: DataSummary, options: list[PriceOption], currency: str, lang: str
 ) -> list[dict]:
@@ -90,7 +131,10 @@ with real data (e.g. switching costs you could not see, contract terms, competit
 customer history (churn, tenure, NPS, annual contracts, failed payments, reaction to past price changes) \
 and a "data_based_retention_estimate" per segment. Anchor each range on that estimate and cite the \
 metrics you used in "evidence_from_input" (e.g. "monthly churn 4.4%"). Move away from the estimate only \
-with a reason stated in "reasoning". Raise confidence only when the data supports it.
+with a reason stated in "reasoning". Raise confidence only when the data supports it. \
+"breakdowns" give the split of extra columns per segment (e.g. churn reasons among churned customers): \
+use them as evidence when relevant. Write for the founder in plain words: never copy JSON field \
+names such as "data_based_retention_estimate" into any text.
 7. Answer ONLY with one JSON object, no markdown fences, matching this schema:
 {
   "segments": [
@@ -152,7 +196,9 @@ def _business_block(data: BusinessInput) -> dict:
         "gross_margin_pct": data.gross_margin_pct,
         "extra_context_from_founder": data.change_notes or None,
         "segments": [
-            {"name": s.name, "share_of_customers_pct": s.share_pct, "description": s.description}
+            {"name": s.name, "share_of_customers_pct": s.share_pct, "description": s.description,
+             **({"avg_monthly_fee_now": round(data.segment_price(s), 2),
+                 "avg_monthly_fee_after": round(data.segment_price(s) * data.price_ratio, 2)} if s.avg_price else {})}
             for s in data.segments
         ],
     }

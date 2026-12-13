@@ -23,6 +23,8 @@ class Segment(BaseModel):
     name: str = Field(min_length=1, max_length=60)
     share_pct: float = Field(ge=0, le=100)
     description: str = Field(default="", max_length=400)
+    # Average monthly fee this segment pays today. None = the main current price.
+    avg_price: float | None = Field(default=None, gt=0)
 
 
 class BusinessInput(BaseModel):
@@ -54,7 +56,20 @@ class BusinessInput(BaseModel):
 
     @property
     def current_mrr(self) -> float:
-        return self.active_customers * self.current_price
+        return sum(self.active_customers * s.share_pct / 100 * self.segment_price(s) for s in self.segments)
+
+    @property
+    def price_ratio(self) -> float:
+        """New / current price: the same % change is applied to every segment's fee."""
+        return self.new_price / self.current_price
+
+    def segment_price(self, seg: "Segment") -> float:
+        return seg.avg_price if seg.avg_price else self.current_price
+
+    @property
+    def avg_price(self) -> float:
+        """Average fee per active customer today (the main price when segments have none)."""
+        return self.current_mrr / self.active_customers
 
 
 # --------------------------------------------------------------------------- #

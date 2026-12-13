@@ -1,0 +1,401 @@
+id_cliente,codigo_cuenta,nombre_completo,email,tipo_cliente,plan_contratado,estado,fecha_alta,mes_alta,fecha_baja,mes_baja,motivo_baja,cuota_mensual_eur,facturacion_acumulada_eur,metodo_pago,provincia,canal_captacion,ultima_actualizacion
+100001,CLI-0000001,Luis Navarro,luis.navarro1@correo-ficticio.es,Particular,Básico,Activo,2023-11-05,2023-11,,,,27.58,80.46,PayPal,Madrid,Web Orgánico,2026-12-13 00:00:00
+100002,CLI-0000002,Elena García,elena.garcía2@correo-ficticio.es,Particular,Familiar,Baja,2025-05-06,2025-05,2025-09-05,2025-09,Precio,38.05,578.64,PayPal,Madrid,Partner / Referido,2025-09-05 00:00:00
+100003,CLI-0000003,Marta Ruiz,marta.ruiz3@correo-ficticio.es,PYME,Business Plus,Activo,2023-04-12,2023-04,,,,224.17,1258.55,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100004,CLI-0000004,Pablo García,pablo.garcía4@correo-ficticio.es,Particular,Familiar,Activo,2026-04-06,2026-04,,,,33.82,521.0,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100005,CLI-0000005,Raúl Ruiz,raúl.ruiz5@correo-ficticio.es,PYME,Business Plus,Activo,2025-05-25,2025-05,,,,241.98,1770.77,Domiciliación SEPA,Madrid,Partner / Referido,2026-12-13 00:00:00
+100006,CLI-0000006,Lucía Navarro,lucía.navarro6@correo-ficticio.es,Particular,Básico,Activo,2025-10-10,2025-10,,,,23.13,393.77,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100007,CLI-0000007,Pablo Ruiz,pablo.ruiz7@correo-ficticio.es,Particular,Familiar,Baja,2026-09-30,2026-09,2026-12-04,2026-12,Falta de uso,31.7,534.51,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-04 00:00:00
+100008,CLI-0000008,Ana Gil,ana.gil8@correo-ficticio.es,Enterprise,Corporate,Activo,2025-08-28,2025-08,,,,2285.38,62579.54,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100009,CLI-0000009,Pablo López,pablo.lópez9@correo-ficticio.es,Particular,Familiar,Activo,2026-10-01,2026-10,,,,23.11,81.29,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100010,CLI-0000010,Luis López,luis.lópez10@correo-ficticio.es,Particular,Estándar,Activo,2025-03-11,2025-03,,,,28.23,271.72,Domiciliación SEPA,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100011,CLI-0000011,Jorge López,jorge.lópez11@correo-ficticio.es,Particular,Básico,Activo,2025-04-30,2025-04,,,,24.17,231.8,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100012,CLI-0000012,Marta Moreno,marta.moreno12@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-01-09,2024-01,,,,66.09,634.86,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100013,CLI-0000013,Raúl Gil,raúl.gil13@correo-ficticio.es,Enterprise,Corporate,Activo,2026-09-03,2026-09,,,,1971.57,26101.91,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100014,CLI-0000014,Marta García,marta.garcía14@correo-ficticio.es,Particular,Estándar,Activo,2023-05-18,2023-05,,,,31.81,119.07,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100015,CLI-0000015,Jorge Navarro,jorge.navarro15@correo-ficticio.es,Particular,Estándar,Activo,2025-01-14,2025-01,,,,23.67,249.46,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100016,CLI-0000016,Raúl Moreno,raúl.moreno16@correo-ficticio.es,Particular,Estándar,Activo,2023-08-25,2023-08,,,,22.55,118.9,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100017,CLI-0000017,Pablo López,pablo.lópez17@correo-ficticio.es,Particular,Familiar,Activo,2023-11-27,2023-11,,,,30.78,53.53,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100018,CLI-0000018,Pablo López,pablo.lópez18@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-06-18,2024-06,,,,67.08,1164.58,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100019,CLI-0000019,Pablo Gil,pablo.gil19@correo-ficticio.es,PYME,Business,Baja,2024-04-09,2024-04,2025-09-25,2025-09,Precio,334.61,4188.06,Domiciliación SEPA,Bilbao,Partner / Referido,2025-09-25 00:00:00
+100020,CLI-0000020,Pablo García,pablo.garcía20@correo-ficticio.es,Enterprise,Corporate,Activo,2025-07-04,2025-07,,,,1598.72,30727.87,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100021,CLI-0000021,Pablo Gil,pablo.gil21@correo-ficticio.es,PYME,Business,Activo,2026-06-03,2026-06,,,,342.22,1276.0,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100022,CLI-0000022,Luis Gil,luis.gil22@correo-ficticio.es,Particular,Estándar,Activo,2024-01-01,2024-01,,,,29.34,676.72,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100023,CLI-0000023,Marta Navarro,marta.navarro23@correo-ficticio.es,Particular,Familiar,Baja,2023-09-18,2023-09,2026-05-28,2026-05,Soporte técnico,32.83,334.85,PayPal,Bilbao,Web Orgánico,2026-05-28 00:00:00
+100024,CLI-0000024,Elena López,elena.lópez24@correo-ficticio.es,Particular,Básico,Baja,2026-08-23,2026-08,2026-10-09,2026-10,Precio,25.53,284.88,Domiciliación SEPA,Bilbao,SEM / Ads,2026-10-09 00:00:00
+100025,CLI-0000025,Pablo Moreno,pablo.moreno25@correo-ficticio.es,Particular,Familiar,Activo,2025-05-08,2025-05,,,,31.5,816.74,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100026,CLI-0000026,Marta Navarro,marta.navarro26@correo-ficticio.es,Particular,Básico,Activo,2025-12-08,2025-12,,,,34.97,160.33,Domiciliación SEPA,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100027,CLI-0000027,Raúl García,raúl.garcía27@correo-ficticio.es,PYME,Business,Baja,2026-02-13,2026-02,2026-12-05,2026-12,Competencia,232.21,633.77,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-05 00:00:00
+100028,CLI-0000028,Jorge Gil,jorge.gil28@correo-ficticio.es,PYME,Business Plus,Suspendido,2023-05-10,2023-05,,,,276.85,4692.6,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100029,CLI-0000029,Raúl López,raúl.lópez29@correo-ficticio.es,PYME,Business Plus,Activo,2024-06-15,2024-06,,,,220.3,3939.11,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100030,CLI-0000030,Marta Gil,marta.gil30@correo-ficticio.es,Particular,Familiar,Activo,2024-03-11,2024-03,,,,32.88,154.39,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100031,CLI-0000031,Marta Gil,marta.gil31@correo-ficticio.es,PYME,Business,Activo,2023-07-12,2023-07,,,,227.11,3851.53,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100032,CLI-0000032,Ana Ruiz,ana.ruiz32@correo-ficticio.es,Particular,Familiar,Activo,2024-12-31,2024-12,,,,29.26,641.74,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100033,CLI-0000033,Jorge García,jorge.garcía33@correo-ficticio.es,PYME,Business,Activo,2025-11-15,2025-11,,,,244.91,612.2,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100034,CLI-0000034,Elena López,elena.lópez34@correo-ficticio.es,Autónomo,Business Starter,Activo,2026-10-16,2026-10,,,,69.46,222.85,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100035,CLI-0000035,Luis Ruiz,luis.ruiz35@correo-ficticio.es,Particular,Básico,Activo,2023-05-29,2023-05,,,,31.95,223.49,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100036,CLI-0000036,Marta García,marta.garcía36@correo-ficticio.es,Particular,Familiar,Activo,2026-02-06,2026-02,,,,33.77,846.17,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100037,CLI-0000037,Jorge Ruiz,jorge.ruiz37@correo-ficticio.es,Particular,Estándar,Activo,2024-09-30,2024-09,,,,30.0,184.77,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100038,CLI-0000038,Jorge Navarro,jorge.navarro38@correo-ficticio.es,Particular,Estándar,Activo,2023-02-07,2023-02,,,,25.42,418.94,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100039,CLI-0000039,Lucía Gil,lucía.gil39@correo-ficticio.es,PYME,Business,Activo,2026-01-23,2026-01,,,,367.5,3117.45,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100040,CLI-0000040,Ana García,ana.garcía40@correo-ficticio.es,Particular,Familiar,Activo,2024-12-12,2024-12,,,,34.34,252.37,Domiciliación SEPA,Madrid,Web Orgánico,2026-12-13 00:00:00
+100041,CLI-0000041,Jorge Gil,jorge.gil41@correo-ficticio.es,PYME,Business Plus,Activo,2025-02-19,2025-02,,,,207.24,1816.93,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100042,CLI-0000042,Pablo López,pablo.lópez42@correo-ficticio.es,Particular,Básico,Activo,2024-11-04,2024-11,,,,38.38,299.31,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100043,CLI-0000043,Jorge López,jorge.lópez43@correo-ficticio.es,Particular,Familiar,Activo,2023-06-21,2023-06,,,,34.97,109.04,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100044,CLI-0000044,Jorge García,jorge.garcía44@correo-ficticio.es,PYME,Business,Baja,2025-03-17,2025-03,2026-02-21,2026-02,Soporte técnico,330.2,6241.4,Tarjeta Crédito,Madrid,SEM / Ads,2026-02-21 00:00:00
+100045,CLI-0000045,Elena Gil,elena.gil45@correo-ficticio.es,PYME,Business,Baja,2026-08-10,2026-08,2026-12-09,2026-12,Precio,340.82,5112.27,PayPal,Bilbao,Partner / Referido,2026-12-09 00:00:00
+100046,CLI-0000046,Pablo García,pablo.garcía46@correo-ficticio.es,PYME,Business Plus,Baja,2023-06-24,2023-06,2024-04-21,2024-04,Soporte técnico,295.01,5473.5,PayPal,Bilbao,Partner / Referido,2024-04-21 00:00:00
+100047,CLI-0000047,Luis Gil,luis.gil47@correo-ficticio.es,Particular,Familiar,Baja,2024-06-24,2024-06,2026-10-18,2026-10,Precio,32.87,87.46,PayPal,Sevilla,SEM / Ads,2026-10-18 00:00:00
+100048,CLI-0000048,Jorge Gil,jorge.gil48@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-06-27,2024-06,,,,61.77,749.84,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100049,CLI-0000049,Luis Navarro,luis.navarro49@correo-ficticio.es,Autónomo,Pro,Activo,2026-06-17,2026-06,,,,55.74,1233.46,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100050,CLI-0000050,Lucía Gil,lucía.gil50@correo-ficticio.es,PYME,Business,Activo,2023-01-26,2023-01,,,,317.86,5869.72,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100051,CLI-0000051,Jorge Ruiz,jorge.ruiz51@correo-ficticio.es,Particular,Básico,Activo,2025-08-12,2025-08,,,,37.85,45.23,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100052,CLI-0000052,Jorge López,jorge.lópez52@correo-ficticio.es,Enterprise,Corporate,Activo,2025-07-09,2025-07,,,,2202.66,10732.01,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100053,CLI-0000053,Pablo López,pablo.lópez53@correo-ficticio.es,Particular,Estándar,Activo,2026-07-17,2026-07,,,,37.16,452.94,Domiciliación SEPA,Madrid,Web Orgánico,2026-12-13 00:00:00
+100054,CLI-0000054,Marta Moreno,marta.moreno54@correo-ficticio.es,Enterprise,Corporate,Activo,2026-10-27,2026-10,,,,1943.89,9463.38,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100055,CLI-0000055,Ana Gil,ana.gil55@correo-ficticio.es,Autónomo,Business Starter,Baja,2025-03-26,2025-03,2025-11-11,2025-11,Falta de uso,57.25,768.43,PayPal,Madrid,SEM / Ads,2025-11-11 00:00:00
+100056,CLI-0000056,Luis García,luis.garcía56@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-07-17,2024-07,,,,67.02,329.75,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100057,CLI-0000057,Ana Gil,ana.gil57@correo-ficticio.es,Particular,Estándar,Activo,2025-02-03,2025-02,,,,37.44,848.41,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100058,CLI-0000058,Lucía Moreno,lucía.moreno58@correo-ficticio.es,Particular,Básico,Activo,2025-04-21,2025-04,,,,37.41,508.59,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100059,CLI-0000059,Elena Gil,elena.gil59@correo-ficticio.es,Particular,Básico,Activo,2024-09-01,2024-09,,,,26.42,514.87,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100060,CLI-0000060,Jorge Moreno,jorge.moreno60@correo-ficticio.es,PYME,Business Plus,Baja,2023-06-03,2023-06,2026-04-16,2026-04,Soporte técnico,272.59,4812.45,Domiciliación SEPA,Madrid,Web Orgánico,2026-04-16 00:00:00
+100061,CLI-0000061,Lucía Navarro,lucía.navarro61@correo-ficticio.es,Particular,Básico,Activo,2023-07-06,2023-07,,,,36.97,682.2,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100062,CLI-0000062,Ana Moreno,ana.moreno62@correo-ficticio.es,PYME,Business Plus,Activo,2024-03-06,2024-03,,,,297.7,3261.6,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100063,CLI-0000063,Jorge Moreno,jorge.moreno63@correo-ficticio.es,PYME,Business Plus,Baja,2024-03-18,2024-03,2026-10-22,2026-10,Soporte técnico,273.34,2863.81,Domiciliación SEPA,Madrid,Web Orgánico,2026-10-22 00:00:00
+100064,CLI-0000064,Ana García,ana.garcía64@correo-ficticio.es,Particular,Estándar,Activo,2025-08-27,2025-08,,,,37.74,837.5,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100065,CLI-0000065,Luis Gil,luis.gil65@correo-ficticio.es,Particular,Familiar,Activo,2023-08-12,2023-08,,,,32.65,695.38,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100066,CLI-0000066,Ana Gil,ana.gil66@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-01-03,2023-01,,,,79.2,1188.4,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100067,CLI-0000067,Jorge Moreno,jorge.moreno67@correo-ficticio.es,PYME,Business Plus,Baja,2023-08-18,2023-08,2025-05-24,2025-05,Competencia,334.67,294.52,PayPal,Sevilla,SEM / Ads,2025-05-24 00:00:00
+100068,CLI-0000068,Raúl Navarro,raúl.navarro68@correo-ficticio.es,Particular,Básico,Activo,2024-10-09,2024-10,,,,30.85,55.47,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100069,CLI-0000069,Elena García,elena.garcía69@correo-ficticio.es,Particular,Estándar,Baja,2023-02-14,2023-02,2026-10-31,2026-10,Competencia,33.01,834.89,Domiciliación SEPA,Sevilla,Web Orgánico,2026-10-31 00:00:00
+100070,CLI-0000070,Jorge García,jorge.garcía70@correo-ficticio.es,PYME,Business Plus,Activo,2025-05-11,2025-05,,,,325.89,4457.82,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100071,CLI-0000071,Lucía Ruiz,lucía.ruiz71@correo-ficticio.es,Particular,Básico,Activo,2024-02-02,2024-02,,,,38.13,461.32,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100072,CLI-0000072,Marta Moreno,marta.moreno72@correo-ficticio.es,Particular,Básico,Baja,2026-09-24,2026-09,2026-12-01,2026-12,Competencia,21.43,548.63,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-01 00:00:00
+100073,CLI-0000073,Luis García,luis.garcía73@correo-ficticio.es,Particular,Básico,Activo,2025-03-16,2025-03,,,,26.93,191.4,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100074,CLI-0000074,Pablo Moreno,pablo.moreno74@correo-ficticio.es,Particular,Básico,Activo,2026-09-22,2026-09,,,,22.96,98.07,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100075,CLI-0000075,Elena Ruiz,elena.ruiz75@correo-ficticio.es,Enterprise,Corporate,Activo,2023-09-11,2023-09,,,,2505.73,28436.16,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100076,CLI-0000076,Pablo Ruiz,pablo.ruiz76@correo-ficticio.es,Particular,Familiar,Activo,2026-01-14,2026-01,,,,37.15,56.35,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100077,CLI-0000077,Luis García,luis.garcía77@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-03-25,2023-03,,,,50.65,175.01,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100078,CLI-0000078,Lucía Ruiz,lucía.ruiz78@correo-ficticio.es,Particular,Básico,Baja,2026-06-17,2026-06,2026-10-06,2026-10,Precio,21.44,233.46,Tarjeta Crédito,Bilbao,SEM / Ads,2026-10-06 00:00:00
+100079,CLI-0000079,Raúl López,raúl.lópez79@correo-ficticio.es,Enterprise,Corporate,Activo,2025-03-02,2025-03,,,,1700.5,50976.41,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100080,CLI-0000080,Raúl Ruiz,raúl.ruiz80@correo-ficticio.es,Autónomo,Pro,Activo,2026-05-28,2026-05,,,,62.44,766.25,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100081,CLI-0000081,Pablo López,pablo.lópez81@correo-ficticio.es,Particular,Estándar,Activo,2023-03-11,2023-03,,,,36.9,889.41,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100082,CLI-0000082,Marta López,marta.lópez82@correo-ficticio.es,Particular,Básico,Activo,2025-05-12,2025-05,,,,28.5,569.67,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100083,CLI-0000083,Lucía Ruiz,lucía.ruiz83@correo-ficticio.es,Particular,Familiar,Activo,2026-09-22,2026-09,,,,25.82,251.03,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100084,CLI-0000084,Jorge Ruiz,jorge.ruiz84@correo-ficticio.es,Particular,Básico,Activo,2024-05-17,2024-05,,,,28.13,893.43,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100085,CLI-0000085,Luis García,luis.garcía85@correo-ficticio.es,PYME,Business Plus,Activo,2023-07-25,2023-07,,,,350.46,2195.15,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100086,CLI-0000086,Jorge García,jorge.garcía86@correo-ficticio.es,Autónomo,Business Starter,Baja,2024-04-21,2024-04,2024-12-01,2024-12,Competencia,60.11,529.39,PayPal,Madrid,Web Orgánico,2024-12-01 00:00:00
+100087,CLI-0000087,Pablo Ruiz,pablo.ruiz87@correo-ficticio.es,PYME,Business,Activo,2026-06-23,2026-06,,,,207.05,8548.96,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100088,CLI-0000088,Elena Gil,elena.gil88@correo-ficticio.es,PYME,Business Plus,Activo,2024-02-21,2024-02,,,,231.16,2865.3,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100089,CLI-0000089,Marta Gil,marta.gil89@correo-ficticio.es,Particular,Familiar,Activo,2023-05-10,2023-05,,,,22.64,172.41,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100090,CLI-0000090,Lucía Gil,lucía.gil90@correo-ficticio.es,Enterprise,Corporate,Activo,2026-09-29,2026-09,,,,1991.74,3209.18,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100091,CLI-0000091,Elena López,elena.lópez91@correo-ficticio.es,Particular,Estándar,Baja,2025-04-09,2025-04,2025-05-15,2025-05,Precio,35.77,383.41,Tarjeta Crédito,Sevilla,Web Orgánico,2025-05-15 00:00:00
+100092,CLI-0000092,Luis Navarro,luis.navarro92@correo-ficticio.es,Particular,Familiar,Activo,2023-04-16,2023-04,,,,37.69,671.41,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100093,CLI-0000093,Luis Moreno,luis.moreno93@correo-ficticio.es,Particular,Estándar,Baja,2025-12-03,2025-12,2026-02-05,2026-02,Competencia,26.43,758.44,Domiciliación SEPA,Sevilla,SEM / Ads,2026-02-05 00:00:00
+100094,CLI-0000094,Marta Gil,marta.gil94@correo-ficticio.es,Particular,Básico,Suspendido,2026-07-27,2026-07,,,,32.18,564.81,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100095,CLI-0000095,Marta Moreno,marta.moreno95@correo-ficticio.es,PYME,Business Plus,Activo,2023-03-27,2023-03,,,,220.54,2326.94,PayPal,Madrid,Web Orgánico,2026-12-13 00:00:00
+100096,CLI-0000096,Luis Moreno,luis.moreno96@correo-ficticio.es,Autónomo,Business Starter,Baja,2026-10-08,2026-10,2026-11-27,2026-11,Falta de uso,67.54,616.16,Domiciliación SEPA,Sevilla,SEM / Ads,2026-11-27 00:00:00
+100097,CLI-0000097,Ana García,ana.garcía97@correo-ficticio.es,PYME,Business Plus,Activo,2025-07-04,2025-07,,,,279.06,3977.96,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100098,CLI-0000098,Pablo Moreno,pablo.moreno98@correo-ficticio.es,Autónomo,Business Starter,Baja,2025-03-30,2025-03,2025-09-07,2025-09,Precio,73.24,968.81,PayPal,Madrid,Web Orgánico,2025-09-07 00:00:00
+100099,CLI-0000099,Luis García,luis.garcía99@correo-ficticio.es,PYME,Business Plus,Activo,2023-06-18,2023-06,,,,311.12,6766.77,Domiciliación SEPA,Madrid,Partner / Referido,2026-12-13 00:00:00
+100100,CLI-0000100,Lucía López,lucía.lópez100@correo-ficticio.es,PYME,Business,Baja,2023-08-13,2023-08,2026-06-15,2026-06,Precio,341.95,5330.32,Tarjeta Crédito,Madrid,SEM / Ads,2026-06-15 00:00:00
+100101,CLI-0000101,Marta Ruiz,marta.ruiz101@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-07-17,2024-07,,,,51.15,534.64,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100102,CLI-0000102,Lucía Gil,lucía.gil102@correo-ficticio.es,Particular,Estándar,Baja,2024-02-12,2024-02,2024-08-25,2024-08,Soporte técnico,24.04,712.84,Domiciliación SEPA,Bilbao,Web Orgánico,2024-08-25 00:00:00
+100103,CLI-0000103,Luis Ruiz,luis.ruiz103@correo-ficticio.es,PYME,Business Plus,Activo,2025-01-06,2025-01,,,,325.68,3355.17,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100104,CLI-0000104,Jorge López,jorge.lópez104@correo-ficticio.es,Particular,Familiar,Activo,2024-11-08,2024-11,,,,34.38,72.01,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100105,CLI-0000105,Ana Gil,ana.gil105@correo-ficticio.es,PYME,Business,Activo,2026-04-14,2026-04,,,,237.4,2689.88,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100106,CLI-0000106,Ana García,ana.garcía106@correo-ficticio.es,Particular,Básico,Baja,2023-04-08,2023-04,2024-08-15,2024-08,Precio,31.21,294.25,PayPal,Sevilla,Partner / Referido,2024-08-15 00:00:00
+100107,CLI-0000107,Jorge Ruiz,jorge.ruiz107@correo-ficticio.es,Particular,Familiar,Activo,2026-04-10,2026-04,,,,35.91,168.0,Domiciliación SEPA,Madrid,Partner / Referido,2026-12-13 00:00:00
+100108,CLI-0000108,Lucía Moreno,lucía.moreno108@correo-ficticio.es,Particular,Estándar,Baja,2023-07-16,2023-07,2024-06-06,2024-06,Precio,22.01,744.17,Tarjeta Crédito,Bilbao,Partner / Referido,2024-06-06 00:00:00
+100109,CLI-0000109,Jorge López,jorge.lópez109@correo-ficticio.es,PYME,Business,Activo,2026-05-17,2026-05,,,,207.02,4678.07,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100110,CLI-0000110,Jorge López,jorge.lópez110@correo-ficticio.es,Particular,Estándar,Baja,2023-08-03,2023-08,2026-10-04,2026-10,Competencia,30.33,589.14,PayPal,Bilbao,SEM / Ads,2026-10-04 00:00:00
+100111,CLI-0000111,Lucía Gil,lucía.gil111@correo-ficticio.es,Autónomo,Pro,Activo,2023-12-24,2023-12,,,,80.38,1364.3,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100112,CLI-0000112,Luis Gil,luis.gil112@correo-ficticio.es,Particular,Familiar,Activo,2025-06-13,2025-06,,,,29.14,226.58,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100113,CLI-0000113,Ana Ruiz,ana.ruiz113@correo-ficticio.es,PYME,Business Plus,Activo,2023-09-10,2023-09,,,,316.76,7866.28,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100114,CLI-0000114,Ana López,ana.lópez114@correo-ficticio.es,Autónomo,Business Starter,Baja,2024-03-20,2024-03,2025-09-20,2025-09,Competencia,74.71,426.59,Domiciliación SEPA,Bilbao,SEM / Ads,2025-09-20 00:00:00
+100115,CLI-0000115,Elena Gil,elena.gil115@correo-ficticio.es,Particular,Familiar,Activo,2025-03-07,2025-03,,,,38.67,762.12,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100116,CLI-0000116,Jorge Navarro,jorge.navarro116@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-01-14,2023-01,,,,72.76,766.03,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100117,CLI-0000117,Luis Navarro,luis.navarro117@correo-ficticio.es,Autónomo,Pro,Baja,2023-10-24,2023-10,2024-07-09,2024-07,Falta de uso,79.76,1321.93,Domiciliación SEPA,Madrid,Web Orgánico,2024-07-09 00:00:00
+100118,CLI-0000118,Ana García,ana.garcía118@correo-ficticio.es,PYME,Business Plus,Baja,2026-07-22,2026-07,2026-08-29,2026-08,Competencia,339.3,7058.69,PayPal,Madrid,Partner / Referido,2026-08-29 00:00:00
+100119,CLI-0000119,Luis García,luis.garcía119@correo-ficticio.es,Enterprise,Corporate,Activo,2023-08-08,2023-08,,,,2666.06,57586.68,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100120,CLI-0000120,Jorge Ruiz,jorge.ruiz120@correo-ficticio.es,PYME,Business Plus,Baja,2025-09-04,2025-09,2025-11-23,2025-11,Falta de uso,271.96,457.89,Tarjeta Crédito,Sevilla,Web Orgánico,2025-11-23 00:00:00
+100121,CLI-0000121,Raúl Ruiz,raúl.ruiz121@correo-ficticio.es,PYME,Business,Suspendido,2025-01-23,2025-01,,,,334.43,543.27,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100122,CLI-0000122,Luis Navarro,luis.navarro122@correo-ficticio.es,Particular,Estándar,Activo,2023-04-09,2023-04,,,,24.07,31.13,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100123,CLI-0000123,Marta Moreno,marta.moreno123@correo-ficticio.es,Particular,Familiar,Baja,2025-10-02,2025-10,2026-10-22,2026-10,Falta de uso,38.23,478.17,PayPal,Madrid,SEM / Ads,2026-10-22 00:00:00
+100124,CLI-0000124,Luis Moreno,luis.moreno124@correo-ficticio.es,Autónomo,Pro,Activo,2024-04-19,2024-04,,,,66.76,701.4,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100125,CLI-0000125,Lucía Ruiz,lucía.ruiz125@correo-ficticio.es,Particular,Estándar,Baja,2026-08-15,2026-08,2026-10-10,2026-10,Competencia,27.83,799.06,Domiciliación SEPA,Sevilla,Web Orgánico,2026-10-10 00:00:00
+100126,CLI-0000126,Pablo Navarro,pablo.navarro126@correo-ficticio.es,Particular,Básico,Activo,2026-05-24,2026-05,,,,36.62,421.77,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100127,CLI-0000127,Jorge López,jorge.lópez127@correo-ficticio.es,Particular,Estándar,Activo,2025-06-17,2025-06,,,,29.32,800.06,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100128,CLI-0000128,Jorge Gil,jorge.gil128@correo-ficticio.es,Particular,Estándar,Baja,2026-06-18,2026-06,2026-08-26,2026-08,Falta de uso,23.9,315.43,Domiciliación SEPA,Sevilla,Partner / Referido,2026-08-26 00:00:00
+100129,CLI-0000129,Jorge Moreno,jorge.moreno129@correo-ficticio.es,Enterprise,Corporate,Activo,2023-12-04,2023-12,,,,2709.63,50508.67,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100130,CLI-0000130,Lucía López,lucía.lópez130@correo-ficticio.es,Particular,Estándar,Activo,2023-08-12,2023-08,,,,29.35,40.98,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100131,CLI-0000131,Marta Ruiz,marta.ruiz131@correo-ficticio.es,Particular,Familiar,Activo,2026-07-19,2026-07,,,,34.29,34.8,Domiciliación SEPA,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100132,CLI-0000132,Jorge Gil,jorge.gil132@correo-ficticio.es,PYME,Business,Activo,2026-08-18,2026-08,,,,309.2,4036.51,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100133,CLI-0000133,Marta Ruiz,marta.ruiz133@correo-ficticio.es,PYME,Business Plus,Activo,2025-05-09,2025-05,,,,282.05,447.47,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100134,CLI-0000134,Ana Moreno,ana.moreno134@correo-ficticio.es,PYME,Business Plus,Activo,2024-01-10,2024-01,,,,354.8,1164.23,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100135,CLI-0000135,Raúl Navarro,raúl.navarro135@correo-ficticio.es,Particular,Básico,Activo,2024-02-14,2024-02,,,,33.91,475.61,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100136,CLI-0000136,Marta Moreno,marta.moreno136@correo-ficticio.es,Particular,Familiar,Baja,2025-07-24,2025-07,2026-08-08,2026-08,Precio,34.12,564.18,PayPal,Madrid,SEM / Ads,2026-08-08 00:00:00
+100137,CLI-0000137,Elena Moreno,elena.moreno137@correo-ficticio.es,Particular,Familiar,Baja,2025-03-29,2025-03,2025-07-13,2025-07,Falta de uso,31.44,125.05,Tarjeta Crédito,Bilbao,SEM / Ads,2025-07-13 00:00:00
+100138,CLI-0000138,Raúl López,raúl.lópez138@correo-ficticio.es,Enterprise,Corporate,Activo,2025-12-15,2025-12,,,,1632.92,49395.4,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100139,CLI-0000139,Pablo Gil,pablo.gil139@correo-ficticio.es,PYME,Business Plus,Activo,2024-04-07,2024-04,,,,279.55,2717.74,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100140,CLI-0000140,Lucía Gil,lucía.gil140@correo-ficticio.es,Autónomo,Business Starter,Activo,2025-08-19,2025-08,,,,68.97,1829.24,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100141,CLI-0000141,Pablo Moreno,pablo.moreno141@correo-ficticio.es,Particular,Estándar,Activo,2024-07-29,2024-07,,,,28.71,584.45,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100142,CLI-0000142,Pablo López,pablo.lópez142@correo-ficticio.es,Autónomo,Business Starter,Baja,2025-02-27,2025-02,2026-10-28,2026-10,Precio,67.85,439.13,Domiciliación SEPA,Bilbao,SEM / Ads,2026-10-28 00:00:00
+100143,CLI-0000143,Marta Moreno,marta.moreno143@correo-ficticio.es,Particular,Estándar,Activo,2023-07-27,2023-07,,,,35.13,211.43,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100144,CLI-0000144,Lucía López,lucía.lópez144@correo-ficticio.es,PYME,Business Plus,Activo,2026-05-30,2026-05,,,,317.97,4672.02,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100145,CLI-0000145,Jorge López,jorge.lópez145@correo-ficticio.es,Autónomo,Business Starter,Baja,2026-02-10,2026-02,2026-10-12,2026-10,Soporte técnico,64.13,932.9,Domiciliación SEPA,Bilbao,SEM / Ads,2026-10-12 00:00:00
+100146,CLI-0000146,Marta Ruiz,marta.ruiz146@correo-ficticio.es,Particular,Estándar,Activo,2023-12-04,2023-12,,,,33.53,462.92,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100147,CLI-0000147,Pablo Gil,pablo.gil147@correo-ficticio.es,Particular,Familiar,Baja,2026-10-16,2026-10,2026-12-05,2026-12,Precio,21.37,69.91,PayPal,Sevilla,Web Orgánico,2026-12-05 00:00:00
+100148,CLI-0000148,Ana López,ana.lópez148@correo-ficticio.es,Particular,Familiar,Activo,2025-09-19,2025-09,,,,28.48,140.4,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100149,CLI-0000149,Lucía Moreno,lucía.moreno149@correo-ficticio.es,Particular,Estándar,Activo,2025-12-12,2025-12,,,,28.6,512.0,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100150,CLI-0000150,Pablo López,pablo.lópez150@correo-ficticio.es,Autónomo,Business Starter,Activo,2025-04-06,2025-04,,,,72.86,656.95,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100151,CLI-0000151,Elena Gil,elena.gil151@correo-ficticio.es,Particular,Familiar,Baja,2026-07-24,2026-07,2026-08-28,2026-08,Soporte técnico,30.82,73.24,Tarjeta Crédito,Madrid,Web Orgánico,2026-08-28 00:00:00
+100152,CLI-0000152,Elena Navarro,elena.navarro152@correo-ficticio.es,Particular,Básico,Activo,2025-08-30,2025-08,,,,32.28,635.87,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100153,CLI-0000153,Luis Gil,luis.gil153@correo-ficticio.es,Particular,Básico,Activo,2026-09-28,2026-09,,,,36.65,396.77,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100154,CLI-0000154,Lucía Ruiz,lucía.ruiz154@correo-ficticio.es,Particular,Básico,Activo,2023-10-12,2023-10,,,,28.59,307.08,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100155,CLI-0000155,Ana García,ana.garcía155@correo-ficticio.es,PYME,Business Plus,Activo,2023-04-22,2023-04,,,,297.88,7877.47,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100156,CLI-0000156,Raúl Moreno,raúl.moreno156@correo-ficticio.es,PYME,Business,Activo,2026-05-01,2026-05,,,,213.68,4187.67,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100157,CLI-0000157,Luis López,luis.lópez157@correo-ficticio.es,Particular,Básico,Activo,2023-01-20,2023-01,,,,23.32,45.47,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100158,CLI-0000158,Marta Gil,marta.gil158@correo-ficticio.es,Particular,Básico,Activo,2024-01-19,2024-01,,,,26.28,515.02,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100159,CLI-0000159,Ana García,ana.garcía159@correo-ficticio.es,Enterprise,Corporate,Activo,2024-06-04,2024-06,,,,1488.56,41727.48,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100160,CLI-0000160,Ana Ruiz,ana.ruiz160@correo-ficticio.es,Particular,Estándar,Baja,2026-05-14,2026-05,2026-10-15,2026-10,Soporte técnico,29.46,174.83,Domiciliación SEPA,Sevilla,Partner / Referido,2026-10-15 00:00:00
+100161,CLI-0000161,Lucía Navarro,lucía.navarro161@correo-ficticio.es,Particular,Estándar,Activo,2025-05-05,2025-05,,,,26.26,82.75,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100162,CLI-0000162,Marta Navarro,marta.navarro162@correo-ficticio.es,Particular,Estándar,Activo,2026-05-25,2026-05,,,,31.52,879.46,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100163,CLI-0000163,Raúl Ruiz,raúl.ruiz163@correo-ficticio.es,PYME,Business,Activo,2026-05-17,2026-05,,,,254.48,2500.21,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100164,CLI-0000164,Marta Ruiz,marta.ruiz164@correo-ficticio.es,Particular,Familiar,Suspendido,2023-10-16,2023-10,,,,33.32,824.96,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100165,CLI-0000165,Jorge Ruiz,jorge.ruiz165@correo-ficticio.es,Particular,Familiar,Activo,2025-09-19,2025-09,,,,22.04,374.08,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100166,CLI-0000166,Luis Navarro,luis.navarro166@correo-ficticio.es,PYME,Business Plus,Activo,2023-01-20,2023-01,,,,331.54,2209.64,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100167,CLI-0000167,Jorge López,jorge.lópez167@correo-ficticio.es,Autónomo,Pro,Activo,2025-12-04,2025-12,,,,50.55,386.89,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100168,CLI-0000168,Marta López,marta.lópez168@correo-ficticio.es,PYME,Business,Activo,2025-01-05,2025-01,,,,357.27,4361.87,Domiciliación SEPA,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100169,CLI-0000169,Ana Ruiz,ana.ruiz169@correo-ficticio.es,Particular,Estándar,Baja,2023-06-17,2023-06,2026-11-21,2026-11,Precio,22.69,208.04,PayPal,Sevilla,Partner / Referido,2026-11-21 00:00:00
+100170,CLI-0000170,Elena García,elena.garcía170@correo-ficticio.es,PYME,Business Plus,Activo,2024-06-19,2024-06,,,,330.7,7052.64,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100171,CLI-0000171,Ana García,ana.garcía171@correo-ficticio.es,Particular,Familiar,Activo,2024-01-06,2024-01,,,,27.65,643.85,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100172,CLI-0000172,Lucía Ruiz,lucía.ruiz172@correo-ficticio.es,PYME,Business,Activo,2023-09-03,2023-09,,,,309.05,8189.81,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100173,CLI-0000173,Jorge López,jorge.lópez173@correo-ficticio.es,Particular,Básico,Activo,2023-11-24,2023-11,,,,37.95,848.82,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100174,CLI-0000174,Raúl García,raúl.garcía174@correo-ficticio.es,Autónomo,Pro,Activo,2023-04-07,2023-04,,,,48.79,1419.4,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100175,CLI-0000175,Raúl Ruiz,raúl.ruiz175@correo-ficticio.es,Particular,Estándar,Activo,2026-04-26,2026-04,,,,25.63,138.0,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100176,CLI-0000176,Raúl Gil,raúl.gil176@correo-ficticio.es,Particular,Básico,Activo,2023-10-21,2023-10,,,,35.38,166.55,Domiciliación SEPA,Madrid,Partner / Referido,2026-12-13 00:00:00
+100177,CLI-0000177,Elena García,elena.garcía177@correo-ficticio.es,Autónomo,Pro,Activo,2023-10-14,2023-10,,,,60.23,672.92,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100178,CLI-0000178,Marta Gil,marta.gil178@correo-ficticio.es,PYME,Business Plus,Activo,2023-10-20,2023-10,,,,294.13,1481.04,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100179,CLI-0000179,Pablo López,pablo.lópez179@correo-ficticio.es,Particular,Estándar,Baja,2023-11-15,2023-11,2025-08-13,2025-08,Soporte técnico,22.97,426.88,Tarjeta Crédito,Madrid,Web Orgánico,2025-08-13 00:00:00
+100180,CLI-0000180,Raúl Ruiz,raúl.ruiz180@correo-ficticio.es,Enterprise,Corporate,Activo,2023-04-27,2023-04,,,,1794.82,14378.77,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100181,CLI-0000181,Elena López,elena.lópez181@correo-ficticio.es,Enterprise,Corporate,Baja,2024-05-02,2024-05,2025-03-24,2025-03,Falta de uso,1651.88,41064.4,Tarjeta Crédito,Bilbao,SEM / Ads,2025-03-24 00:00:00
+100182,CLI-0000182,Lucía López,lucía.lópez182@correo-ficticio.es,Particular,Estándar,Baja,2025-06-26,2025-06,2026-09-25,2026-09,Soporte técnico,21.73,385.78,Tarjeta Crédito,Bilbao,Web Orgánico,2026-09-25 00:00:00
+100183,CLI-0000183,Marta López,marta.lópez183@correo-ficticio.es,Particular,Familiar,Activo,2024-01-04,2024-01,,,,22.43,106.06,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100184,CLI-0000184,Lucía López,lucía.lópez184@correo-ficticio.es,Autónomo,Pro,Baja,2023-12-26,2023-12,2025-02-21,2025-02,Precio,69.15,996.17,PayPal,Madrid,Partner / Referido,2025-02-21 00:00:00
+100185,CLI-0000185,Luis García,luis.garcía185@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-11-17,2024-11,,,,77.26,918.95,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100186,CLI-0000186,Ana Ruiz,ana.ruiz186@correo-ficticio.es,Particular,Familiar,Baja,2025-01-21,2025-01,2026-03-07,2026-03,Soporte técnico,38.44,92.07,Tarjeta Crédito,Bilbao,Web Orgánico,2026-03-07 00:00:00
+100187,CLI-0000187,Ana Ruiz,ana.ruiz187@correo-ficticio.es,Autónomo,Pro,Activo,2024-10-19,2024-10,,,,78.89,951.66,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100188,CLI-0000188,Jorge Navarro,jorge.navarro188@correo-ficticio.es,Autónomo,Pro,Baja,2023-10-03,2023-10,2024-05-01,2024-05,Competencia,47.22,512.32,Domiciliación SEPA,Madrid,Web Orgánico,2024-05-01 00:00:00
+100189,CLI-0000189,Raúl Navarro,raúl.navarro189@correo-ficticio.es,Autónomo,Pro,Suspendido,2024-02-04,2024-02,,,,69.54,246.95,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100190,CLI-0000190,Lucía García,lucía.garcía190@correo-ficticio.es,Particular,Básico,Suspendido,2023-09-10,2023-09,,,,23.19,799.46,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100191,CLI-0000191,Elena López,elena.lópez191@correo-ficticio.es,Autónomo,Pro,Activo,2023-10-29,2023-10,,,,78.28,760.96,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100192,CLI-0000192,Pablo Ruiz,pablo.ruiz192@correo-ficticio.es,Particular,Estándar,Activo,2025-03-21,2025-03,,,,25.33,321.52,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100193,CLI-0000193,Pablo López,pablo.lópez193@correo-ficticio.es,Autónomo,Business Starter,Baja,2026-02-23,2026-02,2026-06-08,2026-06,Precio,56.96,1016.38,Domiciliación SEPA,Sevilla,SEM / Ads,2026-06-08 00:00:00
+100194,CLI-0000194,Elena Moreno,elena.moreno194@correo-ficticio.es,Particular,Estándar,Baja,2026-10-02,2026-10,2026-11-09,2026-11,Precio,35.57,799.4,Domiciliación SEPA,Madrid,Partner / Referido,2026-11-09 00:00:00
+100195,CLI-0000195,Ana Navarro,ana.navarro195@correo-ficticio.es,PYME,Business,Activo,2026-10-21,2026-10,,,,242.35,4585.32,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100196,CLI-0000196,Luis García,luis.garcía196@correo-ficticio.es,Particular,Familiar,Activo,2024-09-17,2024-09,,,,38.26,831.32,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100197,CLI-0000197,Marta Ruiz,marta.ruiz197@correo-ficticio.es,PYME,Business Plus,Activo,2023-10-31,2023-10,,,,298.23,2550.54,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100198,CLI-0000198,Jorge Gil,jorge.gil198@correo-ficticio.es,Particular,Estándar,Suspendido,2025-07-19,2025-07,,,,24.62,648.01,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100199,CLI-0000199,Jorge Ruiz,jorge.ruiz199@correo-ficticio.es,PYME,Business,Activo,2025-08-18,2025-08,,,,231.79,4796.99,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100200,CLI-0000200,Pablo Navarro,pablo.navarro200@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-11-29,2023-11,,,,61.68,574.11,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100201,CLI-0000201,Pablo Moreno,pablo.moreno201@correo-ficticio.es,Autónomo,Pro,Suspendido,2023-11-21,2023-11,,,,62.63,1562.13,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100202,CLI-0000202,Elena Ruiz,elena.ruiz202@correo-ficticio.es,Particular,Familiar,Activo,2026-10-19,2026-10,,,,27.34,617.55,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100203,CLI-0000203,Lucía Gil,lucía.gil203@correo-ficticio.es,Autónomo,Pro,Baja,2025-11-26,2025-11,2026-08-26,2026-08,Soporte técnico,75.79,69.77,PayPal,Bilbao,Web Orgánico,2026-08-26 00:00:00
+100204,CLI-0000204,Lucía Navarro,lucía.navarro204@correo-ficticio.es,Particular,Familiar,Baja,2026-03-17,2026-03,2026-11-19,2026-11,Precio,27.83,423.49,Tarjeta Crédito,Sevilla,Partner / Referido,2026-11-19 00:00:00
+100205,CLI-0000205,Elena Gil,elena.gil205@correo-ficticio.es,Particular,Estándar,Activo,2024-12-23,2024-12,,,,21.12,678.83,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100206,CLI-0000206,Elena Navarro,elena.navarro206@correo-ficticio.es,Particular,Estándar,Activo,2026-01-04,2026-01,,,,31.47,106.5,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100207,CLI-0000207,Ana García,ana.garcía207@correo-ficticio.es,Autónomo,Pro,Baja,2024-10-29,2024-10,2026-02-07,2026-02,Falta de uso,64.42,956.21,PayPal,Sevilla,Partner / Referido,2026-02-07 00:00:00
+100208,CLI-0000208,Elena Moreno,elena.moreno208@correo-ficticio.es,PYME,Business Plus,Activo,2025-06-14,2025-06,,,,260.67,5200.37,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100209,CLI-0000209,Pablo Navarro,pablo.navarro209@correo-ficticio.es,PYME,Business Plus,Activo,2025-12-11,2025-12,,,,310.4,7958.33,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100210,CLI-0000210,Pablo Gil,pablo.gil210@correo-ficticio.es,Particular,Familiar,Suspendido,2025-06-20,2025-06,,,,34.44,110.25,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100211,CLI-0000211,Lucía Gil,lucía.gil211@correo-ficticio.es,Enterprise,Corporate,Activo,2024-09-28,2024-09,,,,2503.9,62406.14,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100212,CLI-0000212,Elena López,elena.lópez212@correo-ficticio.es,Particular,Básico,Baja,2025-11-13,2025-11,2026-03-19,2026-03,Precio,27.36,894.56,PayPal,Bilbao,Web Orgánico,2026-03-19 00:00:00
+100213,CLI-0000213,Ana Ruiz,ana.ruiz213@correo-ficticio.es,PYME,Business Plus,Activo,2023-01-22,2023-01,,,,343.51,5129.95,PayPal,Madrid,Web Orgánico,2026-12-13 00:00:00
+100214,CLI-0000214,Marta Navarro,marta.navarro214@correo-ficticio.es,Particular,Básico,Activo,2026-02-07,2026-02,,,,28.4,135.71,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100215,CLI-0000215,Raúl Moreno,raúl.moreno215@correo-ficticio.es,Particular,Familiar,Baja,2023-07-25,2023-07,2026-07-29,2026-07,Soporte técnico,35.52,84.04,Domiciliación SEPA,Bilbao,Partner / Referido,2026-07-29 00:00:00
+100216,CLI-0000216,Ana Ruiz,ana.ruiz216@correo-ficticio.es,Particular,Familiar,Activo,2024-05-02,2024-05,,,,22.79,816.35,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100217,CLI-0000217,Jorge Moreno,jorge.moreno217@correo-ficticio.es,Particular,Familiar,Activo,2026-07-01,2026-07,,,,34.75,68.21,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100218,CLI-0000218,Marta Ruiz,marta.ruiz218@correo-ficticio.es,Particular,Básico,Baja,2023-04-01,2023-04,2026-08-15,2026-08,Soporte técnico,26.47,554.22,Tarjeta Crédito,Madrid,Web Orgánico,2026-08-15 00:00:00
+100219,CLI-0000219,Elena Ruiz,elena.ruiz219@correo-ficticio.es,PYME,Business Plus,Activo,2026-10-14,2026-10,,,,349.18,4288.48,Domiciliación SEPA,Madrid,Web Orgánico,2026-12-13 00:00:00
+100220,CLI-0000220,Elena Navarro,elena.navarro220@correo-ficticio.es,Particular,Estándar,Baja,2025-02-15,2025-02,2026-01-08,2026-01,Precio,27.03,788.19,Tarjeta Crédito,Sevilla,Partner / Referido,2026-01-08 00:00:00
+100221,CLI-0000221,Jorge Moreno,jorge.moreno221@correo-ficticio.es,Particular,Básico,Activo,2023-09-10,2023-09,,,,29.41,329.7,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100222,CLI-0000222,Marta García,marta.garcía222@correo-ficticio.es,PYME,Business,Activo,2024-11-30,2024-11,,,,245.61,7186.34,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100223,CLI-0000223,Jorge Gil,jorge.gil223@correo-ficticio.es,Particular,Estándar,Baja,2024-05-06,2024-05,2025-06-01,2025-06,Soporte técnico,32.33,535.25,Tarjeta Crédito,Sevilla,Partner / Referido,2025-06-01 00:00:00
+100224,CLI-0000224,Raúl Navarro,raúl.navarro224@correo-ficticio.es,Particular,Estándar,Activo,2025-07-16,2025-07,,,,30.62,381.61,PayPal,Madrid,Web Orgánico,2026-12-13 00:00:00
+100225,CLI-0000225,Lucía Gil,lucía.gil225@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-09-09,2023-09,,,,44.47,1353.37,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100226,CLI-0000226,Pablo López,pablo.lópez226@correo-ficticio.es,Particular,Familiar,Activo,2023-06-26,2023-06,,,,37.04,89.23,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100227,CLI-0000227,Marta Gil,marta.gil227@correo-ficticio.es,Particular,Estándar,Baja,2024-09-29,2024-09,2025-08-20,2025-08,Falta de uso,27.41,764.6,Tarjeta Crédito,Bilbao,Partner / Referido,2025-08-20 00:00:00
+100228,CLI-0000228,Ana Ruiz,ana.ruiz228@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-09-28,2023-09,,,,76.77,107.42,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100229,CLI-0000229,Marta Ruiz,marta.ruiz229@correo-ficticio.es,Particular,Básico,Activo,2025-03-31,2025-03,,,,25.88,559.76,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100230,CLI-0000230,Jorge Ruiz,jorge.ruiz230@correo-ficticio.es,Particular,Básico,Activo,2023-03-23,2023-03,,,,27.85,64.13,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100231,CLI-0000231,Raúl Gil,raúl.gil231@correo-ficticio.es,Enterprise,Corporate,Suspendido,2026-03-02,2026-03,,,,2636.37,42911.14,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100232,CLI-0000232,Ana López,ana.lópez232@correo-ficticio.es,Particular,Familiar,Activo,2026-09-04,2026-09,,,,23.0,718.55,Domiciliación SEPA,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100233,CLI-0000233,Jorge Ruiz,jorge.ruiz233@correo-ficticio.es,Autónomo,Pro,Activo,2025-05-04,2025-05,,,,56.38,1769.4,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100234,CLI-0000234,Ana Gil,ana.gil234@correo-ficticio.es,Particular,Familiar,Activo,2026-07-10,2026-07,,,,24.71,615.62,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100235,CLI-0000235,Marta Gil,marta.gil235@correo-ficticio.es,Particular,Básico,Activo,2026-02-19,2026-02,,,,30.79,247.23,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100236,CLI-0000236,Marta López,marta.lópez236@correo-ficticio.es,Particular,Familiar,Baja,2023-07-09,2023-07,2025-05-05,2025-05,Soporte técnico,33.07,236.95,Domiciliación SEPA,Madrid,Partner / Referido,2025-05-05 00:00:00
+100237,CLI-0000237,Lucía López,lucía.lópez237@correo-ficticio.es,PYME,Business,Activo,2023-09-30,2023-09,,,,299.97,2274.97,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100238,CLI-0000238,Raúl Moreno,raúl.moreno238@correo-ficticio.es,Particular,Básico,Activo,2023-12-13,2023-12,,,,23.06,281.73,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100239,CLI-0000239,Lucía Moreno,lucía.moreno239@correo-ficticio.es,Particular,Básico,Activo,2024-07-29,2024-07,,,,23.9,417.21,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100240,CLI-0000240,Raúl García,raúl.garcía240@correo-ficticio.es,Particular,Familiar,Baja,2023-05-28,2023-05,2026-02-10,2026-02,Falta de uso,38.64,520.38,Domiciliación SEPA,Bilbao,SEM / Ads,2026-02-10 00:00:00
+100241,CLI-0000241,Pablo García,pablo.garcía241@correo-ficticio.es,Enterprise,Corporate,Baja,2025-09-27,2025-09,2026-08-01,2026-08,Precio,2282.08,40329.63,PayPal,Bilbao,Partner / Referido,2026-08-01 00:00:00
+100242,CLI-0000242,Ana García,ana.garcía242@correo-ficticio.es,Particular,Estándar,Baja,2024-05-18,2024-05,2026-07-22,2026-07,Competencia,26.33,191.59,PayPal,Bilbao,Partner / Referido,2026-07-22 00:00:00
+100243,CLI-0000243,Elena López,elena.lópez243@correo-ficticio.es,Particular,Familiar,Activo,2024-09-27,2024-09,,,,35.86,308.54,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100244,CLI-0000244,Luis Navarro,luis.navarro244@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-06-03,2024-06,,,,77.07,1760.99,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100245,CLI-0000245,Marta Gil,marta.gil245@correo-ficticio.es,PYME,Business,Activo,2024-09-05,2024-09,,,,227.48,3947.95,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100246,CLI-0000246,Pablo García,pablo.garcía246@correo-ficticio.es,Autónomo,Pro,Baja,2025-09-08,2025-09,2026-10-13,2026-10,Soporte técnico,48.73,191.45,Domiciliación SEPA,Bilbao,Partner / Referido,2026-10-13 00:00:00
+100247,CLI-0000247,Marta Gil,marta.gil247@correo-ficticio.es,Particular,Básico,Baja,2024-11-24,2024-11,2025-01-02,2025-01,Soporte técnico,26.32,415.55,PayPal,Bilbao,SEM / Ads,2025-01-02 00:00:00
+100248,CLI-0000248,Raúl Moreno,raúl.moreno248@correo-ficticio.es,PYME,Business,Baja,2025-08-18,2025-08,2026-03-01,2026-03,Soporte técnico,363.97,5408.22,Domiciliación SEPA,Bilbao,Partner / Referido,2026-03-01 00:00:00
+100249,CLI-0000249,Elena Ruiz,elena.ruiz249@correo-ficticio.es,Particular,Estándar,Suspendido,2026-09-10,2026-09,,,,32.82,149.06,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100250,CLI-0000250,Luis López,luis.lópez250@correo-ficticio.es,Particular,Familiar,Activo,2024-01-22,2024-01,,,,31.42,512.74,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100251,CLI-0000251,Jorge López,jorge.lópez251@correo-ficticio.es,Particular,Básico,Activo,2025-06-22,2025-06,,,,30.87,127.68,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100252,CLI-0000252,Jorge Navarro,jorge.navarro252@correo-ficticio.es,Particular,Estándar,Activo,2026-10-04,2026-10,,,,25.08,528.26,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100253,CLI-0000253,Luis Moreno,luis.moreno253@correo-ficticio.es,Autónomo,Pro,Baja,2026-03-06,2026-03,2026-07-18,2026-07,Precio,66.71,1788.76,PayPal,Madrid,SEM / Ads,2026-07-18 00:00:00
+100254,CLI-0000254,Raúl García,raúl.garcía254@correo-ficticio.es,Autónomo,Pro,Activo,2025-03-13,2025-03,,,,57.29,1174.58,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100255,CLI-0000255,Raúl Ruiz,raúl.ruiz255@correo-ficticio.es,Particular,Básico,Activo,2023-02-01,2023-02,,,,33.73,400.6,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100256,CLI-0000256,Ana Ruiz,ana.ruiz256@correo-ficticio.es,PYME,Business,Baja,2024-12-27,2024-12,2026-01-10,2026-01,Competencia,263.29,6378.37,Tarjeta Crédito,Bilbao,SEM / Ads,2026-01-10 00:00:00
+100257,CLI-0000257,Pablo Navarro,pablo.navarro257@correo-ficticio.es,Particular,Básico,Activo,2026-05-21,2026-05,,,,21.61,821.9,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100258,CLI-0000258,Raúl García,raúl.garcía258@correo-ficticio.es,Particular,Básico,Baja,2025-07-03,2025-07,2026-05-26,2026-05,Soporte técnico,22.99,726.6,Domiciliación SEPA,Madrid,Partner / Referido,2026-05-26 00:00:00
+100259,CLI-0000259,Lucía Navarro,lucía.navarro259@correo-ficticio.es,Enterprise,Corporate,Activo,2026-10-03,2026-10,,,,2665.45,2940.46,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100260,CLI-0000260,Luis López,luis.lópez260@correo-ficticio.es,Particular,Familiar,Activo,2023-03-06,2023-03,,,,35.73,621.18,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100261,CLI-0000261,Luis Ruiz,luis.ruiz261@correo-ficticio.es,PYME,Business Plus,Suspendido,2025-07-07,2025-07,,,,289.83,2857.54,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100262,CLI-0000262,Pablo Navarro,pablo.navarro262@correo-ficticio.es,Particular,Estándar,Activo,2023-12-14,2023-12,,,,27.98,337.7,Domiciliación SEPA,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100263,CLI-0000263,Ana Gil,ana.gil263@correo-ficticio.es,Particular,Básico,Baja,2024-04-09,2024-04,2025-08-22,2025-08,Competencia,25.91,267.8,PayPal,Sevilla,SEM / Ads,2025-08-22 00:00:00
+100264,CLI-0000264,Ana Navarro,ana.navarro264@correo-ficticio.es,PYME,Business,Activo,2025-12-17,2025-12,,,,348.68,6684.58,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100265,CLI-0000265,Marta Gil,marta.gil265@correo-ficticio.es,Particular,Básico,Activo,2024-07-30,2024-07,,,,26.47,694.1,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100266,CLI-0000266,Elena Ruiz,elena.ruiz266@correo-ficticio.es,Autónomo,Pro,Activo,2024-05-17,2024-05,,,,69.6,1269.81,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100267,CLI-0000267,Marta López,marta.lópez267@correo-ficticio.es,Autónomo,Pro,Activo,2024-04-25,2024-04,,,,76.46,1269.17,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100268,CLI-0000268,Luis López,luis.lópez268@correo-ficticio.es,PYME,Business Plus,Suspendido,2024-09-11,2024-09,,,,322.59,2368.75,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100269,CLI-0000269,Luis Navarro,luis.navarro269@correo-ficticio.es,Enterprise,Corporate,Baja,2024-11-28,2024-11,2025-07-10,2025-07,Falta de uso,2201.41,62236.45,Tarjeta Crédito,Bilbao,SEM / Ads,2025-07-10 00:00:00
+100270,CLI-0000270,Marta Ruiz,marta.ruiz270@correo-ficticio.es,PYME,Business Plus,Activo,2023-05-19,2023-05,,,,292.95,6553.93,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100271,CLI-0000271,Jorge Navarro,jorge.navarro271@correo-ficticio.es,PYME,Business Plus,Baja,2024-03-23,2024-03,2025-07-24,2025-07,Precio,233.14,6350.6,Domiciliación SEPA,Bilbao,Web Orgánico,2025-07-24 00:00:00
+100272,CLI-0000272,Ana López,ana.lópez272@correo-ficticio.es,Particular,Estándar,Activo,2026-03-24,2026-03,,,,30.66,791.63,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100273,CLI-0000273,Raúl Moreno,raúl.moreno273@correo-ficticio.es,Particular,Familiar,Activo,2024-10-31,2024-10,,,,33.22,323.86,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100274,CLI-0000274,Elena Ruiz,elena.ruiz274@correo-ficticio.es,Particular,Estándar,Activo,2026-06-08,2026-06,,,,36.72,52.39,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100275,CLI-0000275,Marta García,marta.garcía275@correo-ficticio.es,Enterprise,Corporate,Activo,2023-04-25,2023-04,,,,1666.8,10787.87,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100276,CLI-0000276,Marta Gil,marta.gil276@correo-ficticio.es,Particular,Familiar,Activo,2026-01-08,2026-01,,,,31.35,230.1,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100277,CLI-0000277,Raúl Navarro,raúl.navarro277@correo-ficticio.es,Particular,Estándar,Activo,2023-03-06,2023-03,,,,27.5,490.78,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100278,CLI-0000278,Pablo López,pablo.lópez278@correo-ficticio.es,Particular,Familiar,Baja,2025-09-01,2025-09,2026-11-19,2026-11,Competencia,28.22,881.8,Domiciliación SEPA,Bilbao,Web Orgánico,2026-11-19 00:00:00
+100279,CLI-0000279,Marta Ruiz,marta.ruiz279@correo-ficticio.es,Particular,Familiar,Activo,2026-01-17,2026-01,,,,27.58,159.9,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100280,CLI-0000280,Raúl Moreno,raúl.moreno280@correo-ficticio.es,Particular,Básico,Activo,2024-12-19,2024-12,,,,32.45,329.48,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100281,CLI-0000281,Luis Gil,luis.gil281@correo-ficticio.es,Particular,Estándar,Baja,2023-02-24,2023-02,2023-04-26,2023-04,Falta de uso,22.08,520.85,Tarjeta Crédito,Sevilla,Partner / Referido,2023-04-26 00:00:00
+100282,CLI-0000282,Lucía Gil,lucía.gil282@correo-ficticio.es,PYME,Business Plus,Baja,2024-04-03,2024-04,2024-05-24,2024-05,Competencia,239.07,1964.49,Tarjeta Crédito,Bilbao,SEM / Ads,2024-05-24 00:00:00
+100283,CLI-0000283,Marta Moreno,marta.moreno283@correo-ficticio.es,Particular,Estándar,Baja,2025-10-18,2025-10,2026-09-04,2026-09,Competencia,35.81,275.83,Tarjeta Crédito,Madrid,SEM / Ads,2026-09-04 00:00:00
+100284,CLI-0000284,Raúl López,raúl.lópez284@correo-ficticio.es,Autónomo,Pro,Baja,2024-05-26,2024-05,2026-05-25,2026-05,Competencia,75.07,1384.44,Domiciliación SEPA,Sevilla,Web Orgánico,2026-05-25 00:00:00
+100285,CLI-0000285,Ana García,ana.garcía285@correo-ficticio.es,Particular,Básico,Activo,2023-10-14,2023-10,,,,38.54,38.2,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100286,CLI-0000286,Elena García,elena.garcía286@correo-ficticio.es,PYME,Business Plus,Activo,2023-07-19,2023-07,,,,257.56,7876.43,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100287,CLI-0000287,Ana García,ana.garcía287@correo-ficticio.es,Enterprise,Corporate,Activo,2023-03-09,2023-03,,,,2106.02,16206.19,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100288,CLI-0000288,Luis García,luis.garcía288@correo-ficticio.es,PYME,Business,Activo,2023-04-09,2023-04,,,,363.18,8306.91,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100289,CLI-0000289,Luis Navarro,luis.navarro289@correo-ficticio.es,Particular,Estándar,Baja,2026-01-11,2026-01,2026-11-16,2026-11,Soporte técnico,38.23,97.27,Domiciliación SEPA,Madrid,Partner / Referido,2026-11-16 00:00:00
+100290,CLI-0000290,Luis García,luis.garcía290@correo-ficticio.es,Particular,Básico,Baja,2023-12-29,2023-12,2025-07-31,2025-07,Precio,28.35,514.26,Tarjeta Crédito,Sevilla,Web Orgánico,2025-07-31 00:00:00
+100291,CLI-0000291,Lucía Navarro,lucía.navarro291@correo-ficticio.es,Particular,Estándar,Activo,2023-03-26,2023-03,,,,33.43,884.65,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100292,CLI-0000292,Marta Moreno,marta.moreno292@correo-ficticio.es,Particular,Estándar,Activo,2024-10-13,2024-10,,,,36.87,729.27,PayPal,Madrid,Web Orgánico,2026-12-13 00:00:00
+100293,CLI-0000293,Jorge López,jorge.lópez293@correo-ficticio.es,PYME,Business,Activo,2024-06-05,2024-06,,,,214.35,5416.18,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100294,CLI-0000294,Pablo Moreno,pablo.moreno294@correo-ficticio.es,Particular,Familiar,Activo,2026-02-17,2026-02,,,,21.02,679.2,Tarjeta Crédito,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100295,CLI-0000295,Pablo Gil,pablo.gil295@correo-ficticio.es,PYME,Business,Activo,2025-02-17,2025-02,,,,266.79,4634.53,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100296,CLI-0000296,Jorge Navarro,jorge.navarro296@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-05-28,2023-05,,,,53.16,1574.16,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100297,CLI-0000297,Luis Navarro,luis.navarro297@correo-ficticio.es,PYME,Business Plus,Activo,2026-03-14,2026-03,,,,289.09,4644.57,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100298,CLI-0000298,Pablo Moreno,pablo.moreno298@correo-ficticio.es,Particular,Estándar,Activo,2026-09-17,2026-09,,,,35.98,741.46,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100299,CLI-0000299,Lucía Moreno,lucía.moreno299@correo-ficticio.es,PYME,Business,Baja,2025-02-07,2025-02,2026-03-09,2026-03,Falta de uso,267.14,8524.89,PayPal,Madrid,SEM / Ads,2026-03-09 00:00:00
+100300,CLI-0000300,Ana Gil,ana.gil300@correo-ficticio.es,PYME,Business,Activo,2023-12-24,2023-12,,,,262.24,4588.53,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100301,CLI-0000301,Jorge García,jorge.garcía301@correo-ficticio.es,Particular,Familiar,Activo,2025-02-19,2025-02,,,,25.67,543.81,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100302,CLI-0000302,Raúl García,raúl.garcía302@correo-ficticio.es,Particular,Familiar,Activo,2024-10-25,2024-10,,,,32.45,777.24,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100303,CLI-0000303,Ana Gil,ana.gil303@correo-ficticio.es,Enterprise,Corporate,Activo,2024-08-17,2024-08,,,,1943.42,4642.73,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100304,CLI-0000304,Marta Navarro,marta.navarro304@correo-ficticio.es,PYME,Business,Activo,2024-06-09,2024-06,,,,366.68,7324.4,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100305,CLI-0000305,Raúl Moreno,raúl.moreno305@correo-ficticio.es,PYME,Business Plus,Activo,2024-11-05,2024-11,,,,289.41,4389.4,PayPal,Madrid,Web Orgánico,2026-12-13 00:00:00
+100306,CLI-0000306,Elena Moreno,elena.moreno306@correo-ficticio.es,PYME,Business,Activo,2025-08-05,2025-08,,,,351.75,3920.26,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100307,CLI-0000307,Elena Navarro,elena.navarro307@correo-ficticio.es,Autónomo,Pro,Activo,2023-01-20,2023-01,,,,77.84,590.58,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100308,CLI-0000308,Ana García,ana.garcía308@correo-ficticio.es,Particular,Estándar,Suspendido,2024-03-28,2024-03,,,,22.59,685.38,PayPal,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100309,CLI-0000309,Ana Navarro,ana.navarro309@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-02-14,2024-02,,,,74.78,314.12,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100310,CLI-0000310,Marta Navarro,marta.navarro310@correo-ficticio.es,Particular,Estándar,Baja,2024-11-15,2024-11,2024-12-21,2024-12,Falta de uso,22.56,363.84,PayPal,Sevilla,Partner / Referido,2024-12-21 00:00:00
+100311,CLI-0000311,Lucía López,lucía.lópez311@correo-ficticio.es,Particular,Estándar,Activo,2025-05-10,2025-05,,,,35.44,775.28,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100312,CLI-0000312,Raúl Gil,raúl.gil312@correo-ficticio.es,Particular,Estándar,Activo,2024-02-29,2024-02,,,,33.78,152.92,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100313,CLI-0000313,Ana Navarro,ana.navarro313@correo-ficticio.es,Autónomo,Pro,Activo,2026-02-12,2026-02,,,,58.61,1077.75,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100314,CLI-0000314,Raúl Moreno,raúl.moreno314@correo-ficticio.es,Particular,Familiar,Activo,2025-06-18,2025-06,,,,29.01,793.91,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100315,CLI-0000315,Raúl López,raúl.lópez315@correo-ficticio.es,Autónomo,Pro,Baja,2023-09-12,2023-09,2024-03-07,2024-03,Competencia,61.93,1273.59,PayPal,Bilbao,SEM / Ads,2024-03-07 00:00:00
+100316,CLI-0000316,Jorge Navarro,jorge.navarro316@correo-ficticio.es,Autónomo,Pro,Activo,2025-12-30,2025-12,,,,60.72,424.53,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100317,CLI-0000317,Elena López,elena.lópez317@correo-ficticio.es,Particular,Básico,Activo,2024-06-11,2024-06,,,,37.63,146.05,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100318,CLI-0000318,Marta Ruiz,marta.ruiz318@correo-ficticio.es,Autónomo,Business Starter,Activo,2026-04-07,2026-04,,,,55.47,1574.67,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100319,CLI-0000319,Lucía López,lucía.lópez319@correo-ficticio.es,Particular,Familiar,Activo,2023-03-09,2023-03,,,,30.82,111.42,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100320,CLI-0000320,Ana Ruiz,ana.ruiz320@correo-ficticio.es,Particular,Básico,Activo,2024-11-13,2024-11,,,,32.83,213.11,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100321,CLI-0000321,Luis López,luis.lópez321@correo-ficticio.es,Particular,Estándar,Activo,2025-09-30,2025-09,,,,26.04,293.57,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100322,CLI-0000322,Lucía García,lucía.garcía322@correo-ficticio.es,Particular,Familiar,Activo,2025-08-21,2025-08,,,,31.78,871.6,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100323,CLI-0000323,Raúl Moreno,raúl.moreno323@correo-ficticio.es,PYME,Business,Baja,2023-04-13,2023-04,2025-04-29,2025-04,Falta de uso,326.44,1763.26,Tarjeta Crédito,Madrid,Partner / Referido,2025-04-29 00:00:00
+100324,CLI-0000324,Marta Navarro,marta.navarro324@correo-ficticio.es,PYME,Business Plus,Activo,2023-07-15,2023-07,,,,278.4,563.75,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100325,CLI-0000325,Luis Ruiz,luis.ruiz325@correo-ficticio.es,Particular,Familiar,Activo,2023-09-28,2023-09,,,,32.94,172.58,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100326,CLI-0000326,Lucía López,lucía.lópez326@correo-ficticio.es,Particular,Estándar,Activo,2026-08-13,2026-08,,,,22.69,794.78,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100327,CLI-0000327,Jorge López,jorge.lópez327@correo-ficticio.es,Particular,Familiar,Baja,2026-01-13,2026-01,2026-10-09,2026-10,Precio,30.12,349.2,Domiciliación SEPA,Sevilla,SEM / Ads,2026-10-09 00:00:00
+100328,CLI-0000328,Jorge García,jorge.garcía328@correo-ficticio.es,PYME,Business,Activo,2023-09-18,2023-09,,,,217.58,728.54,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100329,CLI-0000329,Marta Ruiz,marta.ruiz329@correo-ficticio.es,PYME,Business,Baja,2024-04-14,2024-04,2024-11-05,2024-11,Soporte técnico,266.75,4567.23,Tarjeta Crédito,Bilbao,Web Orgánico,2024-11-05 00:00:00
+100330,CLI-0000330,Ana López,ana.lópez330@correo-ficticio.es,Particular,Básico,Baja,2026-03-30,2026-03,2026-06-30,2026-06,Falta de uso,38.69,65.86,PayPal,Bilbao,Web Orgánico,2026-06-30 00:00:00
+100331,CLI-0000331,Marta García,marta.garcía331@correo-ficticio.es,Autónomo,Business Starter,Baja,2024-12-01,2024-12,2026-04-17,2026-04,Soporte técnico,72.66,119.97,Domiciliación SEPA,Madrid,Partner / Referido,2026-04-17 00:00:00
+100332,CLI-0000332,Marta López,marta.lópez332@correo-ficticio.es,Particular,Básico,Baja,2023-12-09,2023-12,2025-12-13,2025-12,Competencia,33.35,646.48,Domiciliación SEPA,Madrid,SEM / Ads,2025-12-13 00:00:00
+100333,CLI-0000333,Luis López,luis.lópez333@correo-ficticio.es,Particular,Familiar,Activo,2025-12-12,2025-12,,,,21.91,348.08,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100334,CLI-0000334,Raúl López,raúl.lópez334@correo-ficticio.es,PYME,Business Plus,Activo,2024-12-16,2024-12,,,,341.16,8030.4,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100335,CLI-0000335,Elena Gil,elena.gil335@correo-ficticio.es,Autónomo,Business Starter,Activo,2026-10-24,2026-10,,,,71.23,1129.28,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100336,CLI-0000336,Jorge López,jorge.lópez336@correo-ficticio.es,Particular,Familiar,Activo,2024-05-31,2024-05,,,,29.24,235.88,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100337,CLI-0000337,Pablo Moreno,pablo.moreno337@correo-ficticio.es,Autónomo,Business Starter,Activo,2023-04-13,2023-04,,,,78.67,472.57,PayPal,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100338,CLI-0000338,Lucía Moreno,lucía.moreno338@correo-ficticio.es,PYME,Business,Activo,2025-05-23,2025-05,,,,362.12,7543.35,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100339,CLI-0000339,Jorge García,jorge.garcía339@correo-ficticio.es,PYME,Business Plus,Baja,2025-07-25,2025-07,2026-05-30,2026-05,Soporte técnico,343.92,5403.32,Tarjeta Crédito,Sevilla,Web Orgánico,2026-05-30 00:00:00
+100340,CLI-0000340,Elena Gil,elena.gil340@correo-ficticio.es,Enterprise,Corporate,Activo,2024-01-19,2024-01,,,,1622.1,43691.72,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100341,CLI-0000341,Marta López,marta.lópez341@correo-ficticio.es,Particular,Estándar,Activo,2024-11-12,2024-11,,,,37.02,560.91,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100342,CLI-0000342,Jorge López,jorge.lópez342@correo-ficticio.es,Particular,Estándar,Suspendido,2025-11-03,2025-11,,,,30.49,30.31,Domiciliación SEPA,Madrid,Web Orgánico,2026-12-13 00:00:00
+100343,CLI-0000343,Luis Navarro,luis.navarro343@correo-ficticio.es,Particular,Familiar,Activo,2026-09-07,2026-09,,,,36.52,477.06,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-13 00:00:00
+100344,CLI-0000344,Raúl Ruiz,raúl.ruiz344@correo-ficticio.es,PYME,Business Plus,Activo,2023-06-05,2023-06,,,,261.37,5749.52,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100345,CLI-0000345,Raúl Moreno,raúl.moreno345@correo-ficticio.es,Enterprise,Corporate,Baja,2026-10-17,2026-10,2026-12-06,2026-12,Precio,1541.79,52940.17,PayPal,Madrid,Partner / Referido,2026-12-06 00:00:00
+100346,CLI-0000346,Raúl García,raúl.garcía346@correo-ficticio.es,Particular,Estándar,Activo,2024-09-29,2024-09,,,,29.68,36.15,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100347,CLI-0000347,Marta Gil,marta.gil347@correo-ficticio.es,PYME,Business Plus,Activo,2026-03-27,2026-03,,,,306.77,2282.97,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100348,CLI-0000348,Raúl Gil,raúl.gil348@correo-ficticio.es,Particular,Estándar,Activo,2025-04-14,2025-04,,,,33.44,271.41,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100349,CLI-0000349,Jorge Navarro,jorge.navarro349@correo-ficticio.es,Autónomo,Pro,Activo,2025-12-26,2025-12,,,,49.43,1389.54,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100350,CLI-0000350,Pablo Gil,pablo.gil350@correo-ficticio.es,Autónomo,Pro,Activo,2026-04-17,2026-04,,,,53.53,1664.45,Tarjeta Crédito,Madrid,Partner / Referido,2026-12-13 00:00:00
+100351,CLI-0000351,Pablo Moreno,pablo.moreno351@correo-ficticio.es,Particular,Estándar,Activo,2025-06-16,2025-06,,,,27.94,868.33,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100352,CLI-0000352,Marta Ruiz,marta.ruiz352@correo-ficticio.es,Autónomo,Pro,Activo,2026-06-29,2026-06,,,,49.06,1423.22,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100353,CLI-0000353,Elena Ruiz,elena.ruiz353@correo-ficticio.es,Autónomo,Business Starter,Activo,2025-04-23,2025-04,,,,63.09,580.5,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100354,CLI-0000354,Lucía Ruiz,lucía.ruiz354@correo-ficticio.es,Particular,Familiar,Baja,2023-01-25,2023-01,2026-04-29,2026-04,Falta de uso,25.78,241.74,Domiciliación SEPA,Bilbao,Web Orgánico,2026-04-29 00:00:00
+100355,CLI-0000355,Lucía López,lucía.lópez355@correo-ficticio.es,Autónomo,Pro,Activo,2026-10-20,2026-10,,,,79.38,1201.77,PayPal,Madrid,SEM / Ads,2026-12-13 00:00:00
+100356,CLI-0000356,Pablo Ruiz,pablo.ruiz356@correo-ficticio.es,Particular,Básico,Activo,2024-11-30,2024-11,,,,33.82,154.77,PayPal,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100357,CLI-0000357,Luis Moreno,luis.moreno357@correo-ficticio.es,PYME,Business,Baja,2024-08-14,2024-08,2025-08-25,2025-08,Precio,345.18,5804.47,PayPal,Sevilla,SEM / Ads,2025-08-25 00:00:00
+100358,CLI-0000358,Marta López,marta.lópez358@correo-ficticio.es,Particular,Familiar,Activo,2024-07-14,2024-07,,,,36.29,237.68,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100359,CLI-0000359,Marta Gil,marta.gil359@correo-ficticio.es,PYME,Business Plus,Activo,2026-08-21,2026-08,,,,304.21,2558.51,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100360,CLI-0000360,Lucía García,lucía.garcía360@correo-ficticio.es,Autónomo,Business Starter,Activo,2024-07-13,2024-07,,,,68.55,1814.73,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100361,CLI-0000361,Jorge García,jorge.garcía361@correo-ficticio.es,PYME,Business Plus,Baja,2023-05-28,2023-05,2025-04-22,2025-04,Competencia,275.92,4445.36,Tarjeta Crédito,Bilbao,Partner / Referido,2025-04-22 00:00:00
+100362,CLI-0000362,Luis Moreno,luis.moreno362@correo-ficticio.es,PYME,Business,Baja,2023-03-08,2023-03,2025-11-19,2025-11,Falta de uso,307.14,3095.94,Tarjeta Crédito,Bilbao,Partner / Referido,2025-11-19 00:00:00
+100363,CLI-0000363,Lucía Navarro,lucía.navarro363@correo-ficticio.es,Particular,Familiar,Activo,2026-02-13,2026-02,,,,33.84,224.0,Domiciliación SEPA,Madrid,Partner / Referido,2026-12-13 00:00:00
+100364,CLI-0000364,Lucía Gil,lucía.gil364@correo-ficticio.es,Particular,Básico,Baja,2025-02-05,2025-02,2026-12-12,2026-12,Precio,28.2,475.52,PayPal,Sevilla,Web Orgánico,2026-12-12 00:00:00
+100365,CLI-0000365,Pablo Gil,pablo.gil365@correo-ficticio.es,PYME,Business Plus,Activo,2023-04-23,2023-04,,,,211.71,4234.65,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100366,CLI-0000366,Jorge García,jorge.garcía366@correo-ficticio.es,Enterprise,Corporate,Activo,2026-06-19,2026-06,,,,1678.62,48356.97,Domiciliación SEPA,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100367,CLI-0000367,Lucía López,lucía.lópez367@correo-ficticio.es,Particular,Familiar,Activo,2024-02-09,2024-02,,,,34.6,759.05,Tarjeta Crédito,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100368,CLI-0000368,Pablo López,pablo.lópez368@correo-ficticio.es,Autónomo,Business Starter,Activo,2026-06-09,2026-06,,,,43.88,1614.69,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100369,CLI-0000369,Pablo Ruiz,pablo.ruiz369@correo-ficticio.es,Particular,Estándar,Activo,2026-02-16,2026-02,,,,22.89,673.25,PayPal,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100370,CLI-0000370,Luis López,luis.lópez370@correo-ficticio.es,Autónomo,Business Starter,Activo,2025-07-20,2025-07,,,,72.32,909.33,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100371,CLI-0000371,Lucía Navarro,lucía.navarro371@correo-ficticio.es,Particular,Estándar,Activo,2023-09-20,2023-09,,,,24.77,249.19,Domiciliación SEPA,Madrid,Partner / Referido,2026-12-13 00:00:00
+100372,CLI-0000372,Marta Moreno,marta.moreno372@correo-ficticio.es,Particular,Básico,Activo,2025-11-28,2025-11,,,,23.49,126.68,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100373,CLI-0000373,Raúl García,raúl.garcía373@correo-ficticio.es,Particular,Básico,Activo,2023-01-19,2023-01,,,,37.0,494.74,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100374,CLI-0000374,Ana López,ana.lópez374@correo-ficticio.es,PYME,Business,Activo,2025-08-03,2025-08,,,,354.39,3447.28,Domiciliación SEPA,Madrid,Partner / Referido,2026-12-13 00:00:00
+100375,CLI-0000375,Raúl García,raúl.garcía375@correo-ficticio.es,Autónomo,Pro,Suspendido,2024-02-14,2024-02,,,,75.46,365.81,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100376,CLI-0000376,Marta García,marta.garcía376@correo-ficticio.es,Enterprise,Corporate,Activo,2026-08-23,2026-08,,,,2224.83,5920.97,Domiciliación SEPA,Madrid,Web Orgánico,2026-12-13 00:00:00
+100377,CLI-0000377,Jorge García,jorge.garcía377@correo-ficticio.es,Particular,Básico,Activo,2024-04-04,2024-04,,,,35.45,63.12,Domiciliación SEPA,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100378,CLI-0000378,Elena Ruiz,elena.ruiz378@correo-ficticio.es,Enterprise,Corporate,Activo,2024-03-25,2024-03,,,,1663.3,3209.73,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100379,CLI-0000379,Pablo García,pablo.garcía379@correo-ficticio.es,Particular,Familiar,Baja,2025-12-19,2025-12,2026-10-07,2026-10,Soporte técnico,37.49,31.97,Domiciliación SEPA,Bilbao,Partner / Referido,2026-10-07 00:00:00
+100380,CLI-0000380,Luis Gil,luis.gil380@correo-ficticio.es,Autónomo,Pro,Suspendido,2025-10-26,2025-10,,,,68.01,1167.92,Tarjeta Crédito,Sevilla,Partner / Referido,2026-12-13 00:00:00
+100381,CLI-0000381,Raúl López,raúl.lópez381@correo-ficticio.es,Particular,Básico,Baja,2024-03-03,2024-03,2026-07-30,2026-07,Competencia,33.09,885.48,PayPal,Madrid,Partner / Referido,2026-07-30 00:00:00
+100382,CLI-0000382,Jorge García,jorge.garcía382@correo-ficticio.es,Particular,Básico,Baja,2026-10-19,2026-10,2026-12-11,2026-12,Falta de uso,25.93,299.01,Tarjeta Crédito,Madrid,SEM / Ads,2026-12-11 00:00:00
+100383,CLI-0000383,Luis García,luis.garcía383@correo-ficticio.es,PYME,Business,Activo,2024-11-16,2024-11,,,,218.94,6008.2,PayPal,Madrid,Partner / Referido,2026-12-13 00:00:00
+100384,CLI-0000384,Jorge Gil,jorge.gil384@correo-ficticio.es,Particular,Básico,Suspendido,2025-04-14,2025-04,,,,37.43,758.35,PayPal,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100385,CLI-0000385,Ana López,ana.lópez385@correo-ficticio.es,PYME,Business Plus,Activo,2023-10-04,2023-10,,,,275.04,6124.16,Tarjeta Crédito,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100386,CLI-0000386,Marta Gil,marta.gil386@correo-ficticio.es,Particular,Familiar,Baja,2025-02-21,2025-02,2026-06-19,2026-06,Soporte técnico,34.72,758.04,Tarjeta Crédito,Sevilla,Web Orgánico,2026-06-19 00:00:00
+100387,CLI-0000387,Pablo Ruiz,pablo.ruiz387@correo-ficticio.es,Particular,Básico,Baja,2026-01-06,2026-01,2026-06-03,2026-06,Competencia,37.02,721.3,PayPal,Madrid,Web Orgánico,2026-06-03 00:00:00
+100388,CLI-0000388,Pablo García,pablo.garcía388@correo-ficticio.es,Particular,Familiar,Activo,2024-10-04,2024-10,,,,23.19,428.49,Domiciliación SEPA,Bilbao,Web Orgánico,2026-12-13 00:00:00
+100389,CLI-0000389,Luis Gil,luis.gil389@correo-ficticio.es,PYME,Business,Activo,2026-01-07,2026-01,,,,236.79,6525.67,Domiciliación SEPA,Bilbao,SEM / Ads,2026-12-13 00:00:00
+100390,CLI-0000390,Raúl Navarro,raúl.navarro390@correo-ficticio.es,Particular,Familiar,Activo,2023-08-31,2023-08,,,,24.0,854.83,Tarjeta Crédito,Sevilla,Web Orgánico,2026-12-13 00:00:00
+100391,CLI-0000391,Lucía Navarro,lucía.navarro391@correo-ficticio.es,Particular,Familiar,Baja,2023-02-26,2023-02,2024-05-29,2024-05,Competencia,32.81,550.14,PayPal,Sevilla,SEM / Ads,2024-05-29 00:00:00
+100392,CLI-0000392,Pablo García,pablo.garcía392@correo-ficticio.es,Particular,Básico,Activo,2023-05-18,2023-05,,,,31.03,658.53,PayPal,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100393,CLI-0000393,Lucía Ruiz,lucía.ruiz393@correo-ficticio.es,Autónomo,Business Starter,Baja,2025-07-10,2025-07,2025-09-29,2025-09,Soporte técnico,69.32,373.45,PayPal,Madrid,SEM / Ads,2025-09-29 00:00:00
+100394,CLI-0000394,Jorge García,jorge.garcía394@correo-ficticio.es,Particular,Básico,Baja,2024-02-26,2024-02,2026-07-23,2026-07,Falta de uso,33.07,271.55,Domiciliación SEPA,Madrid,Web Orgánico,2026-07-23 00:00:00
+100395,CLI-0000395,Lucía Gil,lucía.gil395@correo-ficticio.es,Autónomo,Business Starter,Suspendido,2023-11-20,2023-11,,,,50.12,320.3,Domiciliación SEPA,Madrid,SEM / Ads,2026-12-13 00:00:00
+100396,CLI-0000396,Ana García,ana.garcía396@correo-ficticio.es,Particular,Estándar,Activo,2023-07-02,2023-07,,,,21.27,771.72,Domiciliación SEPA,Sevilla,SEM / Ads,2026-12-13 00:00:00
+100397,CLI-0000397,Pablo Ruiz,pablo.ruiz397@correo-ficticio.es,Particular,Básico,Baja,2023-12-28,2023-12,2025-06-25,2025-06,Precio,36.7,821.04,Domiciliación SEPA,Sevilla,SEM / Ads,2025-06-25 00:00:00
+100398,CLI-0000398,Jorge Moreno,jorge.moreno398@correo-ficticio.es,Enterprise,Corporate,Activo,2023-03-03,2023-03,,,,1773.5,56475.87,Tarjeta Crédito,Madrid,Web Orgánico,2026-12-13 00:00:00
+100399,CLI-0000399,Lucía García,lucía.garcía399@correo-ficticio.es,Particular,Estándar,Activo,2025-02-11,2025-02,,,,28.89,130.78,Tarjeta Crédito,Bilbao,Partner / Referido,2026-12-13 00:00:00
+100400,CLI-0000400,Marta López,marta.lópez400@correo-ficticio.es,Particular,Estándar,Baja,2025-04-08,2025-04,2026-09-11,2026-09,Soporte técnico,22.09,195.99,Tarjeta Crédito,Sevilla,SEM / Ads,2026-09-11 00:00:00

@@ -20,7 +20,7 @@ import streamlit as st
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
-from pricepulse import agents, autofill, data as dbm, demo, estimates, finance
+from pricepulse import agents, autofill, data as dbm, demo, estimates, finance, profiling, schema_map
 from pricepulse.i18n import t
 from pricepulse.llm import DEFAULT_MODELS, LLMError, OpenRouterClient
 from pricepulse.pdf_report import build_pdf
@@ -36,7 +36,7 @@ load_dotenv()
 DEFAULTS = {
     "lang": "es",
     "stage": 1,
-    "example": "fitflow",
+    "example": None,       # no example at start: the welcome page shows first
     "data": None,
     "analysis": None,
     "proposal": None,
@@ -56,7 +56,17 @@ DEFAULTS = {
     "interp": None,        # last draft from the data interpreter (uploaded databases)
     "autofill": {},        # last value written automatically into each form field
     "auto_desc": {},       # same, for segment descriptions (by lower-case name)
+    "tables": None,        # uploaded database as DataFrames (in memory only)
+    "profile": None,       # its column profile (what the schema reader sees)
+    "mapping": None,       # which column plays each role
+    "schema_event": None,  # schema reader trace event
+    "seg_filter": None,    # optional "analyse only these values" filter
+    "map_error": None,
+    "map_version": 0,
+    "upload_name": "",
 }
+NONE = "—"
+MAP_ROLES = ("segment", "price", "signup_date", "churn_date", "status", "plan", "customer_id", "usage", "tickets", "nps")
 CURRENCIES = ["EUR", "USD", "GBP", "MXN", "COP", "ARS", "CLP"]
 FORM_KEYS = ("in_name", "in_value", "in_change", "in_currency", "in_price", "in_new_price",
              "in_customers", "in_use_margin", "in_margin", "in_notes")
@@ -139,6 +149,7 @@ def sync_segs() -> None:
             "name": st.session_state.get(_seg_key("name", i), s["name"]),
             "share_pct": st.session_state.get(_seg_key("share", i), s["share_pct"]),
             "description": st.session_state.get(_seg_key("desc", i), s["description"]),
+            "avg_price": st.session_state.get(_seg_key("price", i), s.get("avg_price")),
         })
     st.session_state.segs = segs
 
@@ -150,7 +161,7 @@ def set_segs(segs: list[dict]) -> None:
 
 def add_segment() -> None:
     sync_segs()
-    set_segs(st.session_state.segs + [{"name": "", "share_pct": 0.0, "description": ""}])
+    set_segs(st.session_state.segs + [{"name": "", "share_pct": 0.0, "description": "", "avg_price": None}])
 
 
 def remove_segment(i: int) -> None:
@@ -159,9 +170,22 @@ def remove_segment(i: int) -> None:
     set_segs(segs[:i] + segs[i + 1:])
 
 
+BLANK_FORM = {
+    "in_name": "", "in_value": "", "in_change": "increase", "in_currency": "EUR", "in_price": 10.0,
+    "in_new_price": 11.0, "in_customers": 100, "in_use_margin": False, "in_margin": 70.0, "in_notes": "",
+}
+
+
+def clear_mapped() -> None:
+    st.session_state.update(tables=None, profile=None, mapping=None, schema_event=None, seg_filter=None, map_error=None)
+
+
 def load_example() -> None:
     key = st.session_state.example
     if key is None:
+        # Deselecting the example goes back to the welcome page.
+        if st.session_state.summary is not None and st.session_state.summary.synthetic:
+            st.session_state.update(summary=None, interp=None)
         return
     lang = st.session_state.lang
     ex = demo.EXAMPLES[key][lang]
@@ -179,6 +203,7 @@ def load_example() -> None:
     st.session_state.autofill = {k: st.session_state[k] for k in FORM_KEYS}
     st.session_state.auto_desc = {s["name"].strip().lower(): s["description"] for s in ex["segments"]}
     st.session_state.interp = None
+    clear_mapped()
     try:
         st.session_state.summary = demo.example_summary(key, lang)
         st.session_state.db_error = None
@@ -188,18 +213,67 @@ def load_example() -> None:
     st.session_state.uploader_version += 1  # clear any uploaded file
 
 
+def pick_example(key: str) -> None:
+    st.session_state.example = key
+    load_example()
+
+
+def read_schema(tables: dict, prof) -> tuple:
+    """Schema reader with AI when there is a key; synonym rules otherwise or if it fails."""
+    client = make_client()
+    notice = None if client else "schema_nokey"
+    try:
+        mapping, event = agents.run_schema_reader(tables, prof, st.session_state.lang, client)
+    except LLMError as exc:
+        mapping, event = agents.run_schema_reader(tables, prof, st.session_state.lang, None)
+        event.update(error=str(exc), attempts=exc.attempts)
+        notice = "schema_failed"
+    if "model_mapping_rejected" in event:
+        notice = "schema_rejected"
+    event["notice"] = notice
+    return mapping, event
+
+
+def mapped_summary(mapping, flt) -> dbm.DataSummary:
+    conn = schema_map.normalize(st.session_state.tables, mapping, st.session_state.lang, flt)
+    try:
+        return dbm.summarize(conn, st.session_state.upload_name)
+    finally:
+        conn.close()
+
+
 def on_upload() -> None:
     file = st.session_state.get(f"uploader_{st.session_state.uploader_version}")
     if file is None:
         return
     raw = file.getvalue()
     try:
-        conn = dbm.open_csv(raw) if file.name.lower().endswith(".csv") else dbm.open_bytes(raw)
-        summary = dbm.summarize(conn, file.name)
-        conn.close()
-    except (dbm.DataError, ValueError) as exc:
+        with st.spinner(L("reading_db"), show_time=True):
+            tables = profiling.load_tables(raw, file.name)
+        if schema_map.is_template(tables):
+            # Already in PricePulse's template: read it directly, no AI needed.
+            conn = dbm.open_csv(raw) if file.name.lower().endswith(".csv") else dbm.open_bytes(raw)
+            summary = dbm.summarize(conn, file.name)
+            conn.close()
+            clear_mapped()
+        else:
+            with st.spinner(L("reading_columns"), show_time=True):
+                prof = profiling.profile(tables, file.name)
+                mapping, event = read_schema(tables, prof)
+            st.session_state.update(tables=tables, profile=prof, upload_name=file.name, seg_filter=None, map_error=None)
+            with st.spinner(L("computing_metrics"), show_time=True):
+                summary = mapped_summary(mapping, None)
+            event["final_mapping"] = mapping
+            st.session_state.update(mapping=mapping, schema_event=event)
+            st.session_state.map_version += 1
+    except (profiling.LoadError, dbm.DataError, ValueError) as exc:
         st.session_state.db_error = str(exc)
         return
+    use_summary(summary)
+
+
+def use_summary(summary: dbm.DataSummary) -> None:
+    """Show a newly read database: facts from Python, then the AI draft of the rest."""
     st.session_state.update(summary=summary, db_error=None, example=None)
     # Facts computed in Python always replace the form numbers and segments.
     sync_segs()
@@ -214,11 +288,58 @@ def on_upload() -> None:
         facts["in_use_margin"] = False  # the previous example's margin is not this business's
     st.session_state.update(facts)
     st.session_state.autofill.update(facts)
+    fees = [s.avg_price for s in summary.segments if s.avg_price]
+    fees_vary = bool(fees) and max(fees) > 1.05 * min(fees) or abs(summary.mrr - summary.active_customers * summary.current_price) > 0.05 * summary.mrr
     set_segs([
-        {"name": s.name, "share_pct": s.share_pct, "description": old.get(s.name.strip().lower(), "")}
+        {"name": s.name, "share_pct": s.share_pct, "description": old.get(s.name.strip().lower(), ""),
+         # Own fee per segment only when fees really differ (real exports); examples keep one price.
+         "avg_price": s.avg_price if fees_vary else None}
         for s in summary.segments[:5]
     ])
     interpret_db(data_filled=[FIELD_LABEL[k] for k in facts if k in FIELD_LABEL] + ["f_segments"])
+
+
+def _mk(role: str) -> str:
+    return f"map_{role}_{st.session_state.map_version}"
+
+
+def apply_mapping() -> None:
+    """Rebuild the metrics with the mapping the founder edited, then redraft the form."""
+    old = st.session_state.mapping
+    get = st.session_state.get
+    none = lambda v: None if v in (None, NONE) else v  # noqa: E731
+    try:
+        mapping = schema_map.ColumnMapping(
+            table=get(_mk("table"), old.table),
+            **{r: none(get(_mk(r))) for r in MAP_ROLES},
+            churn_values=get(_mk("churn_values"), []) if none(get(_mk("status"))) else [],
+            status_date=none(get(_mk("status_date"))) if none(get(_mk("status"))) else None,
+            annual_values=get(_mk("annual_values"), []) if none(get(_mk("plan"))) else [],
+            extra_dimensions=get(_mk("extra_dimensions"), []),
+            price_changes=old.price_changes if get(_mk("table"), old.table) == old.table else None,
+            explanations=old.explanations,
+            warnings=[],
+        )
+    except ValidationError:
+        st.session_state.map_error = [L("map_required")]
+        return
+    problems = schema_map.validate_mapping(st.session_state.tables, mapping)
+    if problems:
+        st.session_state.map_error = problems
+        return
+    fcol = none(get(_mk("filter_col")))
+    fvals = get(_mk("filter_vals"), []) if fcol else []
+    flt = schema_map.SegmentFilter(column=fcol, values=fvals) if fcol and fvals else None
+    try:
+        with st.spinner(L("computing_metrics"), show_time=True):
+            summary = mapped_summary(mapping, flt)
+    except (dbm.DataError, ValueError) as exc:
+        st.session_state.map_error = [str(exc)]
+        return
+    event = st.session_state.schema_event
+    event.update(final_mapping=mapping, filter=flt, founder_edited=mapping.model_dump() != old.model_dump())
+    st.session_state.update(mapping=mapping, seg_filter=flt, map_error=None)
+    use_summary(summary)
 
 
 def interpret_db(data_filled: list[str] | None = None) -> None:
@@ -281,6 +402,7 @@ def interpret_db(data_filled: list[str] | None = None) -> None:
 
 def remove_db() -> None:
     st.session_state.update(summary=None, db_error=None, example=None, interp=None)
+    clear_mapped()
     st.session_state.uploader_version += 1
 
 
@@ -302,6 +424,8 @@ def toggle_lang() -> None:
 
 
 if "in_name" not in st.session_state:
+    st.session_state.update(BLANK_FORM)
+    st.session_state.autofill = dict(BLANK_FORM)
     load_example()
 
 
@@ -413,6 +537,7 @@ def read_inputs() -> BusinessInput:
             "name": str(s["name"] or "").strip(),
             "share_pct": float(s["share_pct"] or 0),
             "description": str(s["description"] or "").strip(),
+            "avg_price": float(s["avg_price"]) if s.get("avg_price") else None,
         }
         for s in st.session_state.segs
         if str(s["name"] or "").strip()
@@ -444,13 +569,14 @@ def run_analysis() -> None:
     notice = None if client else "demo_auto_nokey"
     interp = st.session_state.interp
     interp_event = None
+    schema_event = st.session_state.schema_event if summary is not None and not summary.synthetic else None
     if interp is not None and summary is not None:
         # What the interpreter proposed vs what the founder left in the form.
         changed = [k for k, v in interp["proposed"].items() if st.session_state.get(k) != v]
         interp_event = {**interp["event"], "founder_changed_fields": changed}
     with st.spinner(L("analyzing"), show_time=True):
         try:
-            analysis = agents.run_analyst(data, lang, trace, client, summary, interp_event)
+            analysis = agents.run_analyst(data, lang, trace, client, summary, interp_event, schema_event)
         except LLMError as exc:
             # Every free model failed: keep the founder moving with the labelled demo.
             trace.log("analyst_failed", error=str(exc), attempts=exc.attempts)
@@ -493,6 +619,9 @@ def render_database(summary: dbm.DataSummary) -> None:
                 f"{L('db_nps')}: <b>{num(s.avg_nps)}</b> · {L('db_annual')}: <b>{pct(s.annual_plan_pct, 0)}</b>",
                 f"{L('db_failed')}: <b>{pct(s.failed_payment_pct)}</b> · {L('db_usage')}: <b>{num(s.avg_usage)}</b>",
             ]
+            for dim, b in s.breakdowns.items():
+                vals = ", ".join(f"{v} {num(p_, 0)} %" for v, p_ in b.top[:2])
+                lines.append(f"{dim}{L('db_among_churned') if b.scope == 'churned' else ''}: <b>{vals}</b>")
             if r:
                 lines.append(f"{L('db_past')}: <b>{num(r.churn_pct)} %</b> ({loc(f'{r.price_change_pct:+.1f}')} %)")
             with cell, st.container(border=True, height="stretch"):
@@ -533,6 +662,122 @@ def render_interp(interp: dict, locked: bool) -> None:
             st.button(L("reinterpret"), icon=":material/refresh:", on_click=interpret_db, help=L("reinterpret_help"))
 
 
+def render_mapping(locked: bool) -> None:
+    """Editable 'how we read your data' box (only for databases outside the template)."""
+    mapping: schema_map.ColumnMapping = st.session_state.mapping
+    prof = st.session_state.profile
+    event = st.session_state.schema_event or {}
+    ai = event.get("engine") == "openrouter" and "model_mapping_rejected" not in event
+    with st.expander(L("map_title"), icon=":material/table_view:", expanded=False):
+        st.caption(L("map_ai" if ai else "map_rules"))
+        if event.get("notice"):
+            st.caption(f":material/info: {L(event['notice'])}")
+        tables = [t.name for t in prof.tables]
+        table = mapping.table
+        if len(tables) > 1:
+            table = st.selectbox(L("map_table"), tables, index=tables.index(mapping.table), key=_mk("table"), disabled=locked)
+        tp = prof.table(table)
+        usable = [c for c in tp.columns if not c.personal]
+        names = [c.name for c in usable]
+        cats = [c.name for c in usable if c.kind == "category"]
+
+        def pick(role: str, options: list[str], required: bool = False) -> str | None:
+            opts = options if required else [NONE, *options]
+            cur = getattr(mapping, role) if table == mapping.table else None
+            idx = opts.index(cur) if cur in opts else 0
+            return st.selectbox(L("role_" + role), opts, index=idx, key=_mk(role), disabled=locked,
+                                help=mapping.explanations.get(role) or None)
+
+        for cell, role in zip(grid(len(MAP_ROLES)), MAP_ROLES, strict=True):
+            with cell:
+                pick(role, names, required=role in ("price", "signup_date"))
+
+        status = st.session_state.get(_mk("status"), NONE)
+        if status not in (None, NONE):
+            col = tp.column(status)
+            values = [v for v, _ in (col.top_values or [])]
+            c1, c2 = st.columns(2)
+            c1.multiselect(L("map_churn_values"), values, default=[v for v in mapping.churn_values if v in values],
+                           key=_mk("churn_values"), disabled=locked)
+            dates = [NONE] + [c.name for c in usable if c.kind == "date"]
+            c2.selectbox(L("map_status_date"), dates, index=dates.index(mapping.status_date) if mapping.status_date in dates else 0,
+                         key=_mk("status_date"), disabled=locked, help=L("map_status_date_help"))
+        plan = st.session_state.get(_mk("plan"), NONE)
+        if plan not in (None, NONE):
+            col = tp.column(plan)
+            values = [v for v, _ in (col.top_values or [])]
+            st.multiselect(L("map_annual_values"), values, default=[v for v in mapping.annual_values if v in values],
+                           key=_mk("annual_values"), disabled=locked, help=L("map_annual_help"))
+        st.multiselect(L("map_extra"), cats, default=[c for c in mapping.extra_dimensions if c in cats],
+                       max_selections=3, key=_mk("extra_dimensions"), disabled=locked, help=L("map_extra_help"))
+
+        st.markdown(f"**:material/filter_alt: {L('map_filter')}**")
+        flt = st.session_state.seg_filter
+        fc1, fc2 = st.columns([1, 2])
+        fopts = [NONE, *cats]
+        fcur = flt.column if flt else NONE
+        fcol = fc1.selectbox(L("map_filter_col"), fopts, index=fopts.index(fcur) if fcur in fopts else 0,
+                             key=_mk("filter_col"), disabled=locked)
+        if fcol not in (None, NONE):
+            col = tp.column(fcol)
+            values = [v for v, _ in (col.top_values or [])]
+            fc2.multiselect(L("map_filter_vals"), values, default=[v for v in (flt.values if flt else []) if v in values],
+                            key=_mk("filter_vals"), disabled=locked)
+        st.caption(L("map_filter_help"))
+
+        warnings = schema_map.mapping_warnings(st.session_state.tables, mapping, st.session_state.lang) + mapping.warnings
+        if warnings:
+            st.markdown(f":material/report: **{L('interp_warnings')}**\n" + "\n".join(f"- {_md(w)}" for w in dict.fromkeys(warnings)))
+        if prof and any(c.personal for t in prof.tables for c in t.columns):
+            hidden = [c.name for t in prof.tables for c in t.columns if c.personal]
+            st.caption(f":material/visibility_off: {L('map_personal', cols=', '.join(hidden))}")
+        if st.session_state.map_error:
+            st.error("\n".join(f"- {e}" for e in st.session_state.map_error), icon=":material/error:")
+        if not locked:
+            st.button(L("map_apply"), icon=":material/check:", on_click=apply_mapping, type="secondary")
+
+
+def render_cover() -> None:
+    """Welcome page, shown until an example or a database is loaded."""
+    st.html(
+        f"""
+<style>
+.pp-cover {{ margin: 1.2rem 0 .6rem; }}
+.pp-cover h2 {{ font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.1; margin: 0 0 .6rem; color: #1B1A17; letter-spacing: -.01em; max-width: 34ch; }}
+.pp-cover p.lead {{ font-size: 1.05rem; color: #3A3630; max-width: 62ch; margin: 0 0 1.2rem; }}
+.pp-cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }}
+.pp-card {{ border: 1.5px solid #1B1A17; background: #FBF9F3; padding: 1rem 1.1rem; box-shadow: 4px 4px 0 #1B1A17; }}
+.pp-card b {{ font-family: 'IBM Plex Mono', monospace; font-size: .78rem; letter-spacing: .1em; color: #C93A22; }}
+.pp-card h3 {{ font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.12rem; margin: .3rem 0 .35rem; color: #1B1A17; }}
+.pp-card p {{ margin: 0; font-size: .92rem; color: #3A3630; line-height: 1.45; }}
+</style>
+<div class="pp-cover">
+  <h2>{L("cover_title")}</h2>
+  <p class="lead">{L("cover_lead")}</p>
+  <div class="pp-cards">
+    <div class="pp-card"><b>01</b><h3>{L("cover_s1_t")}</h3><p>{L("cover_s1")}</p></div>
+    <div class="pp-card"><b>02</b><h3>{L("cover_s2_t")}</h3><p>{L("cover_s2")}</p></div>
+    <div class="pp-card"><b>03</b><h3>{L("cover_s3_t")}</h3><p>{L("cover_s3")}</p></div>
+  </div>
+</div>
+"""
+    )
+    st.subheader(L("cover_start"), anchor=False)
+    with st.container(horizontal=True):
+        for key in demo.EXAMPLES:
+            st.button(demo.EXAMPLES[key][st.session_state.lang]["label"], key=f"cover_{key}", icon=":material/play_arrow:",
+                      on_click=pick_example, args=(key,))
+    st.info(L("cover_upload"), icon=":material/upload_file:")
+    st.caption(f":material/lock: {L('cover_privacy')}")
+
+
+if st.session_state.summary is None and stage == 1:
+    render_cover()
+    if st.session_state.db_error:
+        st.error(st.session_state.db_error, title=L("db_error"), icon=":material/error:")
+    st.stop()
+
 with st.expander(L("p1_title"), expanded=stage == 1, icon=":material/edit_note:"):
     locked = stage > 1
     summary = st.session_state.summary
@@ -540,6 +785,8 @@ with st.expander(L("p1_title"), expanded=stage == 1, icon=":material/edit_note:"
         render_database(summary)
         if st.session_state.interp is not None:
             render_interp(st.session_state.interp, locked)
+        if st.session_state.mapping is not None and st.session_state.profile is not None:
+            render_mapping(locked)
     else:
         st.info(L("db_none"), icon=":material/database:")
 
@@ -583,6 +830,11 @@ with st.expander(L("p1_title"), expanded=stage == 1, icon=":material/edit_note:"
                 )
             total += share or 0
             st.text_area(L("seg_desc"), value=s["description"], key=_seg_key("desc", i), max_chars=400, height=90, disabled=locked)
+            st.number_input(
+                L("seg_price", cur=st.session_state.in_currency), min_value=0.0, step=1.0, value=s.get("avg_price"),
+                key=_seg_key("price", i), disabled=locked, width=200, format="%.2f", placeholder=L("seg_price_ph"),
+                help=L("seg_price_help"),
+            )
             if not locked and len(segs) > 1:
                 st.button(L("remove_segment"), key=f"rm_seg_{i}_{st.session_state.editor_version}",
                           icon=":material/close:", type="tertiary", on_click=remove_segment, args=(i,))
@@ -858,6 +1110,7 @@ for cell, o in zip(grid(len(results["expected"].segments)), results["expected"].
         st.html(
             '<div class="pp-mini">'
             f"<b>{o.segment}</b><br>"
+            f"{L('col_fee')}: <b>{loc(f'{o.price_before:,.2f}')} → {loc(f'{o.price_after:,.2f}')} {cur}</b><br>"
             f"{L('col_before')}: <b>{num(o.customers_before, 0)}</b><br>"
             f"{L('col_retained')}: <b>{num(o.customers_retained, 0)}</b> · {L('col_lost')}: <b>{num(o.customers_lost, 0)}</b><br>"
             f"{L('col_retention')}: <b>{num(o.retention_pct)} %</b><br>"

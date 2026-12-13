@@ -31,9 +31,19 @@ Por eso muchos fundadores se lo saltan y deciden por intuición.
 
 ## 3. Uso del PLN en el agente (criterio 3a)
 
-El agente usa modelos de lenguaje (LLM) gratuitos a través de OpenRouter en **tres tareas de PLN** bien delimitadas.
+El agente usa modelos de lenguaje (LLM) gratuitos a través de OpenRouter en **cuatro tareas de PLN** bien delimitadas.
 
-### 3.0 Agente intérprete: de datos estructurados a lenguaje natural
+### 3.0 Agente lector de esquema: entender las columnas de cualquier exportación
+
+Cada empresa exporta sus clientes a su manera: columnas en español o inglés, separador `;`, «estado = Baja» en lugar de una fecha de baja, cuotas con «€». En lugar de exigir la plantilla, un agente **entiende el esquema**:
+
+| Entrada | Tarea de PLN | Salida |
+|---|---|---|
+| Perfil del archivo (`pricepulse/profiling.py`): nombres de columna, tipo, % vacío, rango y los 10 valores más frecuentes de las columnas de categorías. Las columnas personales (nombre, e-mail, teléfono, dirección, IBAN…) aparecen solo con su tipo, sin valores | **Comprensión de esquema y asignación de columnas a papeles** (*schema matching*): interpretar nombres en varios idiomas y valores como «Baja», «Anual» o «Precio» | `ColumnMapping`: columna de cuota, alta, baja o estado + valores de baja, segmento, plan + valores anuales, uso, tickets, NPS, hasta 3 columnas extra, una explicación por papel y avisos |
+
+Salvaguardas: la respuesta se valida en Python contra los datos (`schema_map.validate_mapping`: las columnas existen, la cuota es numérica en ≥ 90 % de filas, las fechas se leen en ≥ 80 %, los valores de baja existen). Si no encaja, o no hay clave, o fallan los modelos, se usan reglas de sinónimos (`schema_map.guess_mapping`) y se avisa. El fundador ve el resultado en el recuadro editable «Cómo hemos leído tus datos» y puede corregir cada papel o analizar solo una parte (por ejemplo, unos planes). Después Python normaliza los datos en memoria (`schema_map.normalize`) y calcula todas las métricas; las columnas extra se resumen por segmento (por ejemplo, el reparto de motivos de baja entre los que se fueron) y llegan así al analista. Con el CSV real de 250.000 filas y 47 MB, leer, perfilar, normalizar y calcular tarda ≈ 3 s sin contar la IA.
+
+### 3.0b Agente intérprete: de datos estructurados a lenguaje natural
 
 Cuando el fundador sube su propia base de datos, Python calcula las métricas y un agente las **interpreta** para rellenar el formulario como lo haría un ejemplo:
 
@@ -192,14 +202,19 @@ Elegimos **SQLite alojada en el proyecto** en lugar de una API externa: es grati
 
 Para cada segmento *s* y escenario *e* ∈ {pesimista, esperado, optimista}:
 
+- cuota_s = cuota media que paga hoy el segmento (calculada con la base; editable; si está vacía, el precio actual)
+- r = precio_nuevo / precio_actual (el mismo % de cambio para todas las cuotas)
 - clientes_s = clientes_activos × reparto_s
 - retenidos_s,e = clientes_s × retención_s,e (fijada por el humano)
-- captados_e = clientes_activos × captación_e (propuesta con los datos, fijada por el humano)
-- MRR_e = (Σ retenidos_s,e + captados_e) × precio_nuevo
-- coste_unitario = precio_actual × (1 − margen)
-- beneficio_bruto_e = clientes_e × (precio − coste_unitario)
-- retención de equilibrio de ingresos = precio_actual / precio_nuevo
-- retención de equilibrio de beneficio = (precio_actual − coste) / (precio_nuevo − coste)
+- captados_e = clientes_activos × captación_e (propuesta con los datos, fijada por el humano), que pagan la cuota media × r
+- MRR_hoy = Σ clientes_s × cuota_s
+- MRR_e = Σ retenidos_s,e × cuota_s × r + captados_e × cuota_media × r
+- coste de servir a un cliente = su cuota de hoy × (1 − margen)
+- beneficio_bruto_e = MRR_e − coste de los clientes que quedan
+- retención de equilibrio de ingresos = precio_actual / precio_nuevo = 1 / r
+- retención de equilibrio de beneficio = margen / (r − 1 + margen), igual que (precio_actual − coste) / (precio_nuevo − coste)
+
+Con un único precio para todos (los ejemplos), es exactamente clientes × precio. Con una exportación real cuyas cuotas van de 30 a 2.166 € según el plan, usar una sola cuota (la mediana) daba unos ingresos de hoy de ≈ 8 M€ frente a los 40 M€ reales; con la cuota media de cada segmento, la fase 4 parte de 39,9 M€ (la diferencia es el redondeo del reparto).
 
 ### 5.4 Fiabilidad y manejo de errores
 
@@ -217,11 +232,12 @@ Para cada segmento *s* y escenario *e* ∈ {pesimista, esperado, optimista}:
 
 ### 5.5 Pruebas
 
-50 tests (`pytest`):
+65 tests (`pytest`):
 - **Motor financiero:** valores calculados a mano.
 - **Base de datos:** métricas comprobadas sobre una base construida a mano, importación de CSV con punto y coma y fechas europeas, archivos inválidos y coherencia de las 3 bases de ejemplo con sus ejemplos.
 - **Estimaciones:** sensibilidad, retención para subida y bajada, pérdida de confianza al extrapolar, objetivo y clientes nuevos propuestos.
 - **Informe PDF** en español e inglés, con y sin base de datos.
+- **Lector de esquema (14):** el perfil marca las columnas personales y ni sus valores ni los del CSV de prueba aparecen en el prompt ni en la traza; números en formato europeo y con «€»; asignación por sinónimos en una exportación ficticia con columnas reales en español (`tests/fixtures/clientes_ficticios.csv`); baja a partir de la columna de estado; segmentos por tramos de precio; más de 5 segmentos agrupados en «Otros»; repartos de columnas extra y filtro; respuesta de la IA válida aceptada y con una columna inexistente rechazada; portada al arrancar y tras «quitar» el ejemplo; edición del mapeo en la app y paso a reglas si fallan los modelos.
 - **Agente intérprete:** la regla de mezcla no sobrescribe texto del fundador, el borrador por reglas, el borrador con un modelo simulado (la tabla `business` manda, el precio sale de una opción de Python, nombres de segmento exactos, sin filas de clientes en el prompt), y la subida real en `AppTest` (SQLite sin y con `business`, CSV, «Volver a interpretar» y fallo de los modelos).
 - **Parser JSON.**
 - **Cliente de OpenRouter** con red simulada: reintentos, salto inmediato ante un 429, tope de tiempo, clave inválida y rechazo de modelos de pago.
@@ -254,8 +270,10 @@ Junto a cada traza hay un informe `.md` y el `.pdf` que descargaría el fundador
 
 La app (Streamlit) tiene:
 - un indicador de progreso de las 4 fases y un botón ES/EN arriba a la derecha;
-- barra lateral con los ejemplos (cada uno con su base sintética), la subida de la base de datos propia, una plantilla CSV y «Empezar de nuevo». La clave y los modelos ya no se muestran: se configuran en el servidor;
+- una **portada de bienvenida** (titular, 3 pasos, nota de privacidad y botones de ejemplo) en el área principal hasta que se elige un ejemplo o se sube una base; la barra lateral está siempre visible;
+- barra lateral con los ejemplos (cada uno con su base sintética), la subida de la base de datos propia (cualquier CSV o SQLite), una plantilla CSV opcional y «Empezar de nuevo». La clave y los modelos ya no se muestran: se configuran en el servidor;
 - un resumen de la base de datos cargada (métricas globales y una tarjeta por segmento);
+- con una base fuera de la plantilla, el recuadro editable «Cómo hemos leído tus datos» (un selector por papel, explicaciones de la IA, avisos, filtro y «Aplicar y recalcular»);
 - con una base propia, un recuadro «Borrador generado por IA a partir de tus datos» con lo que se ha rellenado, el precio propuesto y su motivo, los avisos sobre los datos y un botón «Volver a interpretar»;
 - segmentos editables como tarjetas (añadir y quitar), en lugar de una tabla;
 - **análisis de la IA junto a los controles del fundador**, segmento a segmento, con la estimación de sus datos al lado;

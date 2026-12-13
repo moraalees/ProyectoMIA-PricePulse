@@ -5,11 +5,17 @@ founder approved at the human checkpoint. Keeping it out of the LLM removes
 arithmetic hallucinations and makes every number reproducible and testable.
 
 Model (monthly, per segment ``s``):
+    price_s       = average fee of the segment today (or the main current price)
+    ratio         = new_price / current_price  (same % change for every segment)
     customers_s   = active_customers * share_s
     retained_s    = customers_s * retention_s
-    new_customers = active_customers * acquisition
-    new_mrr       = (sum(retained_s) + new_customers) * new_price
-    gross_profit  = customers * (price - unit_cost),  unit_cost = current_price * (1 - margin)
+    new_customers = active_customers * acquisition, paying the average fee * ratio
+    new_mrr       = sum(retained_s * price_s * ratio) + new_customers * avg_price * ratio
+    gross_profit  = revenue - cost,  cost per customer = its fee today * (1 - margin)
+
+With one price for everybody (no per-segment fees) this is exactly
+``customers * price``; with fees that vary a lot by plan (a real export) it
+keeps today's revenue equal to the database's MRR.
 """
 
 from __future__ import annotations
@@ -24,6 +30,8 @@ SCENARIOS = ("pessimistic", "expected", "optimistic")
 @dataclass(frozen=True)
 class SegmentOutcome:
     segment: str
+    price_before: float
+    price_after: float
     customers_before: float
     customers_retained: float
     customers_lost: float
@@ -58,7 +66,11 @@ class ScenarioResult:
 
 
 def unit_cost(data: BusinessInput) -> float | None:
-    """Monthly cost to serve one customer, derived from today's gross margin."""
+    """Monthly cost to serve one customer at the main price, from today's gross margin.
+
+    With per-segment fees the cost scales with each fee, so the break-even
+    retentions below (which only depend on the % change and the margin) still hold.
+    """
     if data.gross_margin_pct is None:
         return None
     return data.current_price * (1 - data.gross_margin_pct / 100)
@@ -107,15 +119,18 @@ def compute_scenario(
         retention = getattr(approved, scenario) / 100
         before = data.active_customers * seg.share_pct / 100
         retained = before * retention
+        price = data.segment_price(seg)
         outcomes.append(
             SegmentOutcome(
                 segment=seg.name,
+                price_before=price,
+                price_after=price * data.price_ratio,
                 customers_before=before,
                 customers_retained=retained,
                 customers_lost=before - retained,
                 retention_pct=retention * 100,
-                mrr_before=before * data.current_price,
-                mrr_after=retained * data.new_price,
+                mrr_before=before * price,
+                mrr_after=retained * price * data.price_ratio,
             )
         )
 
@@ -125,14 +140,16 @@ def compute_scenario(
     after = retained + acquired
 
     mrr_before = data.current_mrr
-    mrr_after = after * data.new_price
+    mrr_after = sum(o.mrr_after for o in outcomes) + acquired * data.avg_price * data.price_ratio
 
-    cost = unit_cost(data)
-    if cost is None:
+    if data.gross_margin_pct is None:
         gp_before = gp_after = gp_delta = gp_delta_pct = None
     else:
-        gp_before = data.active_customers * (data.current_price - cost)
-        gp_after = after * (data.new_price - cost)
+        # Cost to serve scales with each customer's fee today: cost = fee * (1 - margin).
+        keep = 1 - data.gross_margin_pct / 100
+        gp_before = mrr_before * (1 - keep)
+        cost_after = (sum(o.customers_retained * o.price_before for o in outcomes) + acquired * data.avg_price) * keep
+        gp_after = mrr_after - cost_after
         gp_delta = gp_after - gp_before
         gp_delta_pct = _pct(gp_delta, gp_before)
 

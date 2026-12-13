@@ -181,11 +181,11 @@ def build_pdf(
     table(rows, (1.6, 1.1, 1.4, 1.4, 1.4))
 
     h3(L("seg_table"))
-    rows = [[L("col_segment"), L("col_before"), L("col_retained"), L("col_lost"), L("col_retention"), L("col_mrr_after")]]
+    rows = [[L("col_segment"), L("col_fee"), L("col_before"), L("col_retained"), L("col_lost"), L("col_retention"), L("col_mrr_after")]]
     for o in results["expected"].segments:
-        rows.append([o.segment, f"{o.customers_before:.0f}", f"{o.customers_retained:.0f}", f"{o.customers_lost:.0f}",
+        rows.append([o.segment, f"{_num(o.price_before, lang, 2)} > {_num(o.price_after, lang, 2)}", f"{o.customers_before:.0f}", f"{o.customers_retained:.0f}", f"{o.customers_lost:.0f}",
                      f"{_num(o.retention_pct, lang)} %", _money(o.mrr_after, c, lang)])
-    table(rows, (2, 1, 1, 1, 1, 1.3))
+    table(rows, (1.8, 1.5, 1, 1, 1, 1, 1.3))
 
     # Human decision
     h2(L("p3_title"))

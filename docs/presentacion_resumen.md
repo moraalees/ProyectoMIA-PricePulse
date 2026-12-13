@@ -14,7 +14,7 @@
 - Por eso la mayoría decide por intuición.
 
 ## 3. La solución: 4 fases
-1. **Datos:** se sube la **base de datos de clientes** (SQLite o CSV; cada ejemplo trae una sintética) y Python calcula bajas, antigüedad, NPS y cómo reaccionó cada segmento a la última subida. Con una base propia, un **agente intérprete** redacta el resto del formulario (nombre, propuesta de valor, descripción de cada segmento y un precio elegido entre opciones calculadas en Python) y el fundador lo revisa.
+1. **Datos:** tras una portada de bienvenida, se sube la **base de datos de clientes tal cual se exporta** (cualquier CSV o SQLite; cada ejemplo trae una sintética). Un **agente lector de esquema** decide qué columna es cada cosa viendo solo un perfil sin datos personales, y el fundador lo revisa en «Cómo hemos leído tus datos». Python calcula bajas, antigüedad, NPS y cómo reaccionó cada segmento a la última subida. Con una base propia, un **agente intérprete** redacta el resto del formulario (nombre, propuesta de valor, descripción de cada segmento y un precio elegido entre opciones calculadas en Python) y el fundador lo revisa.
 2. **Agente analista (IA):** reacción, objeciones, razonamiento que **cita esas métricas** y un **rango** de retención por segmento anclado en los datos, además de los puntos débiles de su propio análisis.
 3. **Punto de control humano (obligatorio):** el agente se para. El fundador quita y añade objeciones, fija la retención con *sliders* (con el rango de la IA y la estimación de sus datos al lado), revisa el **objetivo y los clientes nuevos propuestos** con los datos y confirma que lo ha revisado.
 4. **Cálculo en Python (sin IA) y agente estratega (IA):** tres escenarios con clientes perdidos, ingresos y beneficio, y después borradores de respuestas y de correo.
@@ -22,6 +22,7 @@
 **La app nunca envía nada ni cambia precios. Decide el fundador.**
 
 ## 4. Dónde está el PLN
+- **Entiende esquemas**: asigna las columnas de cualquier exportación (en varios idiomas) a cada papel.
 - **Describe datos** en lenguaje natural: convierte las métricas de la base en un borrador del formulario.
 - **Comprende** texto libre: la propuesta de valor y la descripción de cada segmento.
 - **Genera** objeciones en la voz del cliente y un razonamiento que **cita los datos** del usuario.
@@ -65,7 +66,7 @@
 - **Pydantic** para validar las respuestas de la IA, con reintento y cambio de modelo.
 - **SQLite** dentro del proyecto para la base de datos (sin API externa ni claves); las subidas se leen en memoria y no se guardan.
 - **fpdf2** para el informe PDF.
-- **50 tests**, incluido uno que demuestra que no se llega a los números sin validación humana.
+- **65 tests**, incluido uno que demuestra que no se llega a los números sin validación humana.
 - **Despliegue gratuito** en Streamlit Community Cloud y modo demo automático sin clave.
 
 ## 9. Cifras clave

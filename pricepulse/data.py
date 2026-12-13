@@ -90,6 +90,13 @@ class PriceReaction(BaseModel):
     signups_change_pct: float | None  # signups 60 days after vs 60 days before
 
 
+class Breakdown(BaseModel):
+    """Most frequent values of an extra column (e.g. churn reason) within one segment."""
+
+    scope: str                        # "active" or "churned": which customers the shares refer to
+    top: list[tuple[str, float]]      # (value, % of those customers)
+
+
 class SegmentStats(BaseModel):
     name: str
     active: int
@@ -102,7 +109,9 @@ class SegmentStats(BaseModel):
     annual_plan_pct: float
     failed_payment_pct: float | None  # last 12 months
     signups_per_month: float          # last 12 months
+    avg_price: float | None = None    # average monthly fee of active customers
     price_reactions: list[PriceReaction] = Field(default_factory=list)
+    breakdowns: dict[str, Breakdown] = Field(default_factory=dict)
 
 
 class PriceChangeEvent(BaseModel):
@@ -160,6 +169,7 @@ class DataSummary(BaseModel):
                     "name": s.name,
                     "active_customers": s.active,
                     "share_pct": s.share_pct,
+                    "avg_monthly_fee": s.avg_price,
                     "monthly_churn_pct": s.monthly_churn_pct,
                     "avg_tenure_months": s.avg_tenure_months,
                     "avg_monthly_usage": s.avg_usage,
@@ -167,6 +177,10 @@ class DataSummary(BaseModel):
                     "avg_nps_0_10": s.avg_nps,
                     "annual_plan_pct": s.annual_plan_pct,
                     "failed_payment_pct_12m": s.failed_payment_pct,
+                    "breakdowns": {
+                        dim: {"among": b.scope + "_customers", "top_values_pct": [[v, p] for v, p in b.top]}
+                        for dim, b in s.breakdowns.items()
+                    } or None,
                     "reaction_to_past_price_changes": [
                         {"date": r.change_date, "price_change_pct": r.price_change_pct,
                          "left_within_60_days_pct": r.churn_pct,
@@ -403,6 +417,7 @@ def summarize(
             annual_plan_pct=round(sum(r["plan"] == "annual" for r in active) / len(active) * 100, 1),
             failed_payment_pct=round(sum(f for f, _ in pay) / pay_total * 100, 1) if pay_total else None,
             signups_per_month=round(sum(1 for r in group if year_ago < r["signup"] <= as_of) / 12, 1),
+            avg_price=round(sum(r["price"] for r in active) / len(active), 2),
             price_reactions=reactions,
         ))
 
@@ -411,6 +426,8 @@ def summarize(
         s_after = sum(1 for r in rows if a <= r["signup"] < b)
         if s_before:
             c.signups_change_pct = round((s_after - s_before) / s_before * 100, 1)
+
+    _add_breakdowns(conn, segments, labels)
 
     business = None
     if _has(conn, "business"):
@@ -444,6 +461,42 @@ def summarize(
         price_changes=changes,
         business=business,
     )
+
+
+EXTRA_PREFIX = "x__"
+
+
+def _add_breakdowns(conn: sqlite3.Connection, segments: list[SegmentStats], labels: dict[str, str]) -> None:
+    """Top values of the extra columns chosen in the mapping (``x__<name>``), per segment.
+
+    A column filled mostly for churned customers (like a churn reason) is
+    summarised over churned customers; any other over active ones.
+    """
+    extras = [c for c in (r[1] for r in conn.execute("PRAGMA table_info(customers)")) if c.startswith(EXTRA_PREFIX)]
+    if not extras:
+        return
+    import pandas as pd  # local: only needed for mapped databases
+
+    df = pd.read_sql_query(
+        "SELECT segment, churn_date, " + ", ".join(f'"{c}"' for c in extras) + " FROM customers", conn
+    )
+    df["segment"] = df["segment"].map(lambda x: labels.get(x, x))
+    churned = df["churn_date"].notna() & (df["churn_date"].astype(str).str.strip() != "")
+    by_name = {s.name: s for s in segments}
+    for col in extras:
+        filled = df[col].notna() & (df[col].astype(str).str.strip() != "")
+        if not filled.any():
+            continue
+        scope = "churned" if (churned & filled).sum() >= 0.8 * filled.sum() else "active"
+        part = df[(churned if scope == "churned" else ~churned) & filled]
+        for name, group in part.groupby("segment"):
+            stats = by_name.get(name)
+            if stats is None or group.empty:
+                continue
+            vc = group[col].astype(str).str.strip().value_counts(normalize=True).head(3)
+            stats.breakdowns[col[len(EXTRA_PREFIX):]] = Breakdown(
+                scope=scope, top=[(str(k)[:60], round(float(v) * 100, 1)) for k, v in vc.items()]
+            )
 
 
 def csv_template() -> bytes:

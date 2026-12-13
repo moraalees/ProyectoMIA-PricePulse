@@ -60,9 +60,9 @@ ARROWS = [
 
 COMPONENTS = [
     box(30, 95, 110, 60, EXT, "Founder", "browser · ES / EN"),
-    box(30, 200, 110, 90, DB, "Customer DB", "SQLite or CSV", "examples: synthetic", "data/*.db", accent="read in memory"),
+    box(30, 200, 110, 90, DB, "Customer DB", "any CSV / SQLite", "examples: synthetic", "PII never sent", accent="read in memory"),
     box(30, 450, 110, 70, SEC, "Founder decision", "apply the price?", "send the email?", accent="human only"),
-    box(200, 80, 180, 90, FE, "1 · Inputs + data", "data.py: per-segment metrics", "0 · interpreter agent:", "editable form draft", accent="LLM call #0 · Pydantic"),
+    box(200, 80, 180, 90, FE, "1 · Inputs + data", "data.py: per-segment metrics", "0a schema reader (profile only)", "0b interpreter: form draft", accent="LLM calls #0a/#0b · Pydantic"),
     box(420, 80, 180, 90, BE, "2 · Analyst agent", "grounded on DB metrics", "reactions, objections,", "ranges · estimates.py", accent="LLM call #1"),
     box(650, 182, 180, 52, EXT, "Demo mode", "no key, failure or > 75 s", dash="4,3"),
     box(420, 250, 180, 122, SEC, "3 · HUMAN CHECKPOINT", "discard / add objections", "retention sliders",

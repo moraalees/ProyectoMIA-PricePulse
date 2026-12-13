@@ -32,6 +32,8 @@ def _start(lang: str = "en") -> AppTest:
     at.session_state["lang"] = lang
     at.run()
     assert not at.exception
+    at.button(key="cover_fitflow").click().run()  # leave the welcome page with an example
+    assert not at.exception
     return at
 
 
