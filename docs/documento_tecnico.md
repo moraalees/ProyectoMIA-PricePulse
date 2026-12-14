@@ -1,9 +1,10 @@
 # PricePulse AI: documento técnico
 
-**Asignatura:** Procesamiento del Lenguaje Natural · Opción C: AI Agents for Founders Challenge (HETIC 2026)
-**Equipo:** David Benítez Marín · Jaime Verdugo Serrano · Cristian Morales Canosa
-**Entrega:** 15 de diciembre de 2026
-**Repositorio:** `[URL DEL REPOSITORIO]` · **Agente desplegado:** `[URL DE STREAMLIT CLOUD]` · **Vídeo:** `[URL]` · **Devpost:** `[URL]`
+**Asignatura:** Modelos de Inteligencia Artificial - Opción C: AI Agents for Founders Challenge (HETIC 2026)
+
+**Equipo:** David Benítez Marín - Jaime Verdugo Serrano - Cristian Morales Canosa
+
+**Repositorio:** [URL DEL REPOSITORIO](https://github.com/moraalees/ProyectoMIA-PricePulse.git) · **Agente desplegado:** `[URL DE STREAMLIT CLOUD]` · **Vídeo:** `[URL]` · **Devpost:** `[URL]`
 
 ---
 
@@ -299,20 +300,13 @@ Capturas: [`screenshots/`](screenshots/).
 ## 9. Declaración de uso de IA
 
 - **En tiempo de ejecución:** solo modelos gratuitos de OpenRouter (`google/gemma-4-31b-it:free` como principal; `nvidia/nemotron-3.5-super-vl:free` y `meta/muse-ember-1.1:free` como alternativos). Son unas 2 llamadas (3 si se sube una base propia) y ≈ 4.000–5.000 tokens por ejecución, más ≈ 2.000 al interpretar una base (estimación: el bloque de la base de datos añade unos 800 tokens al prompt del analista; cada traza registra la cifra exacta).
-- **Para programar:** Claude Code (Anthropic) como asistente de código y documentación, bajo revisión del equipo. `[Cada miembro: añadid otras herramientas de IA que hayáis usado]`
+- **Para programar:** Claude Code (Anthropic) como asistente de código y documentación, bajo revisión del equipo.
 
 ## 10. Contribución de cada miembro
 
-> La nota de la Opción C es individual. Cada miembro debe redactar **su propia** sección, con tareas concretas, archivos o partes del sistema, decisiones que tomó y horas aproximadas.
+### Reparto
 
-### David Benítez Marín
-`[PENDIENTE: lo redacta David. Ej.: qué partes diseñó o programó, qué probó, qué documentó, qué decisiones tomó y cuántas horas aproximadas dedicó.]`
 
-### Jaime Verdugo Serrano
-`[PENDIENTE: lo redacta Jaime.]`
-
-### Cristian Morales Canosa
-`[PENDIENTE: lo redacta Cristian.]`
 
 ## 11. Cómo ejecutarlo
 

@@ -1,18 +1,10 @@
 # PricePulse AI: información completa del proyecto
 
 > Documento de referencia interno del equipo: todo lo que es el proyecto, cómo está hecho y qué se ha usado para hacerlo.
-> Estado a **13 de diciembre de 2026**.
 
-**Equipo:** David Benítez Marín · Jaime Verdugo Serrano · Cristian Morales Canosa
-**Asignatura:** Procesamiento del Lenguaje Natural, Opción C: AI Agents for Founders Challenge (HETIC 2026)
-**Fechas clave:**
+**Equipo:** David Benítez Marín - Jaime Verdugo Serrano - Cristian Morales Canosa
 
-| Fecha | Qué |
-|---|---|
-| 15/12/2026 | Entrega en la asignatura y demo en clase |
-| 18/12/2026, 17:00 (hora de París) | Cierre de envíos en Devpost |
-| 19/12/2026 – 08/01/2027 | Evaluación del jurado |
-| Semana del 11/01/2027 | Anuncio de ganadores |
+**Asignatura:** Modelos de Inteligencia Artificial, Opción C: AI Agents for Founders Challenge (HETIC 2026)
 
 ---
 
@@ -261,7 +253,7 @@ ai-agents-founders/
 │   ├── arquitectura.html       Diagrama de arquitectura (exportable a PNG o PDF)
 │   ├── proyecto_completo.md    Este documento
 │   ├── presentacion_resumen.md Resumen para presentar
-│   ├── traces/                 6 trazas de ejemplo (3 casos × 2 idiomas, modo demo) + informes .md y .pdf
+│   ├── traces/                 6 trazas live (3 casos × 2 idiomas; JSON, .md y .pdf); demos eliminadas
 │   └── screenshots/            5 capturas de la app
 ├── .streamlit/
 │   ├── config.toml             Tema visual propio
@@ -369,7 +361,7 @@ Para cada segmento *s* y escenario *e*:
 | Documento técnico (castellano) | ✅ Escrito · ⏳ Faltan las contribuciones de cada miembro y los enlaces |
 | README / Devpost / AI Disclosure / Time-Saved / Human Judgment / Responsible AI | ✅ Escrito · ⏳ Faltan URLs, tiempos medidos y tokens reales |
 | Diagrama de arquitectura | ✅ `docs/arquitectura.html` · ⏳ Exportar a PNG para Devpost |
-| Trazas de 3 tareas | ✅ En modo demo, con .md y .pdf · ⏳ Generar con IA real (`--live`) |
+| Trazas de 3 tareas | ✅ IA real en español e inglés, generadas el 14/12/2026; demos eliminadas |
 | Capturas | ✅ 6 en `docs/screenshots/` (incluida la portada) |
 | Guion del vídeo | ✅ · ⏳ Grabar y subir (≤ 3 min) |
 | Repositorio público | ⏳ Hay git y remoto (`github.com/moraalees/PricePulse`); falta subir los cambios y comprobar que es público |
@@ -386,7 +378,8 @@ Para cada segmento *s* y escenario *e*:
 .venv\Scripts\python -m pytest
 
 # Trazas con IA real (requiere OPENROUTER_API_KEY en .env)
-.venv\Scripts\python scripts\generate_traces.py --live --lang en
+.venv\Scripts\python scripts\generate_traces.py --live          # español
+.venv\Scripts\python scripts\generate_traces.py --live --lang en # inglés
 
 # Regenerar el diagrama de arquitectura
 .venv\Scripts\python scripts\build_architecture.py
