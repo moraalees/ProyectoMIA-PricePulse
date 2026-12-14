@@ -34,7 +34,7 @@ load_dotenv()
 # Session state (initialised in one place)
 # --------------------------------------------------------------------------- #
 DEFAULTS = {
-    "lang": "es",
+    "lang": "en",
     "stage": 1,
     "example": None,       # no example at start: the welcome page shows first
     "data": None,
@@ -420,11 +420,6 @@ def on_lang_change() -> None:
         load_example()
 
 
-def toggle_lang() -> None:
-    st.session_state.lang = {"es": "en", "en": "fr", "fr": "es"}[st.session_state.lang]
-    on_lang_change()
-
-
 if "in_name" not in st.session_state:
     st.session_state.update(BLANK_FORM)
     st.session_state.autofill = dict(BLANK_FORM)
@@ -469,15 +464,19 @@ with st.sidebar:
 
 
 # --------------------------------------------------------------------------- #
-# Header: language toggle (top right) + hero with stepper + global styles
+# Header: language selector (top right) + hero with stepper + global styles
 # --------------------------------------------------------------------------- #
-with st.container(horizontal=True, horizontal_alignment="right"):
-    st.button(
-        L("lang_toggle"),
-        key="lang_toggle",
-        icon=":material/translate:",
+with st.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center", gap="small"):
+    st.markdown(":material/translate:")
+    st.selectbox(
+        L("language"),
+        options=["es", "en", "fr"],
+        format_func=lambda code: {"es": "Español", "en": "English", "fr": "Français"}[code],
+        key="lang",
+        on_change=on_lang_change,
+        label_visibility="collapsed",
         help=L("lang_toggle_help"),
-        on_click=toggle_lang,
+        width=160,
     )
 steps = L("steps").split("|")
 stage = st.session_state.stage
@@ -501,10 +500,10 @@ st.html(
 .pp-steps li b {{ margin-right: .4rem; }}
 .pp-steps li.done {{ color: #1E7F78; border-color: #1E7F78; }}
 .pp-steps li.now {{ background: #1B1A17; color: #F4F1E8; border-color: #1B1A17; }}
-.st-key-lang_toggle button {{ border: 1.5px solid #1B1A17; background: #F4F1E8; color: #1B1A17;
-  font-family: 'IBM Plex Mono', monospace; font-weight: 600; letter-spacing: .08em; }}
-.st-key-lang_toggle button:hover, .st-key-lang_toggle button:focus-visible {{ background: #1B1A17; color: #F4F1E8;
-  border-color: #1B1A17; }}
+.st-key-lang [data-baseweb="select"] > div {{ border: 1.5px solid #1B1A17; background: #F4F1E8; color: #1B1A17;
+  font-family: 'IBM Plex Mono', monospace; font-weight: 600; min-height: 2.2rem; }}
+.st-key-lang [data-baseweb="select"] span {{ color: #1B1A17; font-family: 'IBM Plex Mono', monospace; font-size: .85rem; }}
+.st-key-lang [data-baseweb="select"] svg {{ fill: #1B1A17; }}
 /* Waiting message: centred over a veil instead of a small inline spinner. */
 div[data-testid="stSpinner"] {{ position: fixed !important; inset: 0 !important; z-index: 1000100;
   display: flex !important; align-items: center; justify-content: center;
