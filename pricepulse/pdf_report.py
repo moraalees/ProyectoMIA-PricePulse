@@ -42,12 +42,14 @@ def _money(value: float | None, currency: str, lang: str) -> str:
     s = f"{value:,.0f}"
     if lang == "es":
         s = s.replace(",", ".")
+    elif lang == "fr":
+        s = s.replace(",", " ")
     return f"{s} {currency}"
 
 
 def _num(value: float, lang: str, digits: int = 1) -> str:
     s = f"{value:.{digits}f}"
-    return s.replace(".", ",") if lang == "es" else s
+    return s.replace(".", ",") if lang in ("es", "fr") else s
 
 
 class _Doc(FPDF):

@@ -27,7 +27,7 @@
 - **Comprende** texto libre: la propuesta de valor y la descripción de cada segmento.
 - **Genera** objeciones en la voz del cliente y un razonamiento que **cita los datos** del usuario.
 - **Estructura** todo en JSON validado (extracción de información).
-- **Redacta** comunicación adaptada a lo que el humano aprobó, sin manipulación y en español o inglés.
+- **Redacta** comunicación adaptada a lo que el humano aprobó, sin manipulación y en español, inglés o francés.
 - **No hace** cuentas ni toma decisiones: las métricas de la base de datos y las propuestas las calcula Python.
 
 ## 5. Por qué el humano decide (pensamiento crítico)
@@ -43,7 +43,7 @@
 ## 6. Demo en directo (≈ 3 min)
 | Paso | Qué enseñar | Qué decir |
 |---|---|---|
-| 1 | Botón **ES/EN** y ejemplo **FitFlow** (29 → 35 €). Panel de la **base de datos**: 420 activos, última subida | «Un SaaS para gimnasios quiere subir un 20 %. En la última subida se fue el 17 % de los sensibles al precio.» |
+| 1 | Selector de idioma **ES/EN/FR** y ejemplo **FitFlow** (29 → 35 €). Panel de la **base de datos**: 420 activos, última subida | «Un SaaS para gimnasios quiere subir un 20 %. En la última subida se fue el 17 % de los sensibles al precio.» |
 | 2 | **Analizar con el agente** (mensaje de espera centrado) | «La IA lee el negocio, cada segmento y sus métricas.» |
 | 3 | Tarjeta de *Sensibles al precio*: razonamiento, rango de la IA, estimación con datos, confianza | «Son hipótesis ancladas en nuestros datos, no hechos.» |
 | 4 | **Momento clave:** quitar una objeción y añadir otra, bajar la retención, revisar las **estimaciones propuestas**, enseñar el botón bloqueado, marcar la revisión y validar | «Aquí decide la persona; sin esto no se calcula nada.» |
@@ -66,7 +66,7 @@
 - **Pydantic** para validar las respuestas de la IA, con reintento y cambio de modelo.
 - **SQLite** dentro del proyecto para la base de datos (sin API externa ni claves); las subidas se leen en memoria y no se guardan.
 - **fpdf2** para el informe PDF.
-- **65 tests**, incluido uno que demuestra que no se llega a los números sin validación humana.
+- **67 tests**, incluido uno que demuestra que no se llega a los números sin validación humana.
 - **Despliegue gratuito** en Streamlit Community Cloud y modo demo automático sin clave.
 
 ## 9. Cifras clave

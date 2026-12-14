@@ -173,8 +173,37 @@ def test_language_toggle_switches_everything_and_keeps_progress():
     assert at.session_state["stage"] == 3
     at.button(key="lang_toggle").click().run()
     assert not at.exception
+    assert at.session_state["lang"] == "fr"
+    assert _button(at, "Valider")
+    assert at.session_state["stage"] == 3
+    assert at.session_state["analysis"] is not None
+    assert any("anglais" in i.value for i in at.info)
+
+    at.button(key="lang_toggle").click().run()
+    assert not at.exception
     assert at.session_state["lang"] == "es"
     assert at.session_state["stage"] == 3
     assert at.session_state["analysis"] is not None
     assert _button(at, "Validar")
     assert any("inglés" in i.value for i in at.info)
+
+
+def test_french_example_and_analysis_run_without_errors():
+    at = _start("fr")
+    assert at.session_state["lang"] == "fr"
+    assert at.session_state["in_name"] == "FitFlow"
+    assert "Logiciel" in at.session_state["in_value"]
+    _button(at, "Lancer").click().run()
+    assert not at.exception
+    assert at.session_state["stage"] == 3
+    assert at.session_state["analysis"] is not None
+    hv = at.session_state["hitl_version"]
+    at.checkbox(key=f"reviewed_{hv}").check().run()
+    at.checkbox(key=f"confirm_{hv}").check().run()
+    _button(at, "Valider").click().run()
+    assert not at.exception
+    assert at.session_state["stage"] == 4
+    _button(at, "Rédiger").click().run()
+    assert not at.exception
+    assert at.session_state["strategy"] is not None
+    assert "tarif" in at.session_state["strategy"].email_subject

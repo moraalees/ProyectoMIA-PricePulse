@@ -150,7 +150,7 @@ def test_analyst_prompt_includes_database_facts():
     assert "customer_database" not in analyst_messages(d, "en")[1]["content"]
 
 
-@pytest.mark.parametrize("lang", ["es", "en"])
+@pytest.mark.parametrize("lang", ["es", "en", "fr"])
 def test_pdf_report_builds(lang):
     d = demo.example_input("datanest", lang)
     s = demo.example_summary("datanest", lang)

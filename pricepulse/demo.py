@@ -60,6 +60,24 @@ EXAMPLES: dict[str, dict[str, dict]] = {
                 {"name": "Power users", "share_pct": 15, "description": "Multi-site chains using integrations and the app every day."},
             ],
         },
+        "fr": {
+            "label": "FitFlow · hausse de prix (logiciel pour salles de sport)",
+            "service_name": "FitFlow",
+            "value_proposition": "Logiciel de réservation et de paiement pour salles de sport indépendantes et studios de yoga. "
+            "Réduit les absences de 30 % grâce aux rappels automatiques et encaisse les abonnements sans tâches manuelles.",
+            "change_type": "increase",
+            "currency": "EUR",
+            "current_price": 29.0,
+            "new_price": 35.0,
+            "active_customers": 420,
+            "gross_margin_pct": 78.0,
+            "change_notes": "Les prix n’ont pas changé depuis 2 ans et nous avons ajouté une application mobile pour les adhérents.",
+            "segments": [
+                {"name": "Sensibles au prix", "share_pct": 40, "description": "Petits studios d’une ou deux salles, aux revenus modestes, qui comparent avec des outils gratuits."},
+                {"name": "Axés sur le retour sur investissement", "share_pct": 45, "description": "Salles de taille moyenne qui suivent les absences et les paiements ; elles apprécient le temps gagné."},
+                {"name": "Utilisateurs intensifs", "share_pct": 15, "description": "Réseaux de plusieurs salles qui utilisent les intégrations et l’application chaque jour."},
+            ],
+        },
     },
     "linguabox": {
         "es": {
@@ -98,6 +116,24 @@ EXAMPLES: dict[str, dict[str, dict]] = {
                 {"name": "Loyal members", "share_pct": 15, "description": "Over a year with us; attached to their teacher and group."},
             ],
         },
+        "fr": {
+            "label": "LinguaBox · baisse de prix (cours de langues)",
+            "service_name": "LinguaBox",
+            "value_proposition": "Abonnement mensuel à des cours de conversation en anglais par groupes de 4, "
+            "avec des professeurs natifs et des horaires flexibles.",
+            "change_type": "decrease",
+            "currency": "EUR",
+            "current_price": 49.0,
+            "new_price": 39.0,
+            "active_customers": 260,
+            "gross_margin_pct": 55.0,
+            "change_notes": "Un concurrent a lancé une offre à 35 €. Nous voulons limiter les résiliations et attirer des étudiants.",
+            "segments": [
+                {"name": "Étudiants", "share_pct": 50, "description": "Étudiants à petit budget ; ils résilient pendant les périodes d’examens."},
+                {"name": "Professionnels", "share_pct": 35, "description": "Ont besoin de l’anglais au travail ; leur employeur paie parfois."},
+                {"name": "Clients fidèles", "share_pct": 15, "description": "Avec nous depuis plus d’un an ; ils apprécient leur professeur et leur groupe."},
+            ],
+        },
     },
     "datanest": {
         "es": {
@@ -134,6 +170,24 @@ EXAMPLES: dict[str, dict[str, dict]] = {
                 {"name": "Small shops", "share_pct": 35, "description": "Under 50 orders a day; they only use the sales panel."},
                 {"name": "Marketing teams", "share_pct": 50, "description": "Use the ads reports every week and present them to management."},
                 {"name": "Agencies", "share_pct": 15, "description": "Manage several client shops and resell the reports."},
+            ],
+        },
+        "fr": {
+            "label": "DataNest · restructuration d’offre (analytique B2B)",
+            "service_name": "DataNest",
+            "value_proposition": "Tableau de bord analytique pour boutiques en ligne, réunissant ventes, publicité et stocks. "
+            "La nouvelle offre unique comprend des rapports hebdomadaires générés automatiquement.",
+            "change_type": "restructure",
+            "currency": "EUR",
+            "current_price": 99.0,
+            "new_price": 119.0,
+            "active_customers": 120,
+            "gross_margin_pct": 82.0,
+            "change_notes": "Nous supprimons l’offre de base à 99 € et passons à une offre unique à 119 € avec des rapports automatiques.",
+            "segments": [
+                {"name": "Petites boutiques", "share_pct": 35, "description": "Moins de 50 commandes par jour ; elles utilisent uniquement le tableau des ventes."},
+                {"name": "Équipes marketing", "share_pct": 50, "description": "Utilisent les rapports publicitaires chaque semaine et les présentent à la direction."},
+                {"name": "Agences", "share_pct": 15, "description": "Gèrent plusieurs boutiques clientes et revendent les rapports."},
             ],
         },
     },
@@ -229,6 +283,30 @@ _TXT = {
         ],
         "risk": "Rule-based simulation (demo mode, no AI): use it only to try the flow.",
     },
+    "fr": {
+        "reaction": {
+            ("increase", "high"): "Réaction probablement négative : ils chercheront des offres moins chères ou demanderont une remise.",
+            ("increase", "medium"): "L’acceptation dépendra de la valeur clairement apportée par le prix supplémentaire.",
+            ("increase", "low"): "La hausse sera probablement acceptée : le service fait partie de leur quotidien.",
+            ("decrease", "high"): "Réaction positive : le nouveau prix réduit leur principale raison de résilier.",
+            ("decrease", "medium"): "Réaction neutre ou positive ; certains pourraient craindre une baisse de qualité.",
+            ("decrease", "low"): "Peu de changement : ils étaient déjà prêts à payer davantage.",
+        },
+        "objections": {
+            "high": ["« C’est trop cher par rapport à mes revenus. »", "« Il existe des solutions gratuites qui me conviennent. »"],
+            "medium": ["« Qu’est-ce que j’obtiens en plus pour ce prix ? »", "« Je dois justifier cette dépense. »"],
+            "low": ["« Prévenez-moi à l’avance pour que je puisse adapter mon budget. »"],
+            "decrease": ["« Un prix plus bas signifie-t-il un service de moins bonne qualité ? »", "« Pourquoi ai-je payé plus cher jusqu’ici ? »"],
+        },
+        "reasoning": "Le prix change de {pct} %. La description du segment (« {desc} ») suggère une sensibilité au prix {sens}.",
+        "sens": {"high": "forte", "medium": "modérée", "low": "faible"},
+        "assumptions": [
+            "Les prix actuels des concurrents ne sont pas connus.",
+            "On ignore si des contrats annuels retardent les résiliations.",
+            "La sensibilité de chaque segment a été déduite uniquement de sa description.",
+        ],
+        "risk": "Simulation fondée sur des règles (mode démo, sans IA) : utilisez-la uniquement pour tester le parcours.",
+    },
 }
 
 _K = {"high": 1.5, "medium": 0.8, "low": 0.35}
@@ -239,7 +317,7 @@ def _fmt(lang: str, signed: bool = False):
 
     def f(v: float, d: int = 1) -> str:
         txt = f"{v:+.{d}f}" if signed else f"{v:.{d}f}"
-        return txt.replace(".", ",") if lang == "es" else txt
+        return txt.replace(".", ",") if lang in ("es", "fr") else txt
 
     return f
 
@@ -276,6 +354,22 @@ _DATA_TXT = {
             "Competitors will not change their prices during the rollout.",
         ],
         "risk": "Rule-based simulation using your database (demo mode, no AI).",
+    },
+    "fr": {
+        "reasoning": "Avec un changement de {pct} %, vos données indiquent pour ce segment {churn} % de résiliations mensuelles, "
+        "{tenure} mois d’ancienneté moyenne et {annual} % de contrats annuels.",
+        "reaction_hist": " Après le changement du {date} ({hpct} %), {left} % sont partis en 60 jours (contre {base} % habituellement).",
+        "ev_churn": "Résiliations mensuelles : {v} %",
+        "ev_tenure": "Ancienneté moyenne : {v} mois",
+        "ev_nps": "NPS moyen : {v}/10",
+        "ev_annual": "Contrats annuels : {v} %",
+        "ev_hist": "Changement du {date} ({hpct} %) : {left} % sont partis en 60 jours",
+        "assumptions": [
+            "La réaction à la hausse précédente se répétera de façon similaire au nouveau prix.",
+            "Les contrats annuels retardent les résiliations jusqu’au renouvellement : l’effet réel peut prendre plusieurs mois.",
+            "Les concurrents ne modifieront pas leurs prix pendant le lancement.",
+        ],
+        "risk": "Simulation fondée sur des règles et votre base de données (mode démo, sans IA).",
     },
 }
 
@@ -364,12 +458,15 @@ def demo_analysis(data: BusinessInput, lang: str, summary: DataSummary | None = 
 # --------------------------------------------------------------------------- #
 def demo_strategy(data: BusinessInput, decision: HumanDecision, lang: str) -> StrategyResult:
     es = lang == "es"
+    fr = lang == "fr"
     up = data.new_price > data.current_price
     messaging = []
     for seg in decision.segments:
         key = (
             f"{data.service_name} sigue resolviendo lo mismo: {data.value_proposition[:110]}…"
             if es
+            else             f"{data.service_name} continue de résoudre le même problème : {data.value_proposition[:110]}…"
+            if fr
             else f"{data.service_name} keeps solving the same problem: {data.value_proposition[:110]}…"
         )
         responses = [
@@ -378,6 +475,8 @@ def demo_strategy(data: BusinessInput, decision: HumanDecision, lang: str) -> St
                 response=(
                     "Te explicamos qué incluye el nuevo precio y te avisamos con 30 días de antelación."
                     if es
+                    else "Nous vous expliquons ce que comprend le nouveau prix et vous prévenons 30 jours à l’avance."
+                    if fr
                     else "We explain what the new price includes and give you 30 days' notice."
                 ),
             )
@@ -387,6 +486,7 @@ def demo_strategy(data: BusinessInput, decision: HumanDecision, lang: str) -> St
 
     verb_es = "sube" if up else "baja"
     verb_en = "goes up" if up else "goes down"
+    verb_fr = "augmente" if up else "baisse"
     if es:
         subject = f"Cambio en el precio de {data.service_name}"
         body = (
@@ -401,6 +501,21 @@ def demo_strategy(data: BusinessInput, decision: HumanDecision, lang: str) -> St
             "Avisa con al menos 30 días de antelación.",
             "Habla primero con los clientes del segmento más sensible.",
             "Mide las bajas semanalmente durante los dos meses siguientes.",
+        ]
+    elif fr:
+        subject = f"Évolution du tarif de {data.service_name}"
+        body = (
+            "Bonjour [NOM],\n\n"
+            f"À partir du [DATE D’ENTRÉE EN VIGUEUR], le tarif de {data.service_name} {verb_fr} "
+            f"de {data.current_price:g} à {data.new_price:g} {data.currency} par mois.\n\n"
+            f"Pourquoi : {data.value_proposition}\n\n"
+            "Si vous avez des questions ou souhaitez revoir votre offre, répondez à cet e-mail et nous en discuterons.\n\n"
+            "Merci de votre confiance,\n[VOTRE NOM]"
+        )
+        tips = [
+            "Prévenez les clients au moins 30 jours à l’avance.",
+            "Contactez d’abord les clients du segment le plus sensible au prix.",
+            "Suivez les résiliations chaque semaine pendant les deux mois suivants.",
         ]
     else:
         subject = f"A change to {data.service_name} pricing"
@@ -476,6 +591,32 @@ _INTERP_TXT = {
         "w_no_changes": "There are no past price changes, so price sensitivity cannot be measured.",
         "w_no_nps": "There is no NPS data.",
     },
+    "fr": {
+        "size": "{n} clients actifs ({share} %), ancienneté moyenne de {tenure} mois.",
+        "dim": " {dim}{scope} : {vals}.",
+        "scope_churned": " parmi les clients résiliés",
+        "usage_hi": " Utilisation élevée ({v} par mois).",
+        "usage_lo": " Utilisation faible ({v} par mois).",
+        "nps_hi": " Très satisfaits (NPS {v}).",
+        "nps_lo": " Peu satisfaits (NPS {v}).",
+        "annual": " {v} % avec un forfait annuel.",
+        "churn_hi": " Ils résilient plus que la moyenne ({v} % par mois).",
+        "churn_lo": " Très fidèles ({v} % de résiliations mensuelles).",
+        "react_hi": " Très sensibles au prix : après le changement du {date}, {left} % sont partis (contre {base} % habituellement).",
+        "react_mid": " Assez sensibles au prix : après le changement du {date}, {left} % sont partis (contre {base} % habituellement).",
+        "react_lo": " Peu de réaction au changement du {date} ({left} % contre {base} % habituellement).",
+        "notes": "D’après vos données : {n} clients actifs, {churn} % de résiliations mensuelles et {signups} inscriptions par mois.",
+        "notes_change": " Dernier changement de prix : {date}, {old} → {new} ({pct} %).",
+        "reason_yes": "Un prix de {price} ({pct} %) maintiendrait une rétention attendue de {ret} %, au-dessus du seuil "
+        "de rentabilité ({be} %), et ferait évoluer le chiffre d’affaires des clients actuels de {rev} %.",
+        "reason_no_hist": "Sans changement de prix antérieur, vos données ne montrent pas comment vos clients réagissent : choisissez vous-même le nouveau prix.",
+        "reason_no_option": "Aucune option calculée n’améliore clairement le chiffre d’affaires au-delà du seuil de rentabilité : choisissez vous-même le nouveau prix.",
+        "w_no_name": "La base ne contient ni nom de service ni proposition de valeur : saisissez-les ou ajoutez la table « business ».",
+        "w_small": "Segments de moins de 20 clients actifs, peu fiables : {names}.",
+        "w_short": "L’historique ne couvre que {m} mois ; les résiliations mensuelles peuvent ne pas être représentatives.",
+        "w_no_changes": "Aucun changement de prix antérieur : la sensibilité au prix ne peut pas être mesurée.",
+        "w_no_nps": "Aucune donnée NPS.",
+    },
 }
 
 
@@ -498,7 +639,7 @@ def data_warnings(summary: DataSummary, lang: str) -> list[str]:
 def describe_segment(stats, summary: DataSummary, lang: str) -> str:
     t = _INTERP_TXT[lang]
     f = _fmt(lang)
-    n = f"{stats.active:,}".replace(",", "." if lang == "es" else ",")
+    n = f"{stats.active:,}".replace(",", "." if lang == "es" else " " if lang == "fr" else ",")
     text = t["size"].format(n=n, share=f(stats.share_pct, 0), tenure=f(stats.avg_tenure_months, 0))
     usages = [s.avg_usage for s in summary.segments if s.avg_usage is not None]
     if stats.avg_usage is not None and len(usages) > 1:
@@ -525,7 +666,7 @@ def describe_segment(stats, summary: DataSummary, lang: str) -> str:
         key = "react_hi" if per_point > 0.45 else "react_mid" if per_point > 0.1 else "react_lo"
         text += t[key].format(date=r.change_date, left=f(r.churn_pct), base=f(r.baseline_churn_pct))
     for dim, b in list(stats.breakdowns.items())[:2]:
-        vals = ", ".join(f"{v} ({f(p, 0)} %)" if lang == "es" else f"{v} ({f(p, 0)}%)" for v, p in b.top[:2])
+        vals = ", ".join(f"{v} ({f(p, 0)} %)" if lang in ("es", "fr") else f"{v} ({f(p, 0)}%)" for v, p in b.top[:2])
         text += t["dim"].format(dim=dim, scope=t["scope_churned"] if b.scope == "churned" else "", vals=vals)
     return text[:400]
 
@@ -539,7 +680,10 @@ def demo_interpretation(summary: DataSummary, lang: str, margin_pct: float | Non
     f = _fmt(lang)
     fs = _fmt(lang, signed=True)
     biz = summary.business
-    notes = t["notes"].format(n=f"{summary.active_customers:,}".replace(",", "." if lang == "es" else ","), churn=f(summary.monthly_churn_pct), signups=f(summary.signups_per_month))
+    notes = t["notes"].format(
+        n=f"{summary.active_customers:,}".replace(",", "." if lang == "es" else " " if lang == "fr" else ","),
+        churn=f(summary.monthly_churn_pct), signups=f(summary.signups_per_month),
+    )
     if summary.price_changes:
         c = summary.price_changes[-1]
         notes += t["notes_change"].format(date=c.change_date, old=_price(f, c.old_price), new=_price(f, c.new_price), pct=fs(c.price_change_pct))

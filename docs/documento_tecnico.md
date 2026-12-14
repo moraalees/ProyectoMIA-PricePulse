@@ -88,7 +88,7 @@ Con eso genera texto persuasivo pero honesto:
 - un **borrador** de correo de anuncio con marcadores `[FECHA DE EFECTO]`;
 - consejos de lanzamiento.
 
-El PLN aquí es **generación de texto con control de tono, contenido y restricciones**: no inventar cifras, no usar urgencia falsa y adaptar el idioma (español o inglés).
+El PLN aquí es **generación de texto con control de tono, contenido y restricciones**: no inventar cifras, no usar urgencia falsa y adaptar el idioma (español, inglés o francés).
 
 ### 3.3 Lo que el PLN NO hace
 
@@ -173,12 +173,12 @@ Fundador ──► [1 Entrada · Pydantic] ──► [2 Agente analista] ⇄ Ope
 | `pricepulse/data.py` | Base de datos de clientes: abre SQLite (en memoria, sin tocar el disco) o CSV, valida el esquema y calcula con SQL y Python las métricas por segmento y la reacción a cambios de precio anteriores (ventana de 60 días). |
 | `pricepulse/estimates.py` | Propuestas deterministas: retención por segmento a partir de la sensibilidad histórica, clientes nuevos a partir de la elasticidad de las altas, objetivo recomendado con su motivo y **opciones de precio** (−10, +5, +10, +15 y +20 %, redondeadas) con retención esperada, equilibrio y cambio de ingresos frente a no tocar el precio. |
 | `pricepulse/autofill.py` | Regla para mezclar un borrador con el formulario: un campo se rellena solo si está vacío o conserva el último valor automático; lo escrito por el fundador nunca se sobrescribe. |
-| `pricepulse/demo.py` | Tres negocios ficticios (bilingües) con su base de datos sintética y un sustituto basado en reglas para los dos agentes. |
+| `pricepulse/demo.py` | Tres negocios ficticios (en español, inglés y francés) con su base de datos sintética y un sustituto basado en reglas para los dos agentes. |
 | `pricepulse/trace.py` | Traza JSON interna de cada ejecución (nunca guarda la clave). No se muestra en la interfaz. |
 | `pricepulse/pdf_report.py` | Informe PDF descargable (fpdf2), en el idioma activo. |
 | `pricepulse/report.py` | Informe Markdown que acompaña a las trazas de `docs/traces/`. |
 | `scripts/build_example_dbs.py` | Genera las 3 bases sintéticas (36 meses simulados, semilla fija). |
-| `pricepulse/i18n.py` | Interfaz en español e inglés; los agentes responden en el idioma elegido. |
+| `pricepulse/i18n.py` | Interfaz en español, inglés y francés; los agentes responden en el idioma elegido. |
 
 ### 5.2 Base de datos de clientes
 
@@ -233,7 +233,7 @@ Con un único precio para todos (los ejemplos), es exactamente clientes × preci
 
 ### 5.5 Pruebas
 
-65 tests (`pytest`):
+67 tests (`pytest`):
 - **Motor financiero:** valores calculados a mano.
 - **Base de datos:** métricas comprobadas sobre una base construida a mano, importación de CSV con punto y coma y fechas europeas, archivos inválidos y coherencia de las 3 bases de ejemplo con sus ejemplos.
 - **Estimaciones:** sensibilidad, retención para subida y bajada, pérdida de confianza al extrapolar, objetivo y clientes nuevos propuestos.
@@ -268,7 +268,7 @@ Junto a cada traza hay un informe `.md` y el `.pdf` que descargaría el fundador
 ## 7. Interfaz
 
 La app (Streamlit) tiene:
-- un indicador de progreso de las 4 fases y un botón ES/EN arriba a la derecha;
+- un indicador de progreso de las 4 fases y un selector ES/EN/FR arriba a la derecha;
 - una **portada de bienvenida** (titular, 3 pasos, nota de privacidad y botones de ejemplo) en el área principal hasta que se elige un ejemplo o se sube una base; la barra lateral está siempre visible;
 - barra lateral con los ejemplos (cada uno con su base sintética), la subida de la base de datos propia (cualquier CSV o SQLite), una plantilla CSV opcional y «Empezar de nuevo». La clave y los modelos ya no se muestran: se configuran en el servidor;
 - un resumen de la base de datos cargada (métricas globales y una tarjeta por segmento);

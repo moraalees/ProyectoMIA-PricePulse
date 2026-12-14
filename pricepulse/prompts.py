@@ -110,8 +110,8 @@ def interpreter_messages(
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
-LANG_NAME = {"es": "Spanish (Spain)", "en": "English"}
-DATE_PLACEHOLDER = {"es": "[FECHA DE EFECTO]", "en": "[EFFECTIVE DATE]"}
+LANG_NAME = {"es": "Spanish (Spain)", "en": "English", "fr": "French"}
+DATE_PLACEHOLDER = {"es": "[FECHA DE EFECTO]", "en": "[EFFECTIVE DATE]", "fr": "[DATE D’ENTRÉE EN VIGUEUR]"}
 
 ANALYST_SYSTEM = """You are a pricing analyst who helps early-stage founders of subscription businesses \
 think critically before changing prices. You simulate how each customer segment is likely to react.

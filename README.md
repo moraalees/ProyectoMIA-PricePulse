@@ -65,7 +65,7 @@ With [uv](https://docs.astral.sh/uv/): `uv venv --python 3.13 && uv pip install 
 pip install -r requirements-dev.txt
 pytest
 ```
-The 65 tests cover per-segment fees in the finance engine (computed by hand: when fees vary by plan, today's revenue matches the database and the same % change applies to every fee), the schema reader (no personal values in the profile, prompts or trace; synonym mapping on a fictional export with real-world Spanish columns; churn from a status column; price-band segments; an AI mapping with a missing column is rejected; the welcome page; editing the mapping in the app), the finance engine (values computed by hand), the customer-database metrics (on a hand-built database), CSV import, the data interpreter (the founder's text is never overwritten, `business` facts win, prices come only from Python options, upload flow and fallback), the proposed estimates, the PDF report, the JSON parser, the OpenRouter client (retries, fallback, rate limits, time budget, paid-model refusal, bad key) with a mocked network, and the full UI flow with Streamlit's `AppTest`, including **proof that phase 4 cannot be reached without the human checkpoint** and the automatic fallback to demo mode.
+The 67 tests cover per-segment fees in the finance engine (computed by hand: when fees vary by plan, today's revenue matches the database and the same % change applies to every fee), the schema reader (no personal values in the profile, prompts or trace; synonym mapping on a fictional export with real-world Spanish columns; churn from a status column; price-band segments; an AI mapping with a missing column is rejected; the welcome page; editing the mapping in the app), the finance engine (values computed by hand), the customer-database metrics (on a hand-built database), CSV import, the data interpreter (the founder's text is never overwritten, `business` facts win, prices come only from Python options, upload flow and fallback), the proposed estimates, the PDF report, the JSON parser, the OpenRouter client (retries, fallback, rate limits, time budget, paid-model refusal, bad key) with a mocked network, and the full UI flow with Streamlit's `AppTest`, including **proof that phase 4 cannot be reached without the human checkpoint** and the automatic fallback to demo mode.
 
 ### Regenerate example databases and traces
 ```bash
@@ -109,7 +109,7 @@ pricepulse/
   trace.py                Run traces (JSON, internal)
   pdf_report.py           PDF report the founder downloads
   report.py               Markdown report (used for docs/traces)
-  i18n.py                 Spanish / English UI
+  i18n.py                 Spanish / English / French UI
 tests/                    pytest + AppTest
 data/                     Synthetic example databases (SQLite)
 scripts/                  Example database builder, trace generator, architecture diagram builder

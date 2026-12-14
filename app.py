@@ -91,10 +91,12 @@ st.set_page_config(
 
 
 def loc(text: str) -> str:
-    """Spanish number style: 12,600.5 -> 12.600,5 (display only)."""
-    if st.session_state.lang != "es":
+    """Localise displayed numbers for Spanish and French."""
+    lang = st.session_state.lang
+    if lang not in ("es", "fr"):
         return text
-    return text.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
+    thousands = "." if lang == "es" else " "
+    return text.replace(",", "\x00").replace(".", ",").replace("\x00", thousands)
 
 
 def fmt_money(value: float | None, currency: str) -> str:
@@ -419,7 +421,7 @@ def on_lang_change() -> None:
 
 
 def toggle_lang() -> None:
-    st.session_state.lang = "en" if st.session_state.lang == "es" else "es"
+    st.session_state.lang = {"es": "en", "en": "fr", "fr": "es"}[st.session_state.lang]
     on_lang_change()
 
 

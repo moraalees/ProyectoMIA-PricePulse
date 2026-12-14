@@ -41,7 +41,7 @@ La app **nunca envía nada ni cambia precios**: decide el fundador.
 | 3d · Utilidad del PLN y decisiones humanas | 10 | Documento técnico, sección 4 |
 | 3g · Diseño | 2 | Arquitectura, `docs/arquitectura.html` |
 | 3g · Tareas (3 o más peticiones con trazas) | 2 | Subida, bajada y reestructuración; trazas en `docs/traces/` |
-| 3g · Aplicación (interfaz que funciona) | 6 | App Streamlit con base de datos de clientes + 36 tests |
+| 3g · Aplicación (interfaz que funciona) | 6 | App Streamlit con base de datos de clientes + 67 tests |
 
 ### Criterios del jurado de Devpost
 
@@ -50,8 +50,8 @@ La app **nunca envía nada ni cambia precios**: decide el fundador.
 | Business value & time saved | 25 % | De ~45–60 min a ~5–8 min por cambio de precio (estimación), con análisis anclado en los datos reales de clientes |
 | Human judgment by design | 20 % | Punto de control obligatorio, *break-even* visible y fricción si no se cambia nada |
 | Agent design & reliability | 20 % | Métricas calculadas en Python, validación JSON, modelo alternativo, tope de 75 s, paso automático a demo, tests |
-| Frugality & accessibility | 15 % | Modelos `:free`, despliegue gratis, modo demo sin clave, bilingüe |
-| User experience | 10 % | Ejemplos con 1 clic, 4 fases visibles, botón ES/EN |
+| Frugality & accessibility | 15 % | Modelos `:free`, despliegue gratis, modo demo sin clave, interfaz en tres idiomas |
+| User experience | 10 % | Ejemplos con 1 clic, 4 fases visibles, selector ES/EN/FR |
 | Documentation & responsible AI | 10 % | README completo, trazas, límites y sesgos documentados |
 
 Hay además un premio **Critical Thinking by Design** (150 €), para el que encaja especialmente el diseño del punto de control.
@@ -179,7 +179,7 @@ Tiene prohibido usar urgencia falsa o tácticas manipuladoras.
 
 | Herramienta | Para qué |
 |---|---|
-| pytest 9.2.0 | 65 tests |
+| pytest 9.2.0 | 67 tests |
 | `streamlit.testing.v1.AppTest` | Tests del flujo de la interfaz sin navegador |
 | `httpx.MockTransport` | Simular OpenRouter en los tests (sin clave ni coste) |
 | uv | Crear el entorno virtual (`uv venv --python 3.13`) |
@@ -228,11 +228,11 @@ ai-agents-founders/
 │   ├── data.py                 Base de datos de clientes: SQLite/CSV, validación y métricas por segmento
 │   ├── estimates.py            Propuestas con datos: retención, clientes nuevos, objetivo y opciones de precio (sin IA)
 │   ├── autofill.py             Mezcla un borrador con el formulario sin pisar lo escrito
-│   ├── demo.py                 3 ejemplos ficticios bilingües + modo demo basado en reglas
+│   ├── demo.py                 3 ejemplos ficticios en español, inglés y francés + modo demo basado en reglas
 │   ├── trace.py                Trazas JSON internas de cada ejecución
 │   ├── pdf_report.py           Informe PDF descargable
 │   ├── report.py               Informe Markdown (acompaña a las trazas)
-│   └── i18n.py                 Textos de la interfaz en español e inglés
+│   └── i18n.py                 Textos de la interfaz en español, inglés y francés
 ├── tests/
 │   ├── test_finance.py         Motor financiero con valores calculados a mano
 │   ├── test_data.py            Base de datos, estimaciones y PDF
@@ -303,7 +303,7 @@ Para cada segmento *s* y escenario *e*:
 | Aceptación ciega de la IA | Casilla obligatoria y confirmación extra si no se cambia nada |
 | Sin clave | Modo demo automático, completo y claramente etiquetado |
 
-## 9. Pruebas (65 tests, todos pasan)
+## 9. Pruebas (67 tests, todos pasan)
 
 - **Finanzas:** escenarios calculados a mano (también con cuotas distintas por segmento), captación de clientes, equilibrios, precio por debajo del coste, sin margen, lectura de resultados, validaciones de entrada.
 - **Base de datos y estimaciones:** métricas sobre una base construida a mano, CSV con punto y coma y fechas europeas, archivos inválidos, coherencia de las 3 bases de ejemplo, retención estimada, objetivo y clientes nuevos propuestos, bloque de datos en el prompt, PDF en los dos idiomas.
@@ -328,7 +328,7 @@ Para cada segmento *s* y escenario *e*:
 
 - **Tema propio** de estilo «etiqueta de precio risográfica»: fondo papel `#F4F1E8`, tinta `#1B1A17`, rojo `#C93A22` y verde azulado `#1E7F78` para mejoras.
 - **Tipografías:** Bricolage Grotesque (títulos), Instrument Sans (texto) e IBM Plex Mono (cifras y etiquetas).
-- **Cabecera** con indicador de las 4 fases y **botón ES/EN arriba a la derecha**, que cambia toda la app sin perder el progreso.
+- **Cabecera** con indicador de las 4 fases y **selector ES/EN/FR arriba a la derecha**, que cambia toda la app sin perder el progreso.
 - **Portada:** visible hasta elegir un ejemplo o subir una base; vuelve al quitar la base.
 - **«Cómo hemos leído tus datos»:** un selector por papel, explicaciones, avisos, columnas personales ocultas, filtro y «Aplicar y recalcular».
 - **Barra lateral:** ejemplos, subida de la base de datos (.db, .sqlite o .csv, con cualquier columna), plantilla CSV opcional, «Quitar base de datos» y «Empezar de nuevo». La clave, los modelos y el modo los decide el servidor.

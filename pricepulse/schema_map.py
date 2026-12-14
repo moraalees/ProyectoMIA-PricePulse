@@ -214,28 +214,35 @@ def validate_mapping(tables: dict[str, pd.DataFrame], m: ColumnMapping) -> list[
 def mapping_warnings(tables: dict[str, pd.DataFrame], m: ColumnMapping, lang: str) -> list[str]:
     """Plain-language notes on how the data will be read (computed, not from the model)."""
     es = lang == "es"
+    fr = lang == "fr"
     out = []
     df = tables[m.table]
     if m.churn_date is None and m.status is None:
         out.append("No hay fecha de baja ni estado: todos los clientes se tratarán como activos."
-                   if es else "No churn date or status: every customer is treated as active.")
+                   if es else "Aucune date de résiliation ni statut : tous les clients seront considérés comme actifs."
+                   if fr else "No churn date or status: every customer is treated as active.")
     elif m.churn_date is None:
         out.append(f"No hay fecha de baja: se usa «{m.status}» ({', '.join(m.churn_values)})."
-                   if es else f"No churn date: '{m.status}' is used ({', '.join(m.churn_values)}).")
+                   if es else f"Pas de date de résiliation : « {m.status} » est utilisé ({', '.join(m.churn_values)})."
+                   if fr else f"No churn date: '{m.status}' is used ({', '.join(m.churn_values)}).")
     if m.segment is None:
         out.append("No hay columna de segmento: se crean 3 segmentos por tramos de precio."
-                   if es else "No segment column: 3 segments are created by price band.")
+                   if es else "Aucune colonne de segment : 3 segments sont créés par tranche de prix."
+                   if fr else "No segment column: 3 segments are created by price band.")
     if m.plan and m.plan != m.segment:
         price = to_number(df[m.price])
         med = price.groupby(df[m.plan]).median().dropna()
         if len(med) > 1 and med.max() > med.min() * 2:
             out.append(f"La cuota varía mucho según «{m.plan}» ({med.min():.0f}–{med.max():.0f}): "
                        "puedes analizar solo algunos planes con el filtro."
-                       if es else f"The fee varies a lot by '{m.plan}' ({med.min():.0f}–{med.max():.0f}): "
+                       if es else f"Le tarif varie beaucoup selon « {m.plan} » ({med.min():.0f}–{med.max():.0f}) : "
+                       "vous pouvez filtrer certains forfaits pour les analyser."
+                       if fr else f"The fee varies a lot by '{m.plan}' ({med.min():.0f}–{med.max():.0f}): "
                        "you can analyse some plans only with the filter.")
     if m.price_changes is None:
         out.append("No hay historial de cambios de precio: la sensibilidad al precio no se puede medir."
-                   if es else "No price-change history: price sensitivity cannot be measured.")
+                   if es else "Aucun historique de changement de prix : la sensibilité au prix ne peut pas être mesurée."
+                   if fr else "No price-change history: price sensitivity cannot be measured.")
     return out
 
 
@@ -275,6 +282,7 @@ def normalize(
     else:
         q = out["monthly_price"].quantile([1 / 3, 2 / 3]).tolist()
         names = (["Precio bajo", "Precio medio", "Precio alto"] if lang == "es"
+                 else ["Prix bas", "Prix moyen", "Prix élevé"] if lang == "fr"
                  else ["Low price", "Mid price", "High price"])
         seg = pd.Series(names[1], index=out.index)
         seg[out["monthly_price"] <= q[0]] = f"{names[0]} (≤ {q[0]:.0f})"
@@ -284,7 +292,7 @@ def normalize(
     counts = seg[active].value_counts()
     if len(counts) > MAX_SEGMENTS:
         keep = set(counts.index[: MAX_SEGMENTS - 1])
-        seg = seg.where(seg.isin(keep), "Otros" if lang == "es" else "Others")
+        seg = seg.where(seg.isin(keep), "Otros" if lang == "es" else "Autres" if lang == "fr" else "Others")
     out["segment"] = seg
 
     if m.plan:

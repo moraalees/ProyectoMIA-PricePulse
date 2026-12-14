@@ -30,7 +30,7 @@ That takes about an hour, so most founders skip it and go with their gut. We wan
 4. **Deterministic finance (no AI).** Python computes customers lost, new MRR, gross profit and break-even for three scenarios.
 5. **Strategist agent (free LLM).** Using only your approved numbers, it drafts objection responses per segment, an announcement email with placeholders, and rollout tips. **It never sends anything or changes a price.**
 
-You download a PDF report of the run. Each run also keeps an internal JSON trace (database metrics, prompts, model, tokens, retries, proposals vs human decisions, results). The UI is in English and Spanish.
+You download a PDF report of the run. Each run also keeps an internal JSON trace (database metrics, prompts, model, tokens, retries, proposals vs human decisions, results). The UI is available in English, Spanish, and French.
 
 ## How we built it
 - **Streamlit** app with a 4-stage state machine. Stage 4 can only be reached through a `HumanDecision` object built at the checkpoint, and an automated test proves it.
@@ -39,7 +39,7 @@ You download a PDF report of the run. Each run also keeps an internal JSON trace
 - **Pure-Python finance engine**, unit-tested against values computed by hand.
 - **SQLite customer database** inside the project (no external API, no extra key): uploads are read in memory, only aggregated metrics reach the model. Three synthetic example databases are simulated month by month with a fixed seed.
 - **Rule-based demo mode**, used automatically when there is no key, when every free model fails, or after a 75-second budget. It is clearly labelled as "no AI".
-- 65 tests (pytest + Streamlit `AppTest`), including uploads simulated in the real app.
+- 67 tests (pytest + Streamlit `AppTest`), including uploads simulated in the real app.
 
 ## Challenges we ran into
 - **Free models change.** The models we planned on in our design were no longer free when we built it, so the model list is configurable and checked at runtime.
