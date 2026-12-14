@@ -265,8 +265,6 @@ Cada traza registra:
 
 Junto a cada traza hay un informe `.md` y el `.pdf` que descargaría el fundador.
 
-`[PENDIENTE: generar las trazas con IA real con python scripts/generate_traces.py --live (la clave ya está en .env). Ahora docs/traces/ contiene trazas en modo demo. La traza ya no se descarga desde la app: se guarda internamente.]`
-
 ## 7. Interfaz
 
 La app (Streamlit) tiene:
