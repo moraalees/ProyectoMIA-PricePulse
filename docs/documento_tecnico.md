@@ -8,7 +8,7 @@
 
 **Vídeos:** [VERSIÓN ESPAÑOLA](https://youtu.be/vcjLieUYC_E) / [VERSIÓN INGLESA](https://youtu.be/-HiITVABDl4) / [VERSIÓN FRANCESA](https://youtu.be/vuOvM_gXFx8)
 
-**Devpost:** `[URL]`
+**Devpost:** [URL DE DEVPOST](https://devpost.com/software/pricepulse-mdber0)
 
 ---
 
