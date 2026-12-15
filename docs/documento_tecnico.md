@@ -4,7 +4,7 @@
 
 **Equipo:** David Benítez Marín - Jaime Verdugo Serrano - Cristian Morales Canosa
 
-**Repositorio:** [URL DEL REPOSITORIO](https://github.com/moraalees/ProyectoMIA-PricePulse.git) · **Agente desplegado:** `[URL DE STREAMLIT CLOUD]` · **Vídeo:** `[URL]` · **Devpost:** `[URL]`
+**Repositorio:** [URL DEL REPOSITORIO](https://github.com/moraalees/ProyectoMIA-PricePulse.git) · **Vídeo:** `[URL]` · **Devpost:** `[URL]`
 
 ---
 
